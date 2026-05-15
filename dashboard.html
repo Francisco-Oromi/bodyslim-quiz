@@ -4,825 +4,725 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Body Reset · Dashboard</title>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#0B0E17; --card:#141720; --card2:#1A1E2E;
-  --border:rgba(255,255,255,0.07); --border2:rgba(255,255,255,0.12);
-  --rose:#C9847A; --rose-dark:#A8635A; --rose-pale:rgba(201,132,122,0.12);
-  --gold:#B8995A; --gold-pale:rgba(184,153,90,0.12);
-  --green:#4CAF7D; --green-pale:rgba(76,175,125,0.12);
-  --blue:#5B8DEF; --blue-pale:rgba(91,141,239,0.12);
-  --red:#EF5B5B; --red-pale:rgba(239,91,91,0.12);
-  --text:#F0F2F8; --text2:#8890A8; --text3:#555C78;
-  --shadow:0 4px 24px rgba(0,0,0,0.4);
+  --bg:#0B0E17;--card:#141720;--card2:#1A1E2E;
+  --border:rgba(255,255,255,0.07);--border2:rgba(255,255,255,0.13);
+  --rose:#C9847A;--rose-dark:#A8635A;--rose-pale:rgba(201,132,122,.13);
+  --gold:#B8995A;--gold-pale:rgba(184,153,90,.13);
+  --green:#4CAF7D;--green-pale:rgba(76,175,125,.13);
+  --blue:#5B8DEF;--blue-pale:rgba(91,141,239,.13);
+  --red:#EF5B5B;--red-pale:rgba(239,91,91,.13);
+  --purple:#9B6ED4;--purple-pale:rgba(155,110,212,.13);
+  --text:#F0F2F8;--text2:#8890A8;--text3:#50566E;
 }
 *{margin:0;padding:0;box-sizing:border-box;}
-html{font-size:15px;}
-body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;}
-
-/* ── SCREENS ── */
+html{font-size:14px;}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;}
 .screen{display:none;min-height:100vh;}
 .screen.active{display:flex;}
 
-/* ── PASSWORD ── */
-#screenPass{align-items:center;justify-content:center;padding:24px;}
-.pass-box{background:var(--card);border:1px solid var(--border2);border-radius:20px;padding:40px;max-width:380px;width:100%;text-align:center;}
-.pass-logo{font-family:'DM Sans',sans-serif;font-size:22px;font-weight:700;color:var(--text);margin-bottom:6px;}
-.pass-logo span{color:var(--rose);}
+/* ── SENHA ─────────────────────────────────────────────── */
+#sPass{align-items:center;justify-content:center;padding:24px;}
+.pass-box{background:var(--card);border:1px solid var(--border2);border-radius:20px;padding:40px 36px;max-width:360px;width:100%;text-align:center;}
+.brand{font-size:22px;font-weight:700;letter-spacing:-.3px;margin-bottom:4px;}
+.brand span{color:var(--rose);}
 .pass-sub{font-size:13px;color:var(--text2);margin-bottom:28px;}
-.pass-label{display:block;font-size:12px;font-weight:600;color:var(--text2);margin-bottom:8px;text-align:left;letter-spacing:1px;text-transform:uppercase;}
-.pass-input{width:100%;padding:14px 16px;background:var(--bg);border:1px solid var(--border2);border-radius:12px;font-family:'DM Sans',sans-serif;font-size:16px;color:var(--text);outline:none;letter-spacing:4px;text-align:center;margin-bottom:16px;}
+.pass-input{width:100%;padding:14px;background:var(--bg);border:1px solid var(--border2);border-radius:12px;font-family:'DM Mono',monospace;font-size:20px;color:var(--text);outline:none;letter-spacing:6px;text-align:center;margin-bottom:14px;}
 .pass-input:focus{border-color:var(--rose);}
-.pass-btn{width:100%;padding:14px;background:linear-gradient(135deg,var(--rose),var(--rose-dark));color:#fff;border:none;border-radius:12px;font-family:'DM Sans',sans-serif;font-size:15px;font-weight:600;cursor:pointer;}
-.pass-err{font-size:13px;color:var(--red);margin-top:10px;min-height:18px;}
-.pass-hint{font-size:12px;color:var(--text3);margin-top:16px;}
+.btn-primary{width:100%;padding:13px;background:linear-gradient(135deg,var(--rose),var(--rose-dark));color:#fff;border:none;border-radius:12px;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:600;cursor:pointer;transition:opacity .2s;}
+.btn-primary:hover{opacity:.9;}
+.pass-err{font-size:12px;color:var(--red);margin-top:10px;min-height:16px;}
+.pass-hint{font-size:11px;color:var(--text3);margin-top:14px;}
 
-/* ── SETUP ── */
-#screenSetup{flex-direction:column;align-items:center;justify-content:center;padding:32px 24px;}
-.setup-box{background:var(--card);border:1px solid var(--border2);border-radius:20px;padding:36px;max-width:680px;width:100%;}
-.setup-title{font-size:22px;font-weight:700;color:var(--text);margin-bottom:8px;}
-.setup-desc{font-size:14px;color:var(--text2);line-height:1.7;margin-bottom:28px;}
-.setup-steps{counter-reset:step;display:flex;flex-direction:column;gap:14px;margin-bottom:28px;}
-.setup-step{display:flex;gap:14px;align-items:flex-start;}
-.setup-step::before{counter-increment:step;content:counter(step);width:26px;height:26px;border-radius:50%;background:var(--rose);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
-.setup-step p{font-size:14px;color:var(--text);line-height:1.6;padding-top:2px;}
-.setup-step strong{color:var(--rose);}
-.code-block{background:var(--bg);border:1px solid var(--border2);border-radius:12px;padding:16px;margin-bottom:24px;position:relative;overflow:hidden;}
-.code-block pre{font-family:'DM Mono',monospace;font-size:11px;color:#A8C4FF;line-height:1.7;overflow-x:auto;white-space:pre-wrap;word-break:break-all;max-height:220px;}
-.copy-btn{position:absolute;top:10px;right:10px;background:var(--card2);border:1px solid var(--border2);color:var(--text2);font-size:11px;font-weight:600;padding:5px 10px;border-radius:6px;cursor:pointer;}
+/* ── SETUP ─────────────────────────────────────────────── */
+#sSetup{flex-direction:column;align-items:center;padding:32px 20px;overflow-y:auto;}
+.setup-wrap{max-width:600px;width:100%;}
+.setup-title{font-size:20px;font-weight:700;margin-bottom:6px;}
+.setup-desc{font-size:13px;color:var(--text2);line-height:1.7;margin-bottom:24px;}
+.setup-card{background:var(--card);border:1px solid var(--border2);border-radius:16px;padding:24px;margin-bottom:16px;}
+.setup-card-title{font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);margin-bottom:16px;}
+.cfg-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;}
+.cfg-field label{display:block;font-size:11px;font-weight:600;color:var(--text2);letter-spacing:.5px;text-transform:uppercase;margin-bottom:6px;}
+.cfg-input{width:100%;padding:11px 13px;background:var(--bg);border:1px solid var(--border2);border-radius:10px;font-family:'DM Mono',monospace;font-size:12px;color:var(--text);outline:none;}
+.cfg-input:focus{border-color:var(--rose);}
+.cfg-input.full{grid-column:1/-1;}
+.rules-block{background:var(--bg);border:1px solid var(--border2);border-radius:10px;padding:14px;position:relative;margin-bottom:16px;}
+.rules-block pre{font-family:'DM Mono',monospace;font-size:11px;color:#A8C4FF;line-height:1.7;}
+.copy-btn{position:absolute;top:10px;right:10px;background:var(--card2);border:1px solid var(--border2);color:var(--text2);font-size:11px;padding:4px 10px;border-radius:6px;cursor:pointer;}
 .copy-btn:hover{color:var(--text);}
-.setup-url-row{display:flex;gap:10px;margin-bottom:20px;}
-.setup-url-input{flex:1;padding:13px 16px;background:var(--bg);border:1px solid var(--border2);border-radius:10px;font-family:'DM Sans',sans-serif;font-size:14px;color:var(--text);outline:none;}
-.setup-url-input:focus{border-color:var(--rose);}
-.setup-url-btn{padding:13px 20px;background:var(--rose);color:#fff;border:none;border-radius:10px;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap;}
-.setup-skip{font-size:13px;color:var(--text3);text-align:center;cursor:pointer;}
+.setup-err{font-size:12px;color:var(--red);min-height:16px;margin-bottom:10px;}
+.setup-skip{font-size:12px;color:var(--text3);text-align:center;cursor:pointer;margin-top:12px;}
 .setup-skip:hover{color:var(--text2);}
+.steps-list{list-style:none;display:flex;flex-direction:column;gap:10px;margin-bottom:20px;}
+.steps-list li{display:flex;gap:12px;font-size:13px;color:var(--text);line-height:1.6;}
+.step-num{width:22px;height:22px;border-radius:50%;background:var(--rose);color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;}
+.steps-list strong{color:var(--rose);}
 
-/* ── MAIN DASHBOARD ── */
-#screenDash{flex-direction:column;}
+/* ── TOPBAR ─────────────────────────────────────────────── */
+.topbar{background:var(--card);border-bottom:1px solid var(--border);height:52px;padding:0 24px;display:flex;align-items:center;gap:16px;position:sticky;top:0;z-index:50;flex-shrink:0;}
+.tb-brand{font-size:16px;font-weight:700;letter-spacing:-.2px;}
+.tb-brand span{color:var(--rose);}
+.tb-sep{width:1px;height:18px;background:var(--border);}
+.tb-sub{font-size:12px;color:var(--text2);}
+.tb-right{margin-left:auto;display:flex;align-items:center;gap:10px;}
+.live-pill{display:flex;align-items:center;gap:5px;background:var(--green-pale);border:1px solid rgba(76,175,125,.25);border-radius:20px;padding:3px 10px;font-size:11px;font-weight:700;color:var(--green);}
+.live-dot{width:6px;height:6px;border-radius:50%;background:var(--green);animation:blink 1.4s infinite;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:.25;}}
+.tb-time{font-family:'DM Mono',monospace;font-size:11px;color:var(--text3);}
+.icon-btn{background:var(--card2);border:1px solid var(--border2);color:var(--text2);padding:5px 11px;border-radius:8px;font-size:12px;cursor:pointer;display:flex;align-items:center;gap:5px;}
+.icon-btn:hover{color:var(--text);border-color:var(--rose);}
+.icon-btn svg{transition:transform .6s;}
+.icon-btn.spin svg{animation:spin .8s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg);}}
 
-/* TOP BAR */
-.topbar{background:var(--card);border-bottom:1px solid var(--border);padding:0 28px;height:56px;display:flex;align-items:center;gap:20px;position:sticky;top:0;z-index:50;}
-.tb-logo{font-size:17px;font-weight:700;color:var(--text);}
-.tb-logo span{color:var(--rose);}
-.tb-sep{width:1px;height:20px;background:var(--border);}
-.tb-title{font-size:13px;font-weight:600;color:var(--text2);letter-spacing:.5px;}
-.tb-right{margin-left:auto;display:flex;align-items:center;gap:12px;}
-.live-badge{display:flex;align-items:center;gap:6px;background:var(--green-pale);border:1px solid rgba(76,175,125,0.25);border-radius:20px;padding:4px 12px;font-size:12px;font-weight:600;color:var(--green);}
-.live-dot{width:7px;height:7px;border-radius:50%;background:var(--green);animation:blink 1.5s infinite;}
-@keyframes blink{0%,100%{opacity:1;}50%{opacity:.3;}}
-.last-update{font-size:12px;color:var(--text3);}
-.refresh-btn{background:var(--card2);border:1px solid var(--border2);color:var(--text2);padding:6px 12px;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:6px;}
-.refresh-btn:hover{color:var(--text);border-color:var(--rose);}
-.refresh-btn.spinning svg{animation:spin 1s linear infinite;}
-@keyframes spin{from{transform:rotate(0deg);}to{transform:rotate(360deg);}}
-.config-btn{background:transparent;border:1px solid var(--border2);color:var(--text2);padding:6px 12px;border-radius:8px;font-size:12px;cursor:pointer;}
-.config-btn:hover{color:var(--text);}
+/* ── DASHBOARD BODY ─────────────────────────────────────── */
+#sDash{flex-direction:column;}
+.body{padding:20px 24px;display:flex;flex-direction:column;gap:20px;}
 
-/* MAIN CONTENT */
-.dash-body{padding:24px 28px;display:flex;flex-direction:column;gap:24px;}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;}
+.s-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px 14px;position:relative;overflow:hidden;}
+.s-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;}
+.s-card.c-rose::before{background:linear-gradient(90deg,var(--rose),var(--gold));}
+.s-card.c-gold::before{background:linear-gradient(90deg,var(--gold),#D4B878);}
+.s-card.c-green::before{background:var(--green);}
+.s-card.c-blue::before{background:var(--blue);}
+.s-card.c-red::before{background:var(--red);}
+.s-card.c-purple::before{background:var(--purple);}
+.s-ico{font-size:18px;margin-bottom:8px;}
+.s-val{font-family:'DM Mono',monospace;font-size:26px;font-weight:500;line-height:1;margin-bottom:4px;}
+.s-lbl{font-size:11px;color:var(--text2);}
+.s-badge{display:inline-block;font-size:10px;font-weight:700;padding:2px 7px;border-radius:8px;margin-top:5px;}
+.up{background:var(--green-pale);color:var(--green);}
+.dn{background:var(--red-pale);color:var(--red);}
+.nt{background:var(--blue-pale);color:var(--blue);}
 
-/* STATS */
-.stats-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;}
-.stat-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px 16px;position:relative;overflow:hidden;}
-.stat-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;border-radius:2px 2px 0 0;}
-.stat-card.rose::before{background:linear-gradient(90deg,var(--rose),var(--gold));}
-.stat-card.gold::before{background:linear-gradient(90deg,var(--gold),#D4B878);}
-.stat-card.green::before{background:var(--green);}
-.stat-card.blue::before{background:var(--blue);}
-.stat-card.red::before{background:var(--red);}
-.stat-card.purple::before{background:#9B6ED4;}
-.stat-icon{font-size:20px;margin-bottom:10px;}
-.stat-val{font-family:'DM Mono',monospace;font-size:28px;font-weight:500;color:var(--text);line-height:1;margin-bottom:6px;}
-.stat-lbl{font-size:12px;color:var(--text2);}
-.stat-badge{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:10px;margin-top:6px;}
-.badge-up{background:var(--green-pale);color:var(--green);}
-.badge-down{background:var(--red-pale);color:var(--red);}
-.badge-neutral{background:var(--blue-pale);color:var(--blue);}
+/* section title */
+.sec{font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--text2);margin-bottom:12px;display:flex;align-items:center;gap:10px;}
+.sec::after{content:'';flex:1;height:1px;background:var(--border);}
 
-/* ERROR BAR */
-.error-bar{background:var(--red-pale);border:1px solid rgba(239,91,91,0.3);border-radius:10px;padding:12px 16px;font-size:13px;color:var(--red);display:none;align-items:center;gap:10px;}
-.error-bar.show{display:flex;}
-
-/* SECTION */
-.section-title{font-size:13px;font-weight:700;color:var(--text2);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:14px;display:flex;align-items:center;gap:10px;}
-.section-title::after{content:'';flex:1;height:1px;background:var(--border);}
+/* LIVE SESSIONS */
+.live-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px;}
+.live-empty{font-size:13px;color:var(--text3);text-align:center;padding:16px 0;}
+.live-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;}
+.session-pill{background:var(--card2);border:1px solid var(--border2);border-radius:10px;padding:12px 14px;position:relative;overflow:hidden;}
+.session-pill.is-active{border-color:rgba(76,175,125,.4);}
+.session-pill.is-done{border-color:rgba(184,153,90,.4);}
+.sp-name{font-size:13px;font-weight:600;color:var(--text);margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.sp-step{font-size:11px;color:var(--text2);margin-bottom:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.sp-bar{height:4px;background:rgba(255,255,255,.06);border-radius:2px;overflow:hidden;margin-bottom:5px;}
+.sp-fill{height:100%;border-radius:2px;background:linear-gradient(90deg,var(--rose),var(--gold));transition:width .6s ease;}
+.sp-footer{display:flex;justify-content:space-between;align-items:center;}
+.sp-pct{font-family:'DM Mono',monospace;font-size:11px;color:var(--text2);}
+.sp-ago{font-size:10px;color:var(--text3);}
+.sp-dot{position:absolute;top:10px;right:10px;width:7px;height:7px;border-radius:50%;}
+.sp-dot.active{background:var(--green);animation:blink 1.4s infinite;}
+.sp-dot.idle{background:var(--text3);}
+.sp-dot.done{background:var(--gold);}
 
 /* FUNNEL */
-.funnel-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:22px;}
-.funnel-row{display:flex;align-items:center;gap:14px;margin-bottom:10px;}
-.funnel-row:last-child{margin-bottom:0;}
-.funnel-label{width:220px;flex-shrink:0;font-size:13px;color:var(--text2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-.funnel-bar-wrap{flex:1;height:26px;background:rgba(255,255,255,0.04);border-radius:6px;overflow:hidden;position:relative;}
-.funnel-bar{height:100%;border-radius:6px;min-width:2px;transition:width 1s cubic-bezier(.4,0,.2,1);}
-.funnel-bar.top{background:linear-gradient(90deg,var(--rose),var(--gold));}
-.funnel-bar.mid{background:linear-gradient(90deg,rgba(201,132,122,.7),rgba(184,153,90,.5));}
-.funnel-bar.low{background:rgba(201,132,122,.35);}
-.funnel-pct{width:44px;flex-shrink:0;font-family:'DM Mono',monospace;font-size:13px;color:var(--text);text-align:right;}
-.funnel-count{width:52px;flex-shrink:0;font-family:'DM Mono',monospace;font-size:12px;color:var(--text2);text-align:right;}
-.funnel-drop{width:54px;flex-shrink:0;font-size:11px;text-align:right;}
-.drop-neg{color:var(--red);}
-.drop-ok{color:var(--text3);}
+.funnel-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px;}
+.f-head{display:flex;gap:8px;margin-bottom:14px;font-size:10px;color:var(--text3);letter-spacing:.5px;text-transform:uppercase;}
+.f-head .fl{flex:1;}
+.f-row{display:flex;align-items:center;gap:10px;margin-bottom:9px;}
+.f-row:last-child{margin-bottom:0;}
+.f-lbl{width:200px;flex-shrink:0;font-size:12px;color:var(--text2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.f-bar-wrap{flex:1;height:22px;background:rgba(255,255,255,.04);border-radius:5px;overflow:hidden;}
+.f-bar{height:100%;border-radius:5px;min-width:2px;transition:width 1s cubic-bezier(.4,0,.2,1);}
+.f-bar.h{background:linear-gradient(90deg,var(--rose),var(--gold));}
+.f-bar.m{background:linear-gradient(90deg,rgba(201,132,122,.65),rgba(184,153,90,.4));}
+.f-bar.l{background:rgba(201,132,122,.3);}
+.f-pct{width:40px;font-family:'DM Mono',monospace;font-size:12px;color:var(--text);text-align:right;flex-shrink:0;}
+.f-cnt{width:44px;font-family:'DM Mono',monospace;font-size:11px;color:var(--text2);text-align:right;flex-shrink:0;}
+.f-drop{width:44px;font-size:10px;color:var(--red);text-align:right;flex-shrink:0;}
 
-/* TWO COLS */
-.two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
-.dist-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:22px;}
-.dist-row{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
-.dist-row:last-child{margin-bottom:0;}
-.dist-label{flex:1;font-size:13px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-.dist-bar-wrap{width:120px;height:6px;background:rgba(255,255,255,0.06);border-radius:3px;overflow:hidden;}
-.dist-bar{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--rose),var(--gold));transition:width 0.8s ease;}
-.dist-count{width:32px;font-family:'DM Mono',monospace;font-size:12px;color:var(--text2);text-align:right;}
-.dist-pct{width:36px;font-family:'DM Mono',monospace;font-size:11px;color:var(--text3);text-align:right;}
+/* DIST */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.dist-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px;}
+.d-row{display:flex;align-items:center;gap:8px;margin-bottom:9px;}
+.d-row:last-child{margin-bottom:0;}
+.d-lbl{flex:1;font-size:12px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.d-bar-wrap{width:100px;height:5px;background:rgba(255,255,255,.05);border-radius:3px;overflow:hidden;flex-shrink:0;}
+.d-bar{height:100%;border-radius:3px;transition:width .8s ease;}
+.d-n{width:28px;font-family:'DM Mono',monospace;font-size:11px;color:var(--text2);text-align:right;flex-shrink:0;}
+.d-p{width:32px;font-family:'DM Mono',monospace;font-size:10px;color:var(--text3);text-align:right;flex-shrink:0;}
 
-/* LEADS TABLE */
-.leads-card{background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden;}
-.leads-header{padding:18px 22px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:14px;flex-wrap:wrap;}
-.leads-search{flex:1;min-width:200px;padding:9px 14px;background:var(--bg);border:1px solid var(--border2);border-radius:8px;font-family:'DM Sans',sans-serif;font-size:13px;color:var(--text);outline:none;}
-.leads-search:focus{border-color:var(--rose);}
-.filter-sel{padding:9px 12px;background:var(--bg);border:1px solid var(--border2);border-radius:8px;font-family:'DM Sans',sans-serif;font-size:13px;color:var(--text);outline:none;cursor:pointer;}
-.export-btn{padding:9px 16px;background:var(--green-pale);border:1px solid rgba(76,175,125,0.3);border-radius:8px;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:600;color:var(--green);cursor:pointer;white-space:nowrap;}
-.export-btn:hover{background:rgba(76,175,125,0.2);}
-.leads-count{font-size:12px;color:var(--text3);white-space:nowrap;}
+/* LEADS */
+.leads-card{background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden;}
+.leads-toolbar{padding:14px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+.tbl-search{flex:1;min-width:180px;padding:8px 13px;background:var(--bg);border:1px solid var(--border2);border-radius:8px;font-family:'DM Sans',sans-serif;font-size:13px;color:var(--text);outline:none;}
+.tbl-search:focus{border-color:var(--rose);}
+.tbl-sel{padding:8px 11px;background:var(--bg);border:1px solid var(--border2);border-radius:8px;font-family:'DM Sans',sans-serif;font-size:12px;color:var(--text);outline:none;cursor:pointer;}
+.exp-btn{padding:8px 14px;background:var(--green-pale);border:1px solid rgba(76,175,125,.3);border-radius:8px;font-size:12px;font-weight:600;color:var(--green);cursor:pointer;white-space:nowrap;}
+.exp-btn:hover{background:rgba(76,175,125,.2);}
+.leads-n{font-size:11px;color:var(--text3);white-space:nowrap;margin-left:auto;}
 table{width:100%;border-collapse:collapse;}
 thead tr{background:var(--card2);}
-th{padding:11px 16px;text-align:left;font-size:11px;font-weight:700;color:var(--text3);letter-spacing:1px;text-transform:uppercase;border-bottom:1px solid var(--border);white-space:nowrap;}
-tbody tr{border-bottom:1px solid var(--border);cursor:pointer;transition:background .15s;}
-tbody tr:hover{background:rgba(255,255,255,0.02);}
+th{padding:10px 16px;text-align:left;font-size:10px;font-weight:700;color:var(--text3);letter-spacing:1px;text-transform:uppercase;border-bottom:1px solid var(--border);white-space:nowrap;}
+tbody tr{border-bottom:1px solid var(--border);cursor:pointer;transition:background .12s;}
+tbody tr:hover{background:rgba(255,255,255,.02);}
+tbody tr.open-row{background:var(--card2);}
 tbody tr:last-child{border-bottom:none;}
-tbody tr.expanded{background:var(--card2);}
-td{padding:13px 16px;font-size:13px;color:var(--text);}
-td.mono{font-family:'DM Mono',monospace;font-size:12px;}
-td.muted{color:var(--text2);}
-.prog-wrap{width:100px;height:5px;background:rgba(255,255,255,.06);border-radius:3px;overflow:hidden;}
-.prog-fill{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--rose),var(--gold));}
-.prog-pct{font-family:'DM Mono',monospace;font-size:11px;color:var(--text2);margin-top:3px;}
-.badge{display:inline-block;padding:2px 9px;border-radius:10px;font-size:11px;font-weight:600;}
-.badge-green{background:var(--green-pale);color:var(--green);}
-.badge-gold{background:var(--gold-pale);color:var(--gold);}
-.badge-rose{background:var(--rose-pale);color:var(--rose);}
-.badge-blue{background:var(--blue-pale);color:var(--blue);}
-.expand-row td{padding:0;}
-.expand-content{padding:18px 22px;background:var(--bg);border-top:1px solid var(--border);}
-.expand-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;}
-.expand-item{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:12px;}
-.expand-key{font-size:11px;font-weight:600;color:var(--text3);letter-spacing:.5px;text-transform:uppercase;margin-bottom:4px;}
-.expand-val{font-size:13px;color:var(--text);line-height:1.5;}
-.expand-val.empty{color:var(--text3);font-style:italic;}
-.empty-state{text-align:center;padding:48px 24px;}
-.empty-icon{font-size:40px;margin-bottom:12px;}
-.empty-title{font-size:16px;font-weight:600;color:var(--text2);margin-bottom:6px;}
-.empty-desc{font-size:13px;color:var(--text3);}
+td{padding:12px 16px;font-size:12px;color:var(--text);}
+td.mono{font-family:'DM Mono',monospace;font-size:11px;}
+td.dim{color:var(--text2);}
+.chip{display:inline-block;padding:2px 8px;border-radius:8px;font-size:10px;font-weight:700;}
+.chip-rose{background:var(--rose-pale);color:var(--rose);}
+.chip-gold{background:var(--gold-pale);color:var(--gold);}
+.chip-blue{background:var(--blue-pale);color:var(--blue);}
+.chip-green{background:var(--green-pale);color:var(--green);}
+.prog-mini{width:80px;}
+.prog-track{height:4px;background:rgba(255,255,255,.06);border-radius:2px;overflow:hidden;margin-bottom:2px;}
+.prog-fill{height:100%;border-radius:2px;background:linear-gradient(90deg,var(--rose),var(--gold));}
+.prog-txt{font-family:'DM Mono',monospace;font-size:10px;color:var(--text3);}
+.expand-td{padding:0;}
+.expand-body{padding:16px 18px;background:var(--bg);border-top:1px solid var(--border);}
+.exp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;}
+.exp-item{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:10px 12px;}
+.exp-k{font-size:10px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--text3);margin-bottom:3px;}
+.exp-v{font-size:12px;color:var(--text);line-height:1.5;}
+.exp-v.empty{color:var(--text3);font-style:italic;}
+.empty-state{padding:40px;text-align:center;}
+.empty-icon{font-size:36px;margin-bottom:10px;}
+.empty-title{font-size:15px;font-weight:600;color:var(--text2);margin-bottom:4px;}
+.empty-desc{font-size:12px;color:var(--text3);}
 
-/* RESPONSIVE */
-@media(max-width:1100px){.stats-grid{grid-template-columns:repeat(3,1fr);}}
+/* error */
+.err-bar{background:var(--red-pale);border:1px solid rgba(239,91,91,.3);border-radius:10px;padding:11px 16px;font-size:12px;color:var(--red);display:none;align-items:center;gap:10px;}
+.err-bar.show{display:flex;}
+
+/* responsive */
+@media(max-width:1100px){.stats{grid-template-columns:repeat(3,1fr);}}
 @media(max-width:800px){
-  .stats-grid{grid-template-columns:repeat(2,1fr);}
-  .two-col{grid-template-columns:1fr;}
-  .funnel-label{width:140px;}
-  .dash-body{padding:16px;}
-  .topbar{padding:0 16px;}
+  .stats{grid-template-columns:repeat(2,1fr);}
+  .two{grid-template-columns:1fr;}
+  .f-lbl{width:130px;}
+  .body{padding:14px;}
   th:nth-child(n+5),td:nth-child(n+5){display:none;}
 }
-@media(max-width:500px){
-  .stats-grid{grid-template-columns:repeat(2,1fr);}
+@media(max-width:480px){
+  .stats{grid-template-columns:repeat(2,1fr);}
   th:nth-child(n+4),td:nth-child(n+4){display:none;}
 }
 </style>
 </head>
 <body>
 
-<!-- ── SENHA ───────────────────────────────────────────────────────────── -->
-<div class="screen active" id="screenPass">
+<!-- ── SENHA ──────────────────────────────────────────────── -->
+<div class="screen active" id="sPass">
   <div class="pass-box">
-    <div class="pass-logo">Body<span>Reset</span></div>
+    <div class="brand">Body<span>Reset</span></div>
     <div class="pass-sub">Painel de controle · Acesso restrito</div>
-    <label class="pass-label">Senha de acesso</label>
-    <input class="pass-input" type="password" id="passInput" placeholder="••••••••" onkeydown="if(event.key==='Enter')checkPass()">
-    <button class="pass-btn" onclick="checkPass()">Entrar no dashboard</button>
+    <input class="pass-input" type="password" id="passIn" placeholder="••••••" maxlength="20"
+      onkeydown="if(event.key==='Enter')tryPass()">
+    <button class="btn-primary" onclick="tryPass()">Entrar</button>
     <div class="pass-err" id="passErr"></div>
-    <div class="pass-hint">Padrão: <strong>reset2024</strong> · Altere na linha PASSWORD do código</div>
+    <div class="pass-hint">Senha padrão: <strong>reset2024</strong></div>
   </div>
 </div>
 
-<!-- ── CONFIGURAÇÃO ───────────────────────────────────────────────────── -->
-<div class="screen" id="screenSetup" style="flex-direction:column;align-items:center;justify-content:flex-start;padding:32px 24px;overflow-y:auto;">
-  <div class="setup-box">
-    <div class="setup-title">⚙️ Configurar fonte de dados</div>
-    <div class="setup-desc">O dashboard lê dados do seu Google Sheets via Apps Script. Siga os 5 passos abaixo uma única vez — leva 3 minutos.</div>
-
-    <div class="setup-steps">
-      <div class="setup-step"><p>Abra sua planilha no <strong>Google Sheets</strong> e acesse <strong>Extensões → Apps Script</strong></p></div>
-      <div class="setup-step"><p>Apague todo o conteúdo existente e cole o código abaixo (clique em "Copiar")</p></div>
-      <div class="setup-step"><p>Clique em <strong>Salvar</strong> (ícone de disquete), depois em <strong>Implantar → Nova implantação</strong></p></div>
-      <div class="setup-step"><p>Escolha: Tipo = <strong>App da Web</strong> · Executar como: <strong>Eu</strong> · Acesso: <strong>Qualquer pessoa</strong> → Implantar</p></div>
-      <div class="setup-step"><p>Copie a <strong>URL da implantação</strong> e cole no campo abaixo</p></div>
+<!-- ── SETUP ──────────────────────────────────────────────── -->
+<div class="screen" id="sSetup">
+  <div class="setup-wrap">
+    <div style="padding:28px 0 20px;">
+      <div class="setup-title">🔥 Conectar ao Firebase</div>
+      <div class="setup-desc">O dashboard lê dados diretamente do Firebase Realtime Database — sem planilha, sem intermediário. Configure uma vez e os dados chegam em tempo real.</div>
     </div>
 
-    <div class="code-block">
-      <button class="copy-btn" onclick="copyScript()">📋 Copiar</button>
-      <pre id="scriptCode"></pre>
+    <div class="setup-card">
+      <div class="setup-card-title">Passo 1 — Criar projeto Firebase (grátis)</div>
+      <ul class="steps-list">
+        <li><div class="step-num">1</div>Acesse <strong>console.firebase.google.com</strong> e clique em "Criar projeto"</li>
+        <li><div class="step-num">2</div>Dê um nome (ex: bodyReset) e crie o projeto</li>
+        <li><div class="step-num">3</div>No menu lateral, vá em <strong>Build → Realtime Database → Criar banco</strong></li>
+        <li><div class="step-num">4</div>Escolha "Modo de teste" e confirme</li>
+        <li><div class="step-num">5</div>Vá em <strong>Regras</strong> e cole o JSON abaixo, depois clique em Publicar:</li>
+      </ul>
+      <div class="rules-block">
+        <button class="copy-btn" onclick="copyRules()">📋 Copiar</button>
+        <pre id="rulesCode">{ "rules": { "quiz": { ".write": true, ".read": true } } }</pre>
+      </div>
+      <div class="setup-card-title" style="margin-top:4px;">Passo 2 — Pegar as credenciais</div>
+      <ul class="steps-list">
+        <li><div class="step-num">6</div>No menu lateral, clique na <strong>engrenagem ⚙ → Configurações do projeto</strong></li>
+        <li><div class="step-num">7</div>Role até "Seus apps" → clique em <strong>&lt;/&gt; Web</strong> → registre o app</li>
+        <li><div class="step-num">8</div>Copie os 4 valores abaixo do <strong>firebaseConfig</strong> e cole nos campos:</li>
+      </ul>
     </div>
 
-    <div style="font-size:13px;font-weight:600;color:var(--text2);margin-bottom:8px;letter-spacing:.5px;text-transform:uppercase;">URL da sua implantação</div>
-    <div class="setup-url-row">
-      <input class="setup-url-input" type="url" id="apiUrlInput" placeholder="https://script.google.com/macros/s/...">
-      <button class="setup-url-btn" onclick="saveApi()">Salvar e abrir</button>
+    <div class="setup-card">
+      <div class="setup-card-title">Suas credenciais Firebase</div>
+      <div class="cfg-row">
+        <div class="cfg-field"><label>apiKey</label><input class="cfg-input" id="cfgKey" placeholder="AIzaSy..."></div>
+        <div class="cfg-field"><label>authDomain</label><input class="cfg-input" id="cfgDomain" placeholder="meu-projeto.firebaseapp.com"></div>
+      </div>
+      <div class="cfg-row">
+        <div class="cfg-field" style="grid-column:1/-1"><label>databaseURL</label><input class="cfg-input" id="cfgDb" placeholder="https://meu-projeto-default-rtdb.firebaseio.com"></div>
+      </div>
+      <div class="cfg-row">
+        <div class="cfg-field"><label>projectId</label><input class="cfg-input" id="cfgProject" placeholder="meu-projeto"></div>
+        <div></div>
+      </div>
+      <div style="font-size:11px;color:var(--text3);margin-bottom:14px;">⚠️ Cole os mesmos valores também no <strong>index.html</strong> (variável FIREBASE_CONFIG no topo do script)</div>
+      <div class="setup-err" id="setupErr"></div>
+      <button class="btn-primary" onclick="saveFirebase()">Salvar e abrir dashboard →</button>
+      <div class="setup-skip" onclick="openDemo()">Pular — ver com dados de demonstração</div>
     </div>
-    <div style="font-size:13px;color:var(--rose);margin-bottom:16px;min-height:18px;" id="setupErr"></div>
-    <div class="setup-skip" onclick="openDash(true)">Pular por enquanto (ver com dados de demonstração)</div>
   </div>
 </div>
 
-<!-- ── DASHBOARD ──────────────────────────────────────────────────────── -->
-<div class="screen" id="screenDash" style="flex-direction:column;">
+<!-- ── DASHBOARD ──────────────────────────────────────────── -->
+<div class="screen" id="sDash" style="flex-direction:column;">
 
-  <!-- TOP BAR -->
   <div class="topbar">
-    <div class="tb-logo">Body<span>Reset</span></div>
+    <div class="tb-brand">Body<span>Reset</span></div>
     <div class="tb-sep"></div>
-    <div class="tb-title">Dashboard de Conversões</div>
+    <div class="tb-sub">Dashboard</div>
     <div class="tb-right">
-      <div class="live-badge"><div class="live-dot"></div>Ao vivo</div>
-      <div class="last-update" id="lastUpdate">—</div>
-      <button class="refresh-btn" id="refreshBtn" onclick="loadData()">
-        <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+      <div class="live-pill"><div class="live-dot"></div><span id="liveCount">0</span> ao vivo</div>
+      <div class="tb-time" id="tbTime">—</div>
+      <button class="icon-btn" id="refreshBtn" onclick="manualRefresh()">
+        <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
         Atualizar
       </button>
-      <button class="config-btn" onclick="openSetup()">⚙️</button>
+      <button class="icon-btn" onclick="openSetup()">⚙</button>
     </div>
   </div>
 
-  <!-- BODY -->
-  <div class="dash-body">
-
-    <!-- ERROR -->
-    <div class="error-bar" id="errorBar">
-      ⚠️ <span id="errorMsg">Erro ao carregar dados.</span>
-      <button onclick="loadData()" style="margin-left:auto;background:none;border:1px solid var(--red);color:var(--red);padding:4px 10px;border-radius:6px;cursor:pointer;font-size:12px;">Tentar novamente</button>
+  <div class="body">
+    <div class="err-bar" id="errBar">⚠️ <span id="errMsg">Erro</span>
+      <button onclick="manualRefresh()" style="margin-left:auto;background:none;border:1px solid var(--red);color:var(--red);padding:3px 9px;border-radius:6px;cursor:pointer;font-size:11px;">Tentar</button>
     </div>
 
     <!-- STATS -->
     <div>
-      <div class="section-title">Visão geral</div>
-      <div class="stats-grid">
-        <div class="stat-card rose">
-          <div class="stat-icon">🎯</div>
-          <div class="stat-val" id="sTotal">—</div>
-          <div class="stat-lbl">Total de leads</div>
-          <div class="stat-badge badge-neutral" id="sTotalBadge"></div>
-        </div>
-        <div class="stat-card gold">
-          <div class="stat-icon">📅</div>
-          <div class="stat-val" id="sHoje">—</div>
-          <div class="stat-lbl">Leads hoje</div>
-        </div>
-        <div class="stat-card green">
-          <div class="stat-icon">📊</div>
-          <div class="stat-val" id="sTaxa">—</div>
-          <div class="stat-lbl">Taxa de conclusão</div>
-          <div class="stat-badge badge-up" id="sTaxaBadge"></div>
-        </div>
-        <div class="stat-card blue">
-          <div class="stat-icon">📱</div>
-          <div class="stat-val" id="sMid">—</div>
-          <div class="stat-lbl">Captura parcial (mid)</div>
-        </div>
-        <div class="stat-card purple">
-          <div class="stat-icon">👁️</div>
-          <div class="stat-val" id="sSessions">—</div>
-          <div class="stat-lbl">Sessões iniciadas</div>
-        </div>
-        <div class="stat-card rose">
-          <div class="stat-icon">🔗</div>
-          <div class="stat-val" id="sSource" style="font-size:16px;padding-top:6px;">—</div>
-          <div class="stat-lbl">Top fonte de tráfego</div>
-        </div>
+      <div class="sec">Visão geral</div>
+      <div class="stats">
+        <div class="s-card c-rose"><div class="s-ico">🎯</div><div class="s-val" id="vLeads">—</div><div class="s-lbl">Total de leads</div><div class="s-badge nt" id="vLeadsBadge"></div></div>
+        <div class="s-card c-gold"><div class="s-ico">📅</div><div class="s-val" id="vHoje">—</div><div class="s-lbl">Leads hoje</div></div>
+        <div class="s-card c-green"><div class="s-ico">📊</div><div class="s-val" id="vTaxa">—</div><div class="s-lbl">Taxa de conclusão</div><div class="s-badge up" id="vTaxaBadge"></div></div>
+        <div class="s-card c-blue"><div class="s-ico">👁</div><div class="s-val" id="vSess">—</div><div class="s-lbl">Sessões iniciadas</div></div>
+        <div class="s-card c-purple"><div class="s-ico">📱</div><div class="s-val" id="vMid">—</div><div class="s-lbl">Captura parcial</div></div>
+        <div class="s-card c-red"><div class="s-ico">🔗</div><div class="s-val" id="vSource" style="font-size:15px;padding-top:4px;">—</div><div class="s-lbl">Top fonte</div></div>
       </div>
+    </div>
+
+    <!-- LIVE -->
+    <div>
+      <div class="sec">Sessões ao vivo <span style="font-size:10px;color:var(--text3);text-transform:none;letter-spacing:0;">(últimos 5 min)</span></div>
+      <div class="live-card"><div id="liveArea"><div class="live-empty">Nenhuma sessão ativa no momento.</div></div></div>
     </div>
 
     <!-- FUNNEL -->
     <div>
-      <div class="section-title">Funil de conversão</div>
+      <div class="sec">Funil de conversão</div>
       <div class="funnel-card">
-        <div style="display:flex;align-items:center;gap:10px;margin-bottom:18px;font-size:12px;color:var(--text3);">
-          <span>Etapa</span>
-          <span style="margin-left:auto;">% do início</span>
-          <span style="width:52px;text-align:right;">Sessões</span>
-          <span style="width:54px;text-align:right;">Queda</span>
-        </div>
+        <div class="f-head"><div class="f-lbl" style="width:200px;">Etapa</div><div class="fl">Proporção</div><div style="width:40px;text-align:right;">%</div><div style="width:44px;text-align:right;">N</div><div style="width:44px;text-align:right;">Queda</div></div>
         <div id="funnelRows"></div>
       </div>
     </div>
 
-    <!-- DISTRIBUTIONS -->
-    <div class="two-col">
-      <div class="dist-card">
-        <div class="section-title">Principal queixa (Q1)</div>
-        <div id="distQ1"><div style="color:var(--text3);font-size:13px;">Sem dados</div></div>
-      </div>
-      <div class="dist-card">
-        <div class="section-title">Classificação IMC</div>
-        <div id="distImc"><div style="color:var(--text3);font-size:13px;">Sem dados</div></div>
-      </div>
-      <div class="dist-card">
-        <div class="section-title">Fontes de tráfego</div>
-        <div id="distUtm"><div style="color:var(--text3);font-size:13px;">Sem dados</div></div>
-      </div>
-      <div class="dist-card">
-        <div class="section-title">Protocolo recomendado</div>
-        <div id="distProto"><div style="color:var(--text3);font-size:13px;">Sem dados</div></div>
-      </div>
+    <!-- DIST -->
+    <div class="two">
+      <div class="dist-card"><div class="sec">Principal queixa (Q1)</div><div id="dQ1"><div style="color:var(--text3);font-size:12px;">Sem dados</div></div></div>
+      <div class="dist-card"><div class="sec">Classificação IMC</div><div id="dImc"><div style="color:var(--text3);font-size:12px;">Sem dados</div></div></div>
+      <div class="dist-card"><div class="sec">Fontes de tráfego</div><div id="dUtm"><div style="color:var(--text3);font-size:12px;">Sem dados</div></div></div>
+      <div class="dist-card"><div class="sec">Protocolo recomendado</div><div id="dProto"><div style="color:var(--text3);font-size:12px;">Sem dados</div></div></div>
     </div>
 
-    <!-- LEADS TABLE -->
+    <!-- LEADS -->
     <div>
-      <div class="section-title">Leads cadastrados</div>
+      <div class="sec">Leads cadastrados</div>
       <div class="leads-card">
-        <div class="leads-header">
-          <input class="leads-search" type="text" placeholder="Buscar por nome, telefone ou protocolo..." oninput="filterLeads(this.value)">
-          <select class="filter-sel" id="filterSource" onchange="filterLeads()">
-            <option value="">Todas as fontes</option>
-          </select>
-          <select class="filter-sel" id="filterProto" onchange="filterLeads()">
-            <option value="">Todos os protocolos</option>
-          </select>
-          <button class="export-btn" onclick="exportCSV()">⬇ Exportar CSV</button>
-          <div class="leads-count" id="leadsCount">0 leads</div>
+        <div class="leads-toolbar">
+          <input class="tbl-search" placeholder="Buscar nome, telefone, protocolo..." oninput="filterLeads(this.value)">
+          <select class="tbl-sel" id="fSrc" onchange="filterLeads()"><option value="">Todas as fontes</option></select>
+          <select class="tbl-sel" id="fProto" onchange="filterLeads()"><option value="">Todos os protocolos</option></select>
+          <button class="exp-btn" onclick="exportCSV()">⬇ CSV</button>
+          <div class="leads-n" id="leadsN">0 leads</div>
         </div>
-        <div style="overflow-x:auto;">
-          <table id="leadsTable">
-            <thead>
-              <tr>
-                <th>#</th>
-                <th>Nome</th>
-                <th>WhatsApp</th>
-                <th>Protocolo</th>
-                <th>IMC</th>
-                <th>Q1 – Queixa</th>
-                <th>Horário</th>
-                <th>Fonte</th>
-                <th>Data</th>
-                <th>Detalhes</th>
-              </tr>
-            </thead>
-            <tbody id="leadsBody"></tbody>
-          </table>
-        </div>
+        <div style="overflow-x:auto;"><table><thead><tr>
+          <th>#</th><th>Nome</th><th>WhatsApp</th><th>Protocolo</th><th>IMC</th>
+          <th>Q1 – Queixa</th><th>Horário</th><th>Fonte</th><th>Data</th><th>›</th>
+        </tr></thead><tbody id="leadsBody"></tbody></table></div>
       </div>
     </div>
 
-  </div><!-- /dash-body -->
-</div><!-- /screenDash -->
+  </div><!-- /body -->
+</div><!-- /sDash -->
 
 <script>
-// ── CONFIG ────────────────────────────────────────────────────────────────
-var PASSWORD    = 'reset2024';   // ← altere aqui se quiser
-var API_KEY     = 'br_dash_api';
-var REFRESH_MS  = 30000;
+// ── CONFIG ─────────────────────────────────────────────────────────────────
+var PASSWORD  = 'reset2024';
+var FB_KEY    = 'br_fb_cfg';
+var DEMO_MODE = false;
+var _db       = null;
+var allLeads  = [];
+var allSessions = {};
 
-var allLeads    = [];
-var refreshTimer = null;
-var demoMode    = false;
-
-// ── DEMO DATA ─────────────────────────────────────────────────────────────
-var DEMO = {
-  meta:{ generated_at:'Dados de demonstração', total_sessions:124, total_leads:47,
-         today_leads:12, mid_captures:34, conclusion_rate:38, top_source:'facebook' },
-  funnel:[
-    {step:'start',  label:'Início do quiz',          count:124, pct:100},
-    {step:'1',      label:'Q1 – Principal queixa',   count:108, pct:87},
-    {step:'2',      label:'Q2 – Como acorda',        count:97,  pct:78},
-    {step:'3',      label:'Q3 – Relação com comida', count:89,  pct:72},
-    {step:'4',      label:'Q4 – Tentativas',         count:81,  pct:65},
-    {step:'mid',    label:'Captura WhatsApp (meio)',  count:42,  pct:34},
-    {step:'5',      label:'Q5 – O que impediu',      count:72,  pct:58},
-    {step:'imc',    label:'IMC calculado',            count:68,  pct:55},
-    {step:'7',      label:'Q7 – Prazo desejado',     count:65,  pct:52},
-    {step:'8',      label:'Q8 – Como se sente',      count:62,  pct:50},
-    {step:'result', label:'Resultado visualizado',   count:54,  pct:44},
-    {step:'submit', label:'Formulário enviado',       count:47,  pct:38}
-  ],
-  leads:[
-    {id:1,timestamp:'15/05/2024 14:32',nome:'Maria Fernanda Silva',phone:'(11) 98765-4321',horario:'Tarde (12h–18h)',protocolo:'Body Reset · MedTirze Pro',imc:'IMC 29,3 (Sobrepeso)',q1:'Peso que não sai',q2:'Sempre cansada',q3:'Vivo de dieta em dieta',q4:'Sim, várias vezes',q5:'Nunca soube o que realmente funciona',q7:'O mais rápido possível',q8:'Determinada e pronta',utm_source:'facebook',utm_campaign:'camp-maio',session_id:'br-001'},
-    {id:2,timestamp:'15/05/2024 13:18',nome:'Ana Paula Rodrigues',phone:'(21) 99123-5678',horario:'Manhã (8h–12h)',protocolo:'Body Reset · MedTirze Ultra',imc:'IMC 34,1 (Obesidade Grau I)',q1:'Preocupação com saúde',q2:'Ansiosa logo cedo',q3:'Como pouco e não emagreço',q4:'Sim, com efeito sanfona',q5:'Nunca tive acompanhamento médico adequado',q7:'Em até 1 mês',q8:'Com medo de fracassar de novo',utm_source:'instagram',utm_campaign:'stories-mai',session_id:'br-002'},
-    {id:3,timestamp:'15/05/2024 11:45',nome:'Carla Regina Matos',phone:'(31) 97654-3210',horario:'Noite (18h–21h)',protocolo:'Body Reset · MedTirze Lite',imc:'IMC 26,8 (Sobrepeso)',q1:'Autoestima abalada',q2:'Razoável',q3:'Como bem, mas exagero à noite',q4:'Tentei, mas parei cedo',q5:'Falta de disciplina ou tempo',q7:'Em 3 meses',q8:'Esperançosa, mas cautelosa',utm_source:'google',utm_campaign:'pesq-emagrec',session_id:'br-003'},
-    {id:4,timestamp:'14/05/2024 16:22',nome:'Juliana Costa',phone:'(51) 96543-2109',horario:'Qualquer horário',protocolo:'Body Reset · MedTirze Pro',imc:'IMC 31,2 (Obesidade Grau I)',q1:'Cansaço constante',q2:'Sempre cansada',q3:'Como por ansiedade ou emoção',q4:'Sim, várias vezes',q5:'Custo dos tratamentos',q7:'O mais rápido possível',q8:'Cansada de sofrer com isso',utm_source:'facebook',utm_campaign:'camp-abril',session_id:'br-004'},
-    {id:5,timestamp:'14/05/2024 09:10',nome:'Renata Oliveira',phone:'(41) 95432-1098',horario:'Manhã (8h–12h)',protocolo:'Body Reset · MedTirze Ultra',imc:'IMC 37,5 (Obesidade Grau II+)',q1:'Preocupação com saúde',q2:'Sempre cansada',q3:'Como pouco e não emagreço',q4:'É a primeira vez que busco ajuda',q5:'Nunca tive acompanhamento médico adequado',q7:'O mais rápido possível',q8:'Determinada e pronta',utm_source:'Direto',utm_campaign:'',session_id:'br-005'}
-  ],
-  distributions:{
-    q1:{'Peso que não sai':21,'Cansaço constante':14,'Autoestima abalada':8,'Preocupação com saúde':4},
-    imc:{'Sobrepeso':18,'Obesidade Grau I':16,'Obesidade Grau II+':9,'Peso saudável':4},
-    utm:{'facebook':22,'instagram':13,'google':8,'Direto':4},
-    protocolo:{'Body Reset · MedTirze Pro':18,'Body Reset · MedTirze Ultra':16,'Body Reset · MedTirze Lite':9,'Body Reset · Definição Hormonal':4}
-  }
+// ── STEP LABELS ────────────────────────────────────────────────────────────
+var STEP_LABELS = {
+  'inicio':'Iniciando quiz','1':'Q1 – Principal queixa','2':'Q2 – Como acorda',
+  '3':'Q3 – Relação com comida','4':'Q4 – Tentativas','mid':'Captura WhatsApp',
+  '5':'Q5 – O que impediu','imc':'IMC calculado','7':'Q7 – Prazo desejado',
+  '8':'Q8 – Como se sente','result':'Visualizando resultado','success':'Lead confirmado ✓'
 };
 
-// ── SCRIPTS CODE STRING ────────────────────────────────────────────────────
-var SCRIPT_CODE = `// Cole ESTE código no Google Apps Script (Extensões → Apps Script)
-// Depois: Implantar → Nova implantação → App da Web → Qualquer pessoa
-
-var LEADS_SHEET  = 'Leads';
-var EVENTS_SHEET = 'Eventos';
-
-function getSheet(name) {
-  var ss = SpreadsheetApp.getActiveSpreadsheet();
-  var sh = ss.getSheetByName(name);
-  if (!sh) {
-    sh = ss.insertSheet(name);
-    if (name === LEADS_SHEET) {
-      sh.appendRow(['Data/Hora','Session ID','Nome','WhatsApp','Horário',
-        'Q1','Q2','Q3','Q4','Q5','IMC','Q7','Q8','Protocolo',
-        'UTM Source','UTM Medium','UTM Campaign','UTM Content',
-        'UTM Term','FBClid','GClid','Página']);
-      sh.getRange(1,1,1,22).setFontWeight('bold').setBackground('#C9847A').setFontColor('#fff');
-      sh.setFrozenRows(1);
-    }
-    if (name === EVENTS_SHEET) {
-      sh.appendRow(['Data/Hora','Session ID','Evento','Step','Dado',
-        'Nome','WhatsApp','UTM Source','UTM Medium','UTM Campaign','FBClid','Página']);
-      sh.getRange(1,1,1,12).setFontWeight('bold').setBackground('#1E1614').setFontColor('#fff');
-      sh.setFrozenRows(1);
-    }
-  }
-  return sh;
-}
-
-function doPost(e) {
-  try {
-    var data = JSON.parse(e.postData.contents);
-    var ts = Utilities.formatDate(new Date(),'GMT-3','dd/MM/yyyy HH:mm:ss');
-    getSheet(EVENTS_SHEET).appendRow([ts,data.session_id||'',data.evento||'form_submit',
-      data.step||'',data.dado||data.answer||'',data.nome||'',data.phone||'',
-      data.utm_source||'',data.utm_medium||'',data.utm_campaign||'',data.fbclid||'',data.pagina||'']);
-    if (!data.evento || data.evento === 'form_submit') {
-      getSheet(LEADS_SHEET).appendRow([ts,data.session_id||'',data.nome||'',data.phone||'',
-        data.horario||'',data.q1||'',data.q2||'',data.q3||'',data.q4||'',data.q5||'',
-        data.imc||'',data.q7||'',data.q8||'',data.protocolo||'',data.utm_source||'',
-        data.utm_medium||'',data.utm_campaign||'',data.utm_content||'',data.utm_term||'',
-        data.fbclid||'',data.gclid||'',data.pagina||'']);
-    }
-    return ContentService.createTextOutput(JSON.stringify({status:'ok'}))
-      .setMimeType(ContentService.MimeType.JSON);
-  } catch(err) {
-    return ContentService.createTextOutput(JSON.stringify({status:'error',message:err.toString()}))
-      .setMimeType(ContentService.MimeType.JSON);
-  }
-}
-
-function doGet(e) {
-  try {
-    var tz = 'GMT-3';
-    var now = new Date();
-    var todayStr = Utilities.formatDate(now,tz,'dd/MM/yyyy');
-    var lSheet = getSheet(LEADS_SHEET);
-    var lData = lSheet.getLastRow()>1 ? lSheet.getRange(2,1,lSheet.getLastRow()-1,22).getValues() : [];
-    var leads=[],distQ1={},distImc={},distUtm={},distHorario={},distProtocolo={};
-    lData.forEach(function(row,i){
-      var lead={id:i+1,timestamp:row[0]?row[0].toString():'',session_id:row[1]||'',
-        nome:row[2]||'',phone:row[3]||'',horario:row[4]||'',q1:row[5]||'',q2:row[6]||'',
-        q3:row[7]||'',q4:row[8]||'',q5:row[9]||'',imc:row[10]||'',q7:row[11]||'',
-        q8:row[12]||'',protocolo:row[13]||'',utm_source:row[14]||'',utm_medium:row[15]||'',
-        utm_campaign:row[16]||'',fbclid:row[19]||'',pagina:row[21]||''};
-      leads.push(lead);
-      if(lead.q1) distQ1[lead.q1]=(distQ1[lead.q1]||0)+1;
-      if(lead.protocolo) distProtocolo[lead.protocolo]=(distProtocolo[lead.protocolo]||0)+1;
-      var imcCls=(lead.imc.match(/\\(([^)]+)\\)/)||[])[1]||lead.imc||'N/A';
-      distImc[imcCls]=(distImc[imcCls]||0)+1;
-      var src=lead.utm_source||'Direto'; distUtm[src]=(distUtm[src]||0)+1;
-      if(lead.horario) distHorario[lead.horario]=(distHorario[lead.horario]||0)+1;
-    });
-    var eSheet=getSheet(EVENTS_SHEET);
-    var eData=eSheet.getLastRow()>1?eSheet.getRange(2,1,eSheet.getLastRow()-1,12).getValues():[];
-    var evSess={},allSess={};
-    eData.forEach(function(row){
-      var ev=row[2]?row[2].toString():'',step=row[3]?row[3].toString():'',sid=row[1]?row[1].toString():'';
-      var key=ev+(step?'|'+step:'');
-      if(sid){allSess[sid]=true;if(!evSess[key])evSess[key]={};evSess[key][sid]=true;}
-    });
-    function uniq(k){return evSess[k]?Object.keys(evSess[k]).length:0;}
-    var totalSess=Object.keys(allSess).length||leads.length||1;
-    var totalLeads=leads.length;
-    var todayLeads=leads.filter(function(l){return l.timestamp.indexOf(todayStr)===0;}).length;
-    var midCap=Object.keys(evSess['mid_capture']||{}).length;
-    var funnelBase=Math.max(uniq('quiz_start'),totalSess);
-    var funnel=[
-      {step:'start',label:'Início do quiz',count:uniq('quiz_start')||funnelBase,pct:100},
-      {step:'1',label:'Q1 – Principal queixa',count:uniq('step_answer|1'),pct:0},
-      {step:'2',label:'Q2 – Como acorda',count:uniq('step_answer|2'),pct:0},
-      {step:'3',label:'Q3 – Relação com comida',count:uniq('step_answer|3'),pct:0},
-      {step:'4',label:'Q4 – Tentativas',count:uniq('step_answer|4'),pct:0},
-      {step:'mid',label:'Captura WhatsApp (meio)',count:midCap,pct:0},
-      {step:'5',label:'Q5 – O que impediu',count:uniq('step_answer|5'),pct:0},
-      {step:'imc',label:'IMC calculado',count:uniq('imc_calculado'),pct:0},
-      {step:'7',label:'Q7 – Prazo desejado',count:uniq('step_answer|7'),pct:0},
-      {step:'8',label:'Q8 – Como se sente',count:uniq('step_answer|8'),pct:0},
-      {step:'result',label:'Resultado visualizado',count:uniq('result_view'),pct:0},
-      {step:'submit',label:'Formulário enviado',count:totalLeads,pct:0}
-    ];
-    var maxV=funnel[0].count||1;
-    funnel.forEach(function(f){f.pct=Math.round((f.count/maxV)*100);});
-    return ContentService.createTextOutput(JSON.stringify({
-      meta:{generated_at:Utilities.formatDate(now,tz,"dd/MM/yyyy 'às' HH:mm:ss"),
-        total_sessions:totalSess,total_leads:totalLeads,today_leads:todayLeads,
-        mid_captures:midCap,conclusion_rate:totalLeads>0?Math.round((totalLeads/maxV)*100):0,
-        top_source:Object.keys(distUtm).sort(function(a,b){return distUtm[b]-distUtm[a];})[0]||'N/A'},
-      funnel:funnel,leads:leads.reverse(),
-      distributions:{q1:distQ1,imc:distImc,utm:distUtm,horario:distHorario,protocolo:distProtocolo}
-    })).setMimeType(ContentService.MimeType.JSON);
-  } catch(err){
-    return ContentService.createTextOutput(JSON.stringify({error:err.toString()}))
-      .setMimeType(ContentService.MimeType.JSON);
-  }
-}`;
+// ── DEMO DATA ──────────────────────────────────────────────────────────────
+var DEMO_SESSIONS = {
+  's001':{started_at:Date.now()-420000,_ts:Date.now()-15000,current_step:'result',progress_pct:98,utm_source:'facebook',utm_campaign:'camp-maio',q1:'Peso que não sai',q2:'Sempre cansada',q3:'Vivo de dieta em dieta',q4:'Sim, várias vezes',q5:'Nunca soube o que realmente funciona',imc:'IMC 29,3 (Sobrepeso)',imc_value:29.3,imc_classe:'Sobrepeso',q7:'O mais rápido possível',q8:'Determinada e pronta',result_viewed:true,submitted:true,submitted_at:Date.now()-12000,nome:'Maria Fernanda',phone:'(11) 98765-4321',horario:'Tarde (12h–18h)',protocolo:'Body Reset · MedTirze Pro'},
+  's002':{started_at:Date.now()-180000,_ts:Date.now()-45000,current_step:'4',progress_pct:50,utm_source:'instagram',utm_campaign:'stories-mai',q1:'Autoestima abalada',q2:'Ansiosa logo cedo',q3:'Como por ansiedade ou emoção',q4:'Sim, com efeito sanfona'},
+  's003':{started_at:Date.now()-90000,_ts:Date.now()-20000,current_step:'imc',progress_pct:68,utm_source:'facebook',utm_campaign:'camp-maio',q1:'Cansaço constante',q2:'Sempre cansada',q3:'Como pouco e não emagreço',q4:'Sim, várias vezes',q5:'Nunca tive acompanhamento médico adequado',imc:'IMC 34,1 (Obesidade Grau I)',imc_value:34.1,imc_classe:'Obesidade Grau I'},
+  's004':{started_at:Date.now()-3600000,_ts:Date.now()-3500000,current_step:'success',progress_pct:100,utm_source:'google',utm_campaign:'pesq-emagrec',q1:'Preocupação com saúde',q2:'Razoável',q3:'Como pouco e não emagreço',q4:'É a primeira vez que busco ajuda',q5:'Nunca tive acompanhamento médico adequado',imc:'IMC 37,5 (Obesidade Grau II+)',imc_value:37.5,imc_classe:'Obesidade Grau II+',q7:'O mais rápido possível',q8:'Determinada e pronta',result_viewed:true,submitted:true,submitted_at:Date.now()-3490000,nome:'Ana Paula Rodrigues',phone:'(21) 99123-5678',horario:'Manhã (8h–12h)',protocolo:'Body Reset · MedTirze Ultra'},
+  's005':{started_at:Date.now()-7200000,_ts:Date.now()-7100000,current_step:'success',progress_pct:100,utm_source:'facebook',utm_campaign:'camp-abril',q1:'Peso que não sai',q2:'Sempre cansada',q3:'Vivo de dieta em dieta',q4:'Sim, várias vezes',q5:'Falta de disciplina ou tempo',imc:'IMC 26,8 (Sobrepeso)',imc_value:26.8,imc_classe:'Sobrepeso',q7:'Em 3 meses',q8:'Esperançosa, mas cautelosa',result_viewed:true,submitted:true,submitted_at:Date.now()-7090000,nome:'Carla Regina Matos',phone:'(31) 97654-3210',horario:'Noite (18h–21h)',protocolo:'Body Reset · MedTirze Lite'},
+  's006':{started_at:Date.now()-240000,_ts:Date.now()-200000,current_step:'3',progress_pct:37,utm_source:'Direto',q1:'Cansaço constante',q2:'Razoável',q3:'Vivo de dieta em dieta'},
+  's007':{started_at:Date.now()-60000,_ts:Date.now()-30000,current_step:'2',progress_pct:25,utm_source:'facebook',utm_campaign:'camp-maio',q1:'Autoestima abalada',q2:'Razoável'}
+};
 
 // ── PASSWORD ───────────────────────────────────────────────────────────────
-function checkPass(){
-  var v = document.getElementById('passInput').value;
+function tryPass(){
+  var v = document.getElementById('passIn').value;
   if(v === PASSWORD){
-    sessionStorage.setItem('br_auth','1');
+    sessionStorage.setItem('br_ok','1');
     document.getElementById('passErr').textContent='';
-    var api = localStorage.getItem(API_KEY);
-    if(api) openDash(false);
-    else openSetup();
+    var cfg = getSavedCfg();
+    if(cfg) connectFirebase(cfg);
+    else showSetup();
   } else {
-    document.getElementById('passErr').textContent = 'Senha incorreta. Tente novamente.';
-    document.getElementById('passInput').value='';
+    document.getElementById('passErr').textContent='Senha incorreta.';
+    document.getElementById('passIn').value='';
   }
 }
 
-// ── SCREENS ────────────────────────────────────────────────────────────────
-function showScreen(id){
-  document.querySelectorAll('.screen').forEach(function(s){ s.classList.remove('active'); });
-  document.getElementById(id).classList.add('active');
-}
+// ── SETUP ──────────────────────────────────────────────────────────────────
+function showSetup(){ showScreen('sSetup'); var c=getSavedCfg(); if(c){document.getElementById('cfgKey').value=c.apiKey||'';document.getElementById('cfgDomain').value=c.authDomain||'';document.getElementById('cfgDb').value=c.databaseURL||'';document.getElementById('cfgProject').value=c.projectId||'';} }
+function openSetup(){ showSetup(); }
 
-function openSetup(){
-  document.getElementById('scriptCode').textContent = SCRIPT_CODE;
-  var saved = localStorage.getItem(API_KEY)||'';
-  document.getElementById('apiUrlInput').value = saved;
-  showScreen('screenSetup');
-}
-
-function saveApi(){
-  var url = document.getElementById('apiUrlInput').value.trim();
-  if(!url || url.indexOf('script.google.com')===-1){
-    document.getElementById('setupErr').textContent='Cole uma URL válida do Google Apps Script.';
+function saveFirebase(){
+  var cfg = {
+    apiKey:      document.getElementById('cfgKey').value.trim(),
+    authDomain:  document.getElementById('cfgDomain').value.trim(),
+    databaseURL: document.getElementById('cfgDb').value.trim(),
+    projectId:   document.getElementById('cfgProject').value.trim()
+  };
+  if(!cfg.databaseURL||cfg.databaseURL.indexOf('firebaseio.com')===-1){
+    document.getElementById('setupErr').textContent='Cole o databaseURL completo (termina em .firebaseio.com).';
     return;
   }
-  localStorage.setItem(API_KEY, url);
+  localStorage.setItem(FB_KEY, JSON.stringify(cfg));
   document.getElementById('setupErr').textContent='';
-  openDash(false);
+  connectFirebase(cfg);
 }
 
-function openDash(demo){
-  demoMode = demo;
-  showScreen('screenDash');
-  loadData();
-  if(refreshTimer) clearInterval(refreshTimer);
-  refreshTimer = setInterval(loadData, REFRESH_MS);
+function getSavedCfg(){
+  try{ var s=localStorage.getItem(FB_KEY); return s?JSON.parse(s):null; }catch(e){return null;}
 }
 
-// ── LOAD DATA ──────────────────────────────────────────────────────────────
-function loadData(){
-  var btn = document.getElementById('refreshBtn');
-  btn.classList.add('spinning');
-  hideError();
+function openDemo(){
+  DEMO_MODE = true;
+  showScreen('sDash');
+  renderAll(DEMO_SESSIONS);
+  // simulate live: refresh demo every 8s with small changes
+  setInterval(function(){
+    DEMO_SESSIONS['s007']._ts = Date.now();
+    DEMO_SESSIONS['s007'].progress_pct = Math.min(100, (DEMO_SESSIONS['s007'].progress_pct||0)+3);
+    renderAll(DEMO_SESSIONS);
+  }, 8000);
+}
 
-  if(demoMode){
-    setTimeout(function(){ renderDash(DEMO); btn.classList.remove('spinning'); },600);
+// ── FIREBASE ────────────────────────────────────────────────────────────────
+function connectFirebase(cfg){
+  showScreen('sDash');
+  try{
+    // avoid duplicate init
+    if(!firebase.apps.length) firebase.initializeApp(cfg);
+    else firebase.app(); // already initialized
+    _db = firebase.database();
+    hideErr();
+    // real-time listener — fires on every change
+    _db.ref('quiz').on('value', function(snap){
+      var data = snap.val() || {};
+      allSessions = data;
+      renderAll(data);
+      tick();
+    }, function(err){
+      showErr('Erro Firebase: '+err.message);
+    });
+  } catch(e){
+    showErr('Não foi possível conectar: '+e.message);
+  }
+}
+
+function manualRefresh(){
+  if(DEMO_MODE){ renderAll(DEMO_SESSIONS); return; }
+  var btn=document.getElementById('refreshBtn');
+  btn.classList.add('spin');
+  setTimeout(function(){ btn.classList.remove('spin'); }, 800);
+  // Firebase onValue already updates automatically; this just re-triggers render
+  if(_db) _db.ref('quiz').once('value',function(s){ renderAll(s.val()||{}); });
+}
+
+// ── RENDER ──────────────────────────────────────────────────────────────────
+function renderAll(sessions){
+  var list    = Object.values(sessions);
+  var now     = Date.now();
+  var todayStart = new Date(); todayStart.setHours(0,0,0,0);
+  var fiveMinsAgo = now - 5*60*1000;
+
+  var total    = list.length;
+  var leads    = list.filter(function(s){return s.submitted;});
+  var todayL   = leads.filter(function(s){return s.submitted_at >= todayStart.getTime();});
+  var midCap   = list.filter(function(s){return s.mid_captured;}).length;
+  var active   = list.filter(function(s){return s._ts >= fiveMinsAgo;});
+  var taxa     = total>0 ? Math.round(leads.length/total*100) : 0;
+  var utmCnt   = {};
+  list.forEach(function(s){var src=s.utm_source||'Direto';utmCnt[src]=(utmCnt[src]||0)+1;});
+  var topSrc   = Object.keys(utmCnt).sort(function(a,b){return utmCnt[b]-utmCnt[a];})[0]||'—';
+
+  // KPIs
+  set('vLeads', leads.length);
+  set('vHoje',  todayL.length);
+  set('vTaxa',  taxa+'%');
+  set('vSess',  total);
+  set('vMid',   midCap);
+  set('vSource',topSrc);
+  set('liveCount', active.length);
+  document.getElementById('vLeadsBadge').textContent = todayL.length+' hoje';
+  document.getElementById('vTaxaBadge').textContent  = taxa>=25?'↑ Ótimo':taxa>=15?'↑ Bom':'↓ Melhorar';
+  document.getElementById('vTaxaBadge').className    = 's-badge '+(taxa>=15?'up':'dn');
+  tick();
+
+  // Live sessions
+  renderLive(active);
+
+  // Funnel (based on fields present)
+  var funnelDef = [
+    {k:'start', label:'Início do quiz',         fn:function(s){return !!s.started_at;}},
+    {k:'q1',    label:'Q1 – Principal queixa',   fn:function(s){return !!s.q1;}},
+    {k:'q2',    label:'Q2 – Como acorda',        fn:function(s){return !!s.q2;}},
+    {k:'q3',    label:'Q3 – Relação com comida', fn:function(s){return !!s.q3;}},
+    {k:'q4',    label:'Q4 – Tentativas',         fn:function(s){return !!s.q4;}},
+    {k:'mid',   label:'Captura WhatsApp (meio)', fn:function(s){return !!s.mid_captured;}},
+    {k:'q5',    label:'Q5 – O que impediu',      fn:function(s){return !!s.q5;}},
+    {k:'imc',   label:'IMC calculado',           fn:function(s){return !!s.imc;}},
+    {k:'q7',    label:'Q7 – Prazo desejado',     fn:function(s){return !!s.q7;}},
+    {k:'q8',    label:'Q8 – Como se sente',      fn:function(s){return !!s.q8;}},
+    {k:'result',label:'Resultado visualizado',   fn:function(s){return !!s.result_viewed;}},
+    {k:'submit',label:'Formulário enviado',      fn:function(s){return !!s.submitted;}}
+  ];
+  var funnel = funnelDef.map(function(f){return {label:f.label, count:list.filter(f.fn).length};});
+  var base = funnel[0].count || 1;
+  renderFunnel(funnel, base);
+
+  // Distributions
+  var dQ1={}, dImc={}, dUtm={}, dProto={};
+  leads.forEach(function(s){
+    if(s.q1) dQ1[s.q1]=(dQ1[s.q1]||0)+1;
+    var ic=(s.imc_classe)||(s.imc||'').replace(/IMC [0-9,]+ \(/,'').replace(')','').trim()||'N/A';
+    if(ic) dImc[ic]=(dImc[ic]||0)+1;
+    if(s.protocolo) dProto[s.protocolo.replace('Body Reset · ','')]=(dProto[s.protocolo.replace('Body Reset · ','')]||0)+1;
+  });
+  list.forEach(function(s){var src=s.utm_source||'Direto';dUtm[src]=(dUtm[src]||0)+1;});
+  renderDist('dQ1',  dQ1,   ['#C9847A','#B8995A','#5B8DEF','#4CAF7D']);
+  renderDist('dImc', dImc,  ['#EF5B5B','#E5A94A','#4CAF7D','#5B8DEF']);
+  renderDist('dUtm', dUtm,  ['#5B8DEF','#C9847A','#4CAF7D','#9B6ED4']);
+  renderDist('dProto',dProto,['#C9847A','#B8995A','#5B8DEF','#4CAF7D']);
+
+  // Leads table
+  allLeads = leads.map(function(s,i){return Object.assign({_idx:i+1},s);}).reverse();
+  populateFilters();
+  filterLeads();
+}
+
+function renderLive(active){
+  if(!active.length){
+    document.getElementById('liveArea').innerHTML='<div class="live-empty">Nenhuma sessão ativa no momento. Compartilhe o quiz para ver os dados chegando em tempo real.</div>';
     return;
   }
-
-  var api = localStorage.getItem(API_KEY);
-  if(!api){ openSetup(); return; }
-
-  fetch(api, {method:'GET', redirect:'follow'})
-    .then(function(r){ return r.json(); })
-    .then(function(data){
-      if(data.error) throw new Error(data.error);
-      renderDash(data);
-    })
-    .catch(function(err){
-      showError('Não foi possível carregar: '+err.message+'. Verifique se a implantação está com acesso "Qualquer pessoa".');
-    })
-    .finally(function(){ btn.classList.remove('spinning'); });
+  var now = Date.now();
+  var html='<div class="live-grid">';
+  active.sort(function(a,b){return b._ts-a._ts;}).forEach(function(s){
+    var name = s.nome || s.mid_nome || 'Anônimo';
+    var step = STEP_LABELS[s.current_step] || s.current_step || 'Iniciou';
+    var pct  = s.progress_pct || 0;
+    var ago  = timeAgo(s._ts);
+    var cls  = s.submitted ? 'is-done' : 'is-active';
+    var dotCls = s.submitted ? 'done' : (now - s._ts < 60000 ? 'active' : 'idle');
+    html+='<div class="session-pill '+cls+'">'
+      +'<div class="sp-dot '+dotCls+'"></div>'
+      +'<div class="sp-name">'+esc(name)+'</div>'
+      +'<div class="sp-step">'+esc(step)+'</div>'
+      +'<div class="sp-bar"><div class="sp-fill" style="width:'+pct+'%"></div></div>'
+      +'<div class="sp-footer"><span class="sp-pct">'+pct+'%</span><span class="sp-ago">'+ago+'</span></div>'
+      +'</div>';
+  });
+  html+='</div>';
+  document.getElementById('liveArea').innerHTML = html;
 }
 
-function showError(msg){ document.getElementById('errorMsg').textContent=msg; document.getElementById('errorBar').classList.add('show'); }
-function hideError(){ document.getElementById('errorBar').classList.remove('show'); }
-
-// ── RENDER ─────────────────────────────────────────────────────────────────
-function renderDash(data){
-  var m = data.meta||{};
-  // stats
-  set('sTotal', m.total_leads||0);
-  set('sHoje', m.today_leads||0);
-  set('sTaxa', (m.conclusion_rate||0)+'%');
-  set('sMid', m.mid_captures||0);
-  set('sSessions', m.total_sessions||0);
-  set('sSource', m.top_source||'—');
-  document.getElementById('lastUpdate').textContent = 'Atualizado: '+(m.generated_at||'—');
-  document.getElementById('sTotalBadge').textContent = (m.today_leads||0)+' hoje';
-  document.getElementById('sTaxaBadge').textContent = (m.conclusion_rate>=30?'↑ Bom':'↓ Melhorar');
-  document.getElementById('sTaxaBadge').className = 'stat-badge '+(m.conclusion_rate>=30?'badge-up':'badge-down');
-
-  // funnel
-  renderFunnel(data.funnel||[]);
-
-  // distributions
-  var dist = data.distributions||{};
-  renderDist('distQ1',   dist.q1||{},   ['#C9847A','#B8995A','#5B8DEF','#4CAF7D']);
-  renderDist('distImc',  dist.imc||{},  ['#EF5B5B','#E5A94A','#4CAF7D','#5B8DEF']);
-  renderDist('distUtm',  dist.utm||{},  ['#5B8DEF','#C9847A','#4CAF7D','#9B6ED4']);
-  renderDist('distProto',dist.protocolo||{},['#C9847A','#B8995A','#5B8DEF','#4CAF7D']);
-
-  // leads
-  allLeads = data.leads||[];
-  populateFilters();
-  renderLeads(allLeads);
-}
-
-function set(id, val){ var el=document.getElementById(id); if(el) el.textContent=val; }
-
-function renderFunnel(rows){
+function renderFunnel(rows, base){
   var html='';
   var prev=100;
   rows.forEach(function(f,i){
-    var drop = i===0 ? '' : (f.pct-prev);
-    var dropHtml = i===0 ? '' : '<span class="'+(drop<0?'drop-neg':'drop-ok')+'">'+(drop<0?drop+'%':'—')+'</span>';
-    var barClass = f.pct>70?'top':f.pct>35?'mid':'low';
-    html+='<div class="funnel-row">'
-      +'<div class="funnel-label" title="'+f.label+'">'+f.label+'</div>'
-      +'<div class="funnel-bar-wrap"><div class="funnel-bar '+barClass+'" style="width:'+f.pct+'%"></div></div>'
-      +'<div class="funnel-pct">'+f.pct+'%</div>'
-      +'<div class="funnel-count">'+f.count+'</div>'
-      +'<div class="funnel-drop">'+dropHtml+'</div>'
+    var pct = Math.round(f.count/base*100);
+    var drop = i===0?'':pct-prev;
+    var dropHtml = i===0?'':('<span style="color:var(--red)">'+drop+'%</span>');
+    var cls = pct>70?'h':pct>35?'m':'l';
+    html+='<div class="f-row">'
+      +'<div class="f-lbl" title="'+f.label+'">'+f.label+'</div>'
+      +'<div class="f-bar-wrap"><div class="f-bar '+cls+'" style="width:'+pct+'%"></div></div>'
+      +'<div class="f-pct">'+pct+'%</div>'
+      +'<div class="f-cnt">'+f.count+'</div>'
+      +'<div class="f-drop">'+dropHtml+'</div>'
       +'</div>';
-    prev=f.pct;
+    prev=pct;
   });
-  document.getElementById('funnelRows').innerHTML = html||'<div style="color:var(--text3);font-size:13px;padding:8px 0;">Sem dados de funil ainda.</div>';
+  document.getElementById('funnelRows').innerHTML = html||'<div style="color:var(--text3);font-size:12px;padding:6px 0;">Sem dados ainda.</div>';
 }
 
 function renderDist(id, obj, colors){
-  var entries = Object.entries(obj).sort(function(a,b){return b[1]-a[1];});
-  var total = entries.reduce(function(s,e){return s+e[1];},0)||1;
-  if(!entries.length){ document.getElementById(id).innerHTML='<div style="color:var(--text3);font-size:13px;">Sem dados</div>'; return; }
-  var html='';
-  entries.forEach(function(e,i){
-    var pct=Math.round((e[1]/total)*100);
-    html+='<div class="dist-row">'
-      +'<div class="dist-label" title="'+e[0]+'">'+e[0]+'</div>'
-      +'<div class="dist-bar-wrap"><div class="dist-bar" style="width:'+pct+'%;background:'+(colors[i%colors.length]||'var(--rose)')+'"></div></div>'
-      +'<div class="dist-count">'+e[1]+'</div>'
-      +'<div class="dist-pct">'+pct+'%</div>'
+  var entries=Object.entries(obj).sort(function(a,b){return b[1]-a[1];});
+  var total=entries.reduce(function(s,e){return s+e[1];},0)||1;
+  if(!entries.length){document.getElementById(id).innerHTML='<div style="color:var(--text3);font-size:12px;">Sem dados</div>';return;}
+  document.getElementById(id).innerHTML=entries.map(function(e,i){
+    var pct=Math.round(e[1]/total*100);
+    return '<div class="d-row">'
+      +'<div class="d-lbl" title="'+e[0]+'">'+e[0]+'</div>'
+      +'<div class="d-bar-wrap"><div class="d-bar" style="width:'+pct+'%;background:'+(colors[i%colors.length])+'"></div></div>'
+      +'<div class="d-n">'+e[1]+'</div>'
+      +'<div class="d-p">'+pct+'%</div>'
       +'</div>';
-  });
-  document.getElementById(id).innerHTML=html;
+  }).join('');
 }
 
-// ── LEADS TABLE ───────────────────────────────────────────────────────────
+// ── LEADS TABLE ─────────────────────────────────────────────────────────────
 function populateFilters(){
-  var sources={}, protos={};
-  allLeads.forEach(function(l){
-    if(l.utm_source) sources[l.utm_source]=true;
-    if(l.protocolo) protos[l.protocolo]=true;
-  });
-  var srcSel=document.getElementById('filterSource');
-  var firstSrc=srcSel.options[0];
-  srcSel.innerHTML='';
-  srcSel.appendChild(firstSrc);
-  Object.keys(sources).forEach(function(s){ var o=document.createElement('option');o.value=s;o.textContent=s;srcSel.appendChild(o); });
-
-  var prSel=document.getElementById('filterProto');
-  var firstPr=prSel.options[0];
-  prSel.innerHTML='';
-  prSel.appendChild(firstPr);
-  Object.keys(protos).forEach(function(p){ var o=document.createElement('option');o.value=p;o.textContent=p.replace('Body Reset · ','');prSel.appendChild(o); });
+  var srcs={},protos={};
+  allLeads.forEach(function(l){if(l.utm_source)srcs[l.utm_source]=true;if(l.protocolo)protos[l.protocolo]=true;});
+  var ss=document.getElementById('fSrc'),first=ss.options[0];ss.innerHTML='';ss.appendChild(first);
+  Object.keys(srcs).forEach(function(s){var o=document.createElement('option');o.value=o.textContent=s;ss.appendChild(o);});
+  var ps=document.getElementById('fProto'),fp=ps.options[0];ps.innerHTML='';ps.appendChild(fp);
+  Object.keys(protos).forEach(function(p){var o=document.createElement('option');o.value=p;o.textContent=p.replace('Body Reset · ','');ps.appendChild(o);});
 }
 
 function filterLeads(q){
-  var search = (typeof q==='string'?q:(document.querySelector('.leads-search')||{}).value||'').toLowerCase();
-  var src = document.getElementById('filterSource').value;
-  var proto = document.getElementById('filterProto').value;
-  var filtered = allLeads.filter(function(l){
-    var matchSearch = !search||(l.nome||'').toLowerCase().includes(search)||(l.phone||'').includes(search)||(l.protocolo||'').toLowerCase().includes(search);
-    var matchSrc = !src||(l.utm_source||'')=== src;
-    var matchProto = !proto||(l.protocolo||'')=== proto;
-    return matchSearch && matchSrc && matchProto;
+  var search=(typeof q==='string'?q:document.querySelector('.tbl-search').value||'').toLowerCase();
+  var src=document.getElementById('fSrc').value;
+  var proto=document.getElementById('fProto').value;
+  var f=allLeads.filter(function(l){
+    var ms=!search||(l.nome||'').toLowerCase().includes(search)||(l.phone||'').includes(search)||(l.protocolo||'').toLowerCase().includes(search);
+    var msrc=!src||(l.utm_source||'')===src;
+    var mp=!proto||(l.protocolo||'')===proto;
+    return ms&&msrc&&mp;
   });
-  renderLeads(filtered);
+  renderLeads(f);
 }
 
 function renderLeads(leads){
-  document.getElementById('leadsCount').textContent = leads.length+' lead'+(leads.length!==1?'s':'');
+  document.getElementById('leadsN').textContent=leads.length+' lead'+(leads.length!==1?'s':'');
   if(!leads.length){
-    document.getElementById('leadsBody').innerHTML='<tr><td colspan="10"><div class="empty-state"><div class="empty-icon">📭</div><div class="empty-title">Nenhum lead encontrado</div><div class="empty-desc">Ajuste os filtros ou aguarde os primeiros preenchimentos.</div></div></td></tr>';
+    document.getElementById('leadsBody').innerHTML='<tr><td colspan="10"><div class="empty-state"><div class="empty-icon">📭</div><div class="empty-title">Nenhum lead ainda</div><div class="empty-desc">Os leads aparecem aqui assim que o formulário for enviado.</div></div></td></tr>';
     return;
   }
-
-  var protoColor = function(p){
-    if(!p) return 'badge-rose';
-    if(p.includes('Ultra')) return 'badge-gold';
-    if(p.includes('Pro')) return 'badge-rose';
-    if(p.includes('Lite')) return 'badge-blue';
-    return 'badge-neutral';
-  };
-
-  var html='';
-  leads.forEach(function(l){
-    var protoShort=(l.protocolo||'—').replace('Body Reset · ','');
-    html+='<tr onclick="toggleExpand('+l.id+')" id="row-'+l.id+'">'
-      +'<td class="mono muted">'+l.id+'</td>'
+  var cc=function(p){if(!p)return 'chip-rose';if(p.includes('Ultra'))return 'chip-gold';if(p.includes('Pro'))return 'chip-rose';if(p.includes('Lite'))return 'chip-blue';return 'chip-green';};
+  document.getElementById('leadsBody').innerHTML=leads.map(function(l,i){
+    var ps=l.protocolo||'';
+    var pShort=ps.replace('Body Reset · ','');
+    var imcShort=(l.imc||'—').replace('IMC ','').split(' ')[0];
+    var ts=l.submitted_at?new Date(l.submitted_at).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):(l._ts?new Date(l._ts).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'—');
+    return '<tr onclick="toggleRow(\''+i+'\')" id="row-'+i+'">'
+      +'<td class="mono dim">'+l._idx+'</td>'
       +'<td><strong>'+esc(l.nome||'—')+'</strong></td>'
       +'<td class="mono">'+esc(l.phone||'—')+'</td>'
-      +'<td><span class="badge '+protoColor(l.protocolo)+'">'+esc(protoShort)+'</span></td>'
-      +'<td class="muted">'+esc((l.imc||'—').replace('IMC ','').split(' ')[0])+'</td>'
-      +'<td class="muted">'+esc(l.q1||'—')+'</td>'
-      +'<td class="muted">'+esc((l.horario||'—').split(' ')[0])+'</td>'
-      +'<td><span class="badge badge-blue">'+esc(l.utm_source||'Direto')+'</span></td>'
-      +'<td class="mono muted" style="font-size:11px;">'+esc(l.timestamp||'—')+'</td>'
-      +'<td class="muted" style="font-size:18px;text-align:center;" id="arrow-'+l.id+'">›</td>'
+      +'<td><span class="chip '+cc(ps)+'">'+esc(pShort||'—')+'</span></td>'
+      +'<td class="dim">'+esc(imcShort)+'</td>'
+      +'<td class="dim">'+esc(l.q1||'—')+'</td>'
+      +'<td class="dim">'+esc((l.horario||'—').split(' ')[0])+'</td>'
+      +'<td><span class="chip chip-blue">'+esc(l.utm_source||'Direto')+'</span></td>'
+      +'<td class="mono dim" style="font-size:10px;">'+ts+'</td>'
+      +'<td style="text-align:center;font-size:16px;" id="arrow-'+i+'">›</td>'
       +'</tr>'
-      +'<tr class="expand-row" id="expand-'+l.id+'" style="display:none;">'
-      +'<td colspan="10">'+buildExpandContent(l)+'</td>'
+      +'<tr id="expand-'+i+'" style="display:none;">'
+      +'<td class="expand-td" colspan="10">'+buildExpand(l)+'</td>'
       +'</tr>';
-  });
-  document.getElementById('leadsBody').innerHTML=html;
-}
-
-function buildExpandContent(l){
-  var items=[
-    {k:'Q1 – Principal queixa',v:l.q1},
-    {k:'Q2 – Como acorda',v:l.q2},
-    {k:'Q3 – Relação com comida',v:l.q3},
-    {k:'Q4 – Tentativas anteriores',v:l.q4},
-    {k:'Q5 – O que impediu',v:l.q5},
-    {k:'IMC calculado',v:l.imc},
-    {k:'Q7 – Prazo desejado',v:l.q7},
-    {k:'Q8 – Como se sente',v:l.q8},
-    {k:'Protocolo recomendado',v:l.protocolo},
-    {k:'Horário preferido',v:l.horario},
-    {k:'UTM Source',v:l.utm_source},
-    {k:'UTM Campaign',v:l.utm_campaign},
-    {k:'FBClid',v:l.fbclid?'Sim ('+l.fbclid.slice(0,12)+'...)':'—'},
-    {k:'Session ID',v:l.session_id},
-    {k:'Página de origem',v:l.pagina}
-  ];
-  var grid=items.map(function(i){
-    return '<div class="expand-item"><div class="expand-key">'+i.k+'</div><div class="expand-val '+(i.v?'':'empty')+'">'+esc(i.v||'Não respondido')+'</div></div>';
   }).join('');
-  return '<div class="expand-content"><div class="expand-grid">'+grid+'</div></div>';
 }
 
-function toggleExpand(id){
-  var row = document.getElementById('expand-'+id);
-  var mainRow = document.getElementById('row-'+id);
-  var arrow = document.getElementById('arrow-'+id);
-  var isOpen = row.style.display!=='none';
-  row.style.display = isOpen?'none':'table-row';
-  mainRow.classList.toggle('expanded', !isOpen);
-  arrow.textContent = isOpen?'›':'⌄';
+function buildExpand(l){
+  var items=[
+    {k:'Q1 – Principal queixa',v:l.q1},{k:'Q2 – Como acorda',v:l.q2},
+    {k:'Q3 – Relação com comida',v:l.q3},{k:'Q4 – Tentativas',v:l.q4},
+    {k:'Q5 – O que impediu',v:l.q5},{k:'IMC calculado',v:l.imc},
+    {k:'Q7 – Prazo desejado',v:l.q7},{k:'Q8 – Como se sente',v:l.q8},
+    {k:'Protocolo',v:l.protocolo},{k:'Horário preferido',v:l.horario},
+    {k:'UTM Source',v:l.utm_source},{k:'UTM Campaign',v:l.utm_campaign},
+    {k:'Captura parcial',v:l.mid_captured?'Sim (WhatsApp fornecido no meio)':'Não'},
+    {k:'Session ID',v:l.session_id||'N/A'},{k:'Página',v:l.pagina}
+  ];
+  return '<div class="expand-body"><div class="exp-grid">'+items.map(function(it){
+    return '<div class="exp-item"><div class="exp-k">'+it.k+'</div><div class="exp-v '+(it.v?'':'empty')+'">'+esc(it.v||'Não respondido')+'</div></div>';
+  }).join('')+'</div></div>';
 }
 
-// ── EXPORT CSV ─────────────────────────────────────────────────────────────
+function toggleRow(i){
+  var ex=document.getElementById('expand-'+i);
+  var row=document.getElementById('row-'+i);
+  var arrow=document.getElementById('arrow-'+i);
+  var open=ex.style.display!=='none';
+  ex.style.display=open?'none':'table-row';
+  row.classList.toggle('open-row',!open);
+  arrow.textContent=open?'›':'⌄';
+}
+
+// ── EXPORT ─────────────────────────────────────────────────────────────────
 function exportCSV(){
-  var cols=['id','timestamp','nome','phone','horario','protocolo','imc','q1','q2','q3','q4','q5','q7','q8','utm_source','utm_medium','utm_campaign','fbclid','session_id'];
+  var cols=['nome','phone','horario','protocolo','imc','q1','q2','q3','q4','q5','q7','q8','utm_source','utm_campaign','submitted_at'];
   var rows=[cols.join(';')];
   allLeads.forEach(function(l){
-    rows.push(cols.map(function(c){ return '"'+(l[c]||'').toString().replace(/"/g,'""')+'"'; }).join(';'));
+    rows.push(cols.map(function(c){
+      var v=c==='submitted_at'&&l[c]?new Date(l[c]).toLocaleString('pt-BR'):(l[c]||'');
+      return '"'+String(v).replace(/"/g,'""')+'"';
+    }).join(';'));
   });
-  var blob=new Blob(['﻿'+rows.join('\n')],{type:'text/csv;charset=utf-8;'});
   var a=document.createElement('a');
-  a.href=URL.createObjectURL(blob);
-  a.download='bodyReset-leads-'+new Date().toISOString().slice(0,10)+'.csv';
+  a.href=URL.createObjectURL(new Blob(['﻿'+rows.join('\n')],{type:'text/csv;charset=utf-8;'}));
+  a.download='leads-'+new Date().toISOString().slice(0,10)+'.csv';
   a.click();
 }
 
-// ── UTILS ──────────────────────────────────────────────────────────────────
-function esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
-
-function copyScript(){
-  var code=document.getElementById('scriptCode').textContent;
-  navigator.clipboard.writeText(code).then(function(){
-    var btn=document.querySelector('.copy-btn');btn.textContent='✅ Copiado!';
-    setTimeout(function(){btn.textContent='📋 Copiar';},2000);
-  }).catch(function(){
-    var ta=document.createElement('textarea');ta.value=code;document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);
-    var btn=document.querySelector('.copy-btn');btn.textContent='✅ Copiado!';
-    setTimeout(function(){btn.textContent='📋 Copiar';},2000);
-  });
+// ── UTILS ───────────────────────────────────────────────────────────────────
+function set(id,v){var el=document.getElementById(id);if(el)el.textContent=v;}
+function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function showErr(m){document.getElementById('errMsg').textContent=m;document.getElementById('errBar').classList.add('show');}
+function hideErr(){document.getElementById('errBar').classList.remove('show');}
+function showScreen(id){document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('active');});document.getElementById(id).classList.add('active');}
+function tick(){document.getElementById('tbTime').textContent=new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit',second:'2-digit'});}
+function timeAgo(ts){
+  var d=Date.now()-ts;
+  if(d<5000) return 'agora';
+  if(d<60000) return Math.floor(d/1000)+'s atrás';
+  if(d<3600000) return Math.floor(d/60000)+'min atrás';
+  return Math.floor(d/3600000)+'h atrás';
+}
+function copyRules(){
+  var t=document.getElementById('rulesCode').textContent;
+  navigator.clipboard.writeText(t).catch(function(){var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);});
+  var btn=document.querySelector('.copy-btn');btn.textContent='✅ Copiado!';setTimeout(function(){btn.textContent='📋 Copiar';},2000);
 }
 
-// ── INIT ───────────────────────────────────────────────────────────────────
-(function(){
-  if(sessionStorage.getItem('br_auth')==='1'){
-    var api=localStorage.getItem(API_KEY);
-    if(api) openDash(false);
-    else openSetup();
-  }
-})();
+// update clock every second
+setInterval(tick,1000);
+
+// ── INIT ────────────────────────────────────────────────────────────────────
+if(sessionStorage.getItem('br_ok')==='1'){
+  var cfg=getSavedCfg();
+  if(cfg) connectFirebase(cfg);
+  else showSetup();
+}
 </script>
 </body>
 </html>

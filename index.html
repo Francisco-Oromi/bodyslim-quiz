@@ -7,6 +7,8 @@
 <meta name="description" content="Avaliação médica gratuita e personalizada. Descubra seu protocolo ideal em 2 minutos. +500 pacientes atendidos.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
 <style>
 :root{
   --rose:#C9847A;--rose-dark:#A8635A;--rose-pale:#F8EDEA;
@@ -860,6 +862,30 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellips
 var WHATSAPP = '551151967459';
 var WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbzZMOhP9mnCbqBGASNPgNPJzGD2Y3mI28yZRONELTRNSHcQQwo0s9TDZdt_oupUg5hG8g/exec';
 
+// ── FIREBASE (preencha com os valores do seu projeto) ────────────────────
+var FIREBASE_CONFIG = {
+  apiKey:      "",
+  authDomain:  "",
+  databaseURL: "",   // ex: https://meu-projeto-default-rtdb.firebaseio.com
+  projectId:   ""
+};
+var _fbDb = null;
+(function(){
+  if(FIREBASE_CONFIG.databaseURL){
+    try{ firebase.initializeApp(FIREBASE_CONFIG); _fbDb = firebase.database(); }catch(e){}
+  }
+})();
+
+// Grava / merge dados na sessão ativa
+function fbWrite(data){
+  if(!_fbDb) return;
+  try{
+    _fbDb.ref('quiz/'+SESSION_ID).update(
+      Object.assign({_ts: Date.now()}, data)
+    );
+  }catch(e){}
+}
+
 // ── SESSION ID ───────────────────────────────────────────────────────────
 var SESSION_ID = (function(){
   var key='br_sid';
@@ -913,14 +939,29 @@ function startQuiz(){
   document.getElementById('progressWrap').style.display = 'block';
   document.getElementById('floatWpp').style.display = 'flex';
   trackEvent('quiz_start', {});
+  fbWrite({
+    started_at: Date.now(),
+    current_step: 'inicio',
+    progress_pct: 0,
+    utm_source:   UTM_PARAMS['utm_source']   || '',
+    utm_medium:   UTM_PARAMS['utm_medium']   || '',
+    utm_campaign: UTM_PARAMS['utm_campaign'] || '',
+    fbclid:       UTM_PARAMS['fbclid']       || '',
+    pagina:       window.location.href
+  });
   goTo(1);
 }
+
+var STEP_PCT = {1:12,2:25,3:37,4:50,'mid':50,5:62,'imc':68,7:75,8:87,'loading':90,'ad':92,'g1':94,'testem':96,'result':98,'success':100};
 
 function pick(el, step){
   el.parentElement.querySelectorAll('.opt').forEach(function(o){ o.classList.remove('sel'); });
   el.classList.add('sel');
   answers[step] = el.querySelector('.opt-label').textContent.trim();
   trackEvent('step_answer', {step: step, dado: answers[step]});
+  var upd = {current_step: String(step), progress_pct: STEP_PCT[step]||0};
+  upd['q'+step] = answers[step];
+  fbWrite(upd);
   var btn = document.getElementById('next'+step);
   if(btn){ btn.classList.add('show'); setTimeout(function(){ if(window.innerWidth<=520) btn.click(); }, 600); }
 }
@@ -935,7 +976,9 @@ function goTo(target){
     updateProgress(target);
     window.scrollTo({top:0,behavior:'smooth'});
     if(target==='loading') runLoading();
-    if(target==='result'){ buildResult(); startCountdown(); trackEvent('result_view', {}); }
+    if(target==='result'){ buildResult(); startCountdown(); trackEvent('result_view', {}); fbWrite({current_step:'result', progress_pct:98, result_viewed:true}); }
+    if(target==='success') fbWrite({current_step:'success', progress_pct:100});
+    if(target==='mid') fbWrite({current_step:'mid', progress_pct:50});
     if(typeof target==='number'||target==='imc') trackEvent('step_view', {step: target});
   }
 }
@@ -966,6 +1009,7 @@ function saveMid(){
   if(nome && phone){
     midLeadSaved = true;
     trackEvent('mid_capture', {nome:nome, phone:phone});
+    fbWrite({mid_nome: nome, mid_phone: phone, mid_captured: true});
   }
   goTo(5);
 }
@@ -995,6 +1039,7 @@ function calcIMC(){
   document.getElementById('imcResult').style.display = 'block';
   answers['imc'] = 'IMC '+fmt+' ('+cls+')';
   trackEvent('imc_calculado', {dado: answers['imc']});
+  fbWrite({current_step:'imc', progress_pct:68, imc: answers['imc'], imc_value: parseFloat(fmt.replace(',','.')), imc_classe: cls});
 }
 
 // ── LOADING ───────────────────────────────────────────────────────────────
@@ -1197,6 +1242,19 @@ function submitForm(){
     pagina:window.location.href
   };
   sendWebhook(payload);
+  fbWrite({
+    submitted:    true,
+    submitted_at: Date.now(),
+    current_step: 'success',
+    progress_pct: 100,
+    nome:     nome,
+    phone:    phone,
+    horario:  horario||'A combinar',
+    protocolo: document.getElementById('protoName').textContent,
+    q1: answers[1]||'', q2: answers[2]||'', q3: answers[3]||'',
+    q4: answers[4]||'', q5: answers[5]||'', imc: answers['imc']||'',
+    q7: answers[7]||'', q8: answers[8]||''
+  });
 
   var quiz='';
   var keys=[1,2,3,4,5,'imc',7,8];
