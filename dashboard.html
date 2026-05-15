@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Body Reset · Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0B0E17; --card:#141720; --card2:#1A1E2E;
+  --border:rgba(255,255,255,0.07); --border2:rgba(255,255,255,0.12);
+  --rose:#C9847A; --rose-dark:#A8635A; --rose-pale:rgba(201,132,122,0.12);
+  --gold:#B8995A; --gold-pale:rgba(184,153,90,0.12);
+  --green:#4CAF7D; --green-pale:rgba(76,175,125,0.12);
+  --blue:#5B8DEF; --blue-pale:rgba(91,141,239,0.12);
+  --red:#EF5B5B; --red-pale:rgba(239,91,91,0.12);
+  --text:#F0F2F8; --text2:#8890A8; --text3:#555C78;
+  --shadow:0 4px 24px rgba(0,0,0,0.4);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{font-size:15px;}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;}
+
+/* ── SCREENS ── */
+.screen{display:none;min-height:100vh;}
+.screen.active{display:flex;}
+
+/* ── PASSWORD ── */
+#screenPass{align-items:center;justify-content:center;padding:24px;}
+.pass-box{background:var(--card);border:1px solid var(--border2);border-radius:20px;padding:40px;max-width:380px;width:100%;text-align:center;}
+.pass-logo{font-family:'DM Sans',sans-serif;font-size:22px;font-weight:700;color:var(--text);margin-bottom:6px;}
+.pass-logo span{color:var(--rose);}
+.pass-sub{font-size:13px;color:var(--text2);margin-bottom:28px;}
+.pass-label{display:block;font-size:12px;font-weight:600;color:var(--text2);margin-bottom:8px;text-align:left;letter-spacing:1px;text-transform:uppercase;}
+.pass-input{width:100%;padding:14px 16px;background:var(--bg);border:1px solid var(--border2);border-radius:12px;font-family:'DM Sans',sans-serif;font-size:16px;color:var(--text);outline:none;letter-spacing:4px;text-align:center;margin-bottom:16px;}
+.pass-input:focus{border-color:var(--rose);}
+.pass-btn{width:100%;padding:14px;background:linear-gradient(135deg,var(--rose),var(--rose-dark));color:#fff;border:none;border-radius:12px;font-family:'DM Sans',sans-serif;font-size:15px;font-weight:600;cursor:pointer;}
+.pass-err{font-size:13px;color:var(--red);margin-top:10px;min-height:18px;}
+.pass-hint{font-size:12px;color:var(--text3);margin-top:16px;}
+
+/* ── SETUP ── */
+#screenSetup{flex-direction:column;align-items:center;justify-content:center;padding:32px 24px;}
+.setup-box{background:var(--card);border:1px solid var(--border2);border-radius:20px;padding:36px;max-width:680px;width:100%;}
+.setup-title{font-size:22px;font-weight:700;color:var(--text);margin-bottom:8px;}
+.setup-desc{font-size:14px;color:var(--text2);line-height:1.7;margin-bottom:28px;}
+.setup-steps{counter-reset:step;display:flex;flex-direction:column;gap:14px;margin-bottom:28px;}
+.setup-step{display:flex;gap:14px;align-items:flex-start;}
+.setup-step::before{counter-increment:step;content:counter(step);width:26px;height:26px;border-radius:50%;background:var(--rose);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.setup-step p{font-size:14px;color:var(--text);line-height:1.6;padding-top:2px;}
+.setup-step strong{color:var(--rose);}
+.code-block{background:var(--bg);border:1px solid var(--border2);border-radius:12px;padding:16px;margin-bottom:24px;position:relative;overflow:hidden;}
+.code-block pre{font-family:'DM Mono',monospace;font-size:11px;color:#A8C4FF;line-height:1.7;overflow-x:auto;white-space:pre-wrap;word-break:break-all;max-height:220px;}
+.copy-btn{position:absolute;top:10px;right:10px;background:var(--card2);border:1px solid var(--border2);color:var(--text2);font-size:11px;font-weight:600;padding:5px 10px;border-radius:6px;cursor:pointer;}
+.copy-btn:hover{color:var(--text);}
+.setup-url-row{display:flex;gap:10px;margin-bottom:20px;}
+.setup-url-input{flex:1;padding:13px 16px;background:var(--bg);border:1px solid var(--border2);border-radius:10px;font-family:'DM Sans',sans-serif;font-size:14px;color:var(--text);outline:none;}
+.setup-url-input:focus{border-color:var(--rose);}
+.setup-url-btn{padding:13px 20px;background:var(--rose);color:#fff;border:none;border-radius:10px;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap;}
+.setup-skip{font-size:13px;color:var(--text3);text-align:center;cursor:pointer;}
+.setup-skip:hover{color:var(--text2);}
+
+/* ── MAIN DASHBOARD ── */
+#screenDash{flex-direction:column;}
+
+/* TOP BAR */
+.topbar{background:var(--card);border-bottom:1px solid var(--border);padding:0 28px;height:56px;display:flex;align-items:center;gap:20px;position:sticky;top:0;z-index:50;}
+.tb-logo{font-size:17px;font-weight:700;color:var(--text);}
+.tb-logo span{color:var(--rose);}
+.tb-sep{width:1px;height:20px;background:var(--border);}
+.tb-title{font-size:13px;font-weight:600;color:var(--text2);letter-spacing:.5px;}
+.tb-right{margin-left:auto;display:flex;align-items:center;gap:12px;}
+.live-badge{display:flex;align-items:center;gap:6px;background:var(--green-pale);border:1px solid rgba(76,175,125,0.25);border-radius:20px;padding:4px 12px;font-size:12px;font-weight:600;color:var(--green);}
+.live-dot{width:7px;height:7px;border-radius:50%;background:var(--green);animation:blink 1.5s infinite;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:.3;}}
+.last-update{font-size:12px;color:var(--text3);}
+.refresh-btn{background:var(--card2);border:1px solid var(--border2);color:var(--text2);padding:6px 12px;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:6px;}
+.refresh-btn:hover{color:var(--text);border-color:var(--rose);}
+.refresh-btn.spinning svg{animation:spin 1s linear infinite;}
+@keyframes spin{from{transform:rotate(0deg);}to{transform:rotate(360deg);}}
+.config-btn{background:transparent;border:1px solid var(--border2);color:var(--text2);padding:6px 12px;border-radius:8px;font-size:12px;cursor:pointer;}
+.config-btn:hover{color:var(--text);}
+
+/* MAIN CONTENT */
+.dash-body{padding:24px 28px;display:flex;flex-direction:column;gap:24px;}
+
+/* STATS */
+.stats-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;}
+.stat-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px 16px;position:relative;overflow:hidden;}
+.stat-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;border-radius:2px 2px 0 0;}
+.stat-card.rose::before{background:linear-gradient(90deg,var(--rose),var(--gold));}
+.stat-card.gold::before{background:linear-gradient(90deg,var(--gold),#D4B878);}
+.stat-card.green::before{background:var(--green);}
+.stat-card.blue::before{background:var(--blue);}
+.stat-card.red::before{background:var(--red);}
+.stat-card.purple::before{background:#9B6ED4;}
+.stat-icon{font-size:20px;margin-bottom:10px;}
+.stat-val{font-family:'DM Mono',monospace;font-size:28px;font-weight:500;color:var(--text);line-height:1;margin-bottom:6px;}
+.stat-lbl{font-size:12px;color:var(--text2);}
+.stat-badge{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:10px;margin-top:6px;}
+.badge-up{background:var(--green-pale);color:var(--green);}
+.badge-down{background:var(--red-pale);color:var(--red);}
+.badge-neutral{background:var(--blue-pale);color:var(--blue);}
+
+/* ERROR BAR */
+.error-bar{background:var(--red-pale);border:1px solid rgba(239,91,91,0.3);border-radius:10px;padding:12px 16px;font-size:13px;color:var(--red);display:none;align-items:center;gap:10px;}
+.error-bar.show{display:flex;}
+
+/* SECTION */
+.section-title{font-size:13px;font-weight:700;color:var(--text2);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:14px;display:flex;align-items:center;gap:10px;}
+.section-title::after{content:'';flex:1;height:1px;background:var(--border);}
+
+/* FUNNEL */
+.funnel-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:22px;}
+.funnel-row{display:flex;align-items:center;gap:14px;margin-bottom:10px;}
+.funnel-row:last-child{margin-bottom:0;}
+.funnel-label{width:220px;flex-shrink:0;font-size:13px;color:var(--text2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.funnel-bar-wrap{flex:1;height:26px;background:rgba(255,255,255,0.04);border-radius:6px;overflow:hidden;position:relative;}
+.funnel-bar{height:100%;border-radius:6px;min-width:2px;transition:width 1s cubic-bezier(.4,0,.2,1);}
+.funnel-bar.top{background:linear-gradient(90deg,var(--rose),var(--gold));}
+.funnel-bar.mid{background:linear-gradient(90deg,rgba(201,132,122,.7),rgba(184,153,90,.5));}
+.funnel-bar.low{background:rgba(201,132,122,.35);}
+.funnel-pct{width:44px;flex-shrink:0;font-family:'DM Mono',monospace;font-size:13px;color:var(--text);text-align:right;}
+.funnel-count{width:52px;flex-shrink:0;font-family:'DM Mono',monospace;font-size:12px;color:var(--text2);text-align:right;}
+.funnel-drop{width:54px;flex-shrink:0;font-size:11px;text-align:right;}
+.drop-neg{color:var(--red);}
+.drop-ok{color:var(--text3);}
+
+/* TWO COLS */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.dist-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:22px;}
+.dist-row{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
+.dist-row:last-child{margin-bottom:0;}
+.dist-label{flex:1;font-size:13px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.dist-bar-wrap{width:120px;height:6px;background:rgba(255,255,255,0.06);border-radius:3px;overflow:hidden;}
+.dist-bar{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--rose),var(--gold));transition:width 0.8s ease;}
+.dist-count{width:32px;font-family:'DM Mono',monospace;font-size:12px;color:var(--text2);text-align:right;}
+.dist-pct{width:36px;font-family:'DM Mono',monospace;font-size:11px;color:var(--text3);text-align:right;}
+
+/* LEADS TABLE */
+.leads-card{background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden;}
+.leads-header{padding:18px 22px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:14px;flex-wrap:wrap;}
+.leads-search{flex:1;min-width:200px;padding:9px 14px;background:var(--bg);border:1px solid var(--border2);border-radius:8px;font-family:'DM Sans',sans-serif;font-size:13px;color:var(--text);outline:none;}
+.leads-search:focus{border-color:var(--rose);}
+.filter-sel{padding:9px 12px;background:var(--bg);border:1px solid var(--border2);border-radius:8px;font-family:'DM Sans',sans-serif;font-size:13px;color:var(--text);outline:none;cursor:pointer;}
+.export-btn{padding:9px 16px;background:var(--green-pale);border:1px solid rgba(76,175,125,0.3);border-radius:8px;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:600;color:var(--green);cursor:pointer;white-space:nowrap;}
+.export-btn:hover{background:rgba(76,175,125,0.2);}
+.leads-count{font-size:12px;color:var(--text3);white-space:nowrap;}
+table{width:100%;border-collapse:collapse;}
+thead tr{background:var(--card2);}
+th{padding:11px 16px;text-align:left;font-size:11px;font-weight:700;color:var(--text3);letter-spacing:1px;text-transform:uppercase;border-bottom:1px solid var(--border);white-space:nowrap;}
+tbody tr{border-bottom:1px solid var(--border);cursor:pointer;transition:background .15s;}
+tbody tr:hover{background:rgba(255,255,255,0.02);}
+tbody tr:last-child{border-bottom:none;}
+tbody tr.expanded{background:var(--card2);}
+td{padding:13px 16px;font-size:13px;color:var(--text);}
+td.mono{font-family:'DM Mono',monospace;font-size:12px;}
+td.muted{color:var(--text2);}
+.prog-wrap{width:100px;height:5px;background:rgba(255,255,255,.06);border-radius:3px;overflow:hidden;}
+.prog-fill{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--rose),var(--gold));}
+.prog-pct{font-family:'DM Mono',monospace;font-size:11px;color:var(--text2);margin-top:3px;}
+.badge{display:inline-block;padding:2px 9px;border-radius:10px;font-size:11px;font-weight:600;}
+.badge-green{background:var(--green-pale);color:var(--green);}
+.badge-gold{background:var(--gold-pale);color:var(--gold);}
+.badge-rose{background:var(--rose-pale);color:var(--rose);}
+.badge-blue{background:var(--blue-pale);color:var(--blue);}
+.expand-row td{padding:0;}
+.expand-content{padding:18px 22px;background:var(--bg);border-top:1px solid var(--border);}
+.expand-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;}
+.expand-item{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:12px;}
+.expand-key{font-size:11px;font-weight:600;color:var(--text3);letter-spacing:.5px;text-transform:uppercase;margin-bottom:4px;}
+.expand-val{font-size:13px;color:var(--text);line-height:1.5;}
+.expand-val.empty{color:var(--text3);font-style:italic;}
+.empty-state{text-align:center;padding:48px 24px;}
+.empty-icon{font-size:40px;margin-bottom:12px;}
+.empty-title{font-size:16px;font-weight:600;color:var(--text2);margin-bottom:6px;}
+.empty-desc{font-size:13px;color:var(--text3);}
+
+/* RESPONSIVE */
+@media(max-width:1100px){.stats-grid{grid-template-columns:repeat(3,1fr);}}
+@media(max-width:800px){
+  .stats-grid{grid-template-columns:repeat(2,1fr);}
+  .two-col{grid-template-columns:1fr;}
+  .funnel-label{width:140px;}
+  .dash-body{padding:16px;}
+  .topbar{padding:0 16px;}
+  th:nth-child(n+5),td:nth-child(n+5){display:none;}
+}
+@media(max-width:500px){
+  .stats-grid{grid-template-columns:repeat(2,1fr);}
+  th:nth-child(n+4),td:nth-child(n+4){display:none;}
+}
+</style>
+</head>
+<body>
+
+<!-- ── SENHA ───────────────────────────────────────────────────────────── -->
+<div class="screen active" id="screenPass">
+  <div class="pass-box">
+    <div class="pass-logo">Body<span>Reset</span></div>
+    <div class="pass-sub">Painel de controle · Acesso restrito</div>
+    <label class="pass-label">Senha de acesso</label>
+    <input class="pass-input" type="password" id="passInput" placeholder="••••••••" onkeydown="if(event.key==='Enter')checkPass()">
+    <button class="pass-btn" onclick="checkPass()">Entrar no dashboard</button>
+    <div class="pass-err" id="passErr"></div>
+    <div class="pass-hint">Padrão: <strong>reset2024</strong> · Altere na linha PASSWORD do código</div>
+  </div>
+</div>
+
+<!-- ── CONFIGURAÇÃO ───────────────────────────────────────────────────── -->
+<div class="screen" id="screenSetup" style="flex-direction:column;align-items:center;justify-content:flex-start;padding:32px 24px;overflow-y:auto;">
+  <div class="setup-box">
+    <div class="setup-title">⚙️ Configurar fonte de dados</div>
+    <div class="setup-desc">O dashboard lê dados do seu Google Sheets via Apps Script. Siga os 5 passos abaixo uma única vez — leva 3 minutos.</div>
+
+    <div class="setup-steps">
+      <div class="setup-step"><p>Abra sua planilha no <strong>Google Sheets</strong> e acesse <strong>Extensões → Apps Script</strong></p></div>
+      <div class="setup-step"><p>Apague todo o conteúdo existente e cole o código abaixo (clique em "Copiar")</p></div>
+      <div class="setup-step"><p>Clique em <strong>Salvar</strong> (ícone de disquete), depois em <strong>Implantar → Nova implantação</strong></p></div>
+      <div class="setup-step"><p>Escolha: Tipo = <strong>App da Web</strong> · Executar como: <strong>Eu</strong> · Acesso: <strong>Qualquer pessoa</strong> → Implantar</p></div>
+      <div class="setup-step"><p>Copie a <strong>URL da implantação</strong> e cole no campo abaixo</p></div>
+    </div>
+
+    <div class="code-block">
+      <button class="copy-btn" onclick="copyScript()">📋 Copiar</button>
+      <pre id="scriptCode"></pre>
+    </div>
+
+    <div style="font-size:13px;font-weight:600;color:var(--text2);margin-bottom:8px;letter-spacing:.5px;text-transform:uppercase;">URL da sua implantação</div>
+    <div class="setup-url-row">
+      <input class="setup-url-input" type="url" id="apiUrlInput" placeholder="https://script.google.com/macros/s/...">
+      <button class="setup-url-btn" onclick="saveApi()">Salvar e abrir</button>
+    </div>
+    <div style="font-size:13px;color:var(--rose);margin-bottom:16px;min-height:18px;" id="setupErr"></div>
+    <div class="setup-skip" onclick="openDash(true)">Pular por enquanto (ver com dados de demonstração)</div>
+  </div>
+</div>
+
+<!-- ── DASHBOARD ──────────────────────────────────────────────────────── -->
+<div class="screen" id="screenDash" style="flex-direction:column;">
+
+  <!-- TOP BAR -->
+  <div class="topbar">
+    <div class="tb-logo">Body<span>Reset</span></div>
+    <div class="tb-sep"></div>
+    <div class="tb-title">Dashboard de Conversões</div>
+    <div class="tb-right">
+      <div class="live-badge"><div class="live-dot"></div>Ao vivo</div>
+      <div class="last-update" id="lastUpdate">—</div>
+      <button class="refresh-btn" id="refreshBtn" onclick="loadData()">
+        <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+        Atualizar
+      </button>
+      <button class="config-btn" onclick="openSetup()">⚙️</button>
+    </div>
+  </div>
+
+  <!-- BODY -->
+  <div class="dash-body">
+
+    <!-- ERROR -->
+    <div class="error-bar" id="errorBar">
+      ⚠️ <span id="errorMsg">Erro ao carregar dados.</span>
+      <button onclick="loadData()" style="margin-left:auto;background:none;border:1px solid var(--red);color:var(--red);padding:4px 10px;border-radius:6px;cursor:pointer;font-size:12px;">Tentar novamente</button>
+    </div>
+
+    <!-- STATS -->
+    <div>
+      <div class="section-title">Visão geral</div>
+      <div class="stats-grid">
+        <div class="stat-card rose">
+          <div class="stat-icon">🎯</div>
+          <div class="stat-val" id="sTotal">—</div>
+          <div class="stat-lbl">Total de leads</div>
+          <div class="stat-badge badge-neutral" id="sTotalBadge"></div>
+        </div>
+        <div class="stat-card gold">
+          <div class="stat-icon">📅</div>
+          <div class="stat-val" id="sHoje">—</div>
+          <div class="stat-lbl">Leads hoje</div>
+        </div>
+        <div class="stat-card green">
+          <div class="stat-icon">📊</div>
+          <div class="stat-val" id="sTaxa">—</div>
+          <div class="stat-lbl">Taxa de conclusão</div>
+          <div class="stat-badge badge-up" id="sTaxaBadge"></div>
+        </div>
+        <div class="stat-card blue">
+          <div class="stat-icon">📱</div>
+          <div class="stat-val" id="sMid">—</div>
+          <div class="stat-lbl">Captura parcial (mid)</div>
+        </div>
+        <div class="stat-card purple">
+          <div class="stat-icon">👁️</div>
+          <div class="stat-val" id="sSessions">—</div>
+          <div class="stat-lbl">Sessões iniciadas</div>
+        </div>
+        <div class="stat-card rose">
+          <div class="stat-icon">🔗</div>
+          <div class="stat-val" id="sSource" style="font-size:16px;padding-top:6px;">—</div>
+          <div class="stat-lbl">Top fonte de tráfego</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FUNNEL -->
+    <div>
+      <div class="section-title">Funil de conversão</div>
+      <div class="funnel-card">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:18px;font-size:12px;color:var(--text3);">
+          <span>Etapa</span>
+          <span style="margin-left:auto;">% do início</span>
+          <span style="width:52px;text-align:right;">Sessões</span>
+          <span style="width:54px;text-align:right;">Queda</span>
+        </div>
+        <div id="funnelRows"></div>
+      </div>
+    </div>
+
+    <!-- DISTRIBUTIONS -->
+    <div class="two-col">
+      <div class="dist-card">
+        <div class="section-title">Principal queixa (Q1)</div>
+        <div id="distQ1"><div style="color:var(--text3);font-size:13px;">Sem dados</div></div>
+      </div>
+      <div class="dist-card">
+        <div class="section-title">Classificação IMC</div>
+        <div id="distImc"><div style="color:var(--text3);font-size:13px;">Sem dados</div></div>
+      </div>
+      <div class="dist-card">
+        <div class="section-title">Fontes de tráfego</div>
+        <div id="distUtm"><div style="color:var(--text3);font-size:13px;">Sem dados</div></div>
+      </div>
+      <div class="dist-card">
+        <div class="section-title">Protocolo recomendado</div>
+        <div id="distProto"><div style="color:var(--text3);font-size:13px;">Sem dados</div></div>
+      </div>
+    </div>
+
+    <!-- LEADS TABLE -->
+    <div>
+      <div class="section-title">Leads cadastrados</div>
+      <div class="leads-card">
+        <div class="leads-header">
+          <input class="leads-search" type="text" placeholder="Buscar por nome, telefone ou protocolo..." oninput="filterLeads(this.value)">
+          <select class="filter-sel" id="filterSource" onchange="filterLeads()">
+            <option value="">Todas as fontes</option>
+          </select>
+          <select class="filter-sel" id="filterProto" onchange="filterLeads()">
+            <option value="">Todos os protocolos</option>
+          </select>
+          <button class="export-btn" onclick="exportCSV()">⬇ Exportar CSV</button>
+          <div class="leads-count" id="leadsCount">0 leads</div>
+        </div>
+        <div style="overflow-x:auto;">
+          <table id="leadsTable">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Nome</th>
+                <th>WhatsApp</th>
+                <th>Protocolo</th>
+                <th>IMC</th>
+                <th>Q1 – Queixa</th>
+                <th>Horário</th>
+                <th>Fonte</th>
+                <th>Data</th>
+                <th>Detalhes</th>
+              </tr>
+            </thead>
+            <tbody id="leadsBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /dash-body -->
+</div><!-- /screenDash -->
+
+<script>
+// ── CONFIG ────────────────────────────────────────────────────────────────
+var PASSWORD    = 'reset2024';   // ← altere aqui se quiser
+var API_KEY     = 'br_dash_api';
+var REFRESH_MS  = 30000;
+
+var allLeads    = [];
+var refreshTimer = null;
+var demoMode    = false;
+
+// ── DEMO DATA ─────────────────────────────────────────────────────────────
+var DEMO = {
+  meta:{ generated_at:'Dados de demonstração', total_sessions:124, total_leads:47,
+         today_leads:12, mid_captures:34, conclusion_rate:38, top_source:'facebook' },
+  funnel:[
+    {step:'start',  label:'Início do quiz',          count:124, pct:100},
+    {step:'1',      label:'Q1 – Principal queixa',   count:108, pct:87},
+    {step:'2',      label:'Q2 – Como acorda',        count:97,  pct:78},
+    {step:'3',      label:'Q3 – Relação com comida', count:89,  pct:72},
+    {step:'4',      label:'Q4 – Tentativas',         count:81,  pct:65},
+    {step:'mid',    label:'Captura WhatsApp (meio)',  count:42,  pct:34},
+    {step:'5',      label:'Q5 – O que impediu',      count:72,  pct:58},
+    {step:'imc',    label:'IMC calculado',            count:68,  pct:55},
+    {step:'7',      label:'Q7 – Prazo desejado',     count:65,  pct:52},
+    {step:'8',      label:'Q8 – Como se sente',      count:62,  pct:50},
+    {step:'result', label:'Resultado visualizado',   count:54,  pct:44},
+    {step:'submit', label:'Formulário enviado',       count:47,  pct:38}
+  ],
+  leads:[
+    {id:1,timestamp:'15/05/2024 14:32',nome:'Maria Fernanda Silva',phone:'(11) 98765-4321',horario:'Tarde (12h–18h)',protocolo:'Body Reset · MedTirze Pro',imc:'IMC 29,3 (Sobrepeso)',q1:'Peso que não sai',q2:'Sempre cansada',q3:'Vivo de dieta em dieta',q4:'Sim, várias vezes',q5:'Nunca soube o que realmente funciona',q7:'O mais rápido possível',q8:'Determinada e pronta',utm_source:'facebook',utm_campaign:'camp-maio',session_id:'br-001'},
+    {id:2,timestamp:'15/05/2024 13:18',nome:'Ana Paula Rodrigues',phone:'(21) 99123-5678',horario:'Manhã (8h–12h)',protocolo:'Body Reset · MedTirze Ultra',imc:'IMC 34,1 (Obesidade Grau I)',q1:'Preocupação com saúde',q2:'Ansiosa logo cedo',q3:'Como pouco e não emagreço',q4:'Sim, com efeito sanfona',q5:'Nunca tive acompanhamento médico adequado',q7:'Em até 1 mês',q8:'Com medo de fracassar de novo',utm_source:'instagram',utm_campaign:'stories-mai',session_id:'br-002'},
+    {id:3,timestamp:'15/05/2024 11:45',nome:'Carla Regina Matos',phone:'(31) 97654-3210',horario:'Noite (18h–21h)',protocolo:'Body Reset · MedTirze Lite',imc:'IMC 26,8 (Sobrepeso)',q1:'Autoestima abalada',q2:'Razoável',q3:'Como bem, mas exagero à noite',q4:'Tentei, mas parei cedo',q5:'Falta de disciplina ou tempo',q7:'Em 3 meses',q8:'Esperançosa, mas cautelosa',utm_source:'google',utm_campaign:'pesq-emagrec',session_id:'br-003'},
+    {id:4,timestamp:'14/05/2024 16:22',nome:'Juliana Costa',phone:'(51) 96543-2109',horario:'Qualquer horário',protocolo:'Body Reset · MedTirze Pro',imc:'IMC 31,2 (Obesidade Grau I)',q1:'Cansaço constante',q2:'Sempre cansada',q3:'Como por ansiedade ou emoção',q4:'Sim, várias vezes',q5:'Custo dos tratamentos',q7:'O mais rápido possível',q8:'Cansada de sofrer com isso',utm_source:'facebook',utm_campaign:'camp-abril',session_id:'br-004'},
+    {id:5,timestamp:'14/05/2024 09:10',nome:'Renata Oliveira',phone:'(41) 95432-1098',horario:'Manhã (8h–12h)',protocolo:'Body Reset · MedTirze Ultra',imc:'IMC 37,5 (Obesidade Grau II+)',q1:'Preocupação com saúde',q2:'Sempre cansada',q3:'Como pouco e não emagreço',q4:'É a primeira vez que busco ajuda',q5:'Nunca tive acompanhamento médico adequado',q7:'O mais rápido possível',q8:'Determinada e pronta',utm_source:'Direto',utm_campaign:'',session_id:'br-005'}
+  ],
+  distributions:{
+    q1:{'Peso que não sai':21,'Cansaço constante':14,'Autoestima abalada':8,'Preocupação com saúde':4},
+    imc:{'Sobrepeso':18,'Obesidade Grau I':16,'Obesidade Grau II+':9,'Peso saudável':4},
+    utm:{'facebook':22,'instagram':13,'google':8,'Direto':4},
+    protocolo:{'Body Reset · MedTirze Pro':18,'Body Reset · MedTirze Ultra':16,'Body Reset · MedTirze Lite':9,'Body Reset · Definição Hormonal':4}
+  }
+};
+
+// ── SCRIPTS CODE STRING ────────────────────────────────────────────────────
+var SCRIPT_CODE = `// Cole ESTE código no Google Apps Script (Extensões → Apps Script)
+// Depois: Implantar → Nova implantação → App da Web → Qualquer pessoa
+
+var LEADS_SHEET  = 'Leads';
+var EVENTS_SHEET = 'Eventos';
+
+function getSheet(name) {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sh = ss.getSheetByName(name);
+  if (!sh) {
+    sh = ss.insertSheet(name);
+    if (name === LEADS_SHEET) {
+      sh.appendRow(['Data/Hora','Session ID','Nome','WhatsApp','Horário',
+        'Q1','Q2','Q3','Q4','Q5','IMC','Q7','Q8','Protocolo',
+        'UTM Source','UTM Medium','UTM Campaign','UTM Content',
+        'UTM Term','FBClid','GClid','Página']);
+      sh.getRange(1,1,1,22).setFontWeight('bold').setBackground('#C9847A').setFontColor('#fff');
+      sh.setFrozenRows(1);
+    }
+    if (name === EVENTS_SHEET) {
+      sh.appendRow(['Data/Hora','Session ID','Evento','Step','Dado',
+        'Nome','WhatsApp','UTM Source','UTM Medium','UTM Campaign','FBClid','Página']);
+      sh.getRange(1,1,1,12).setFontWeight('bold').setBackground('#1E1614').setFontColor('#fff');
+      sh.setFrozenRows(1);
+    }
+  }
+  return sh;
+}
+
+function doPost(e) {
+  try {
+    var data = JSON.parse(e.postData.contents);
+    var ts = Utilities.formatDate(new Date(),'GMT-3','dd/MM/yyyy HH:mm:ss');
+    getSheet(EVENTS_SHEET).appendRow([ts,data.session_id||'',data.evento||'form_submit',
+      data.step||'',data.dado||data.answer||'',data.nome||'',data.phone||'',
+      data.utm_source||'',data.utm_medium||'',data.utm_campaign||'',data.fbclid||'',data.pagina||'']);
+    if (!data.evento || data.evento === 'form_submit') {
+      getSheet(LEADS_SHEET).appendRow([ts,data.session_id||'',data.nome||'',data.phone||'',
+        data.horario||'',data.q1||'',data.q2||'',data.q3||'',data.q4||'',data.q5||'',
+        data.imc||'',data.q7||'',data.q8||'',data.protocolo||'',data.utm_source||'',
+        data.utm_medium||'',data.utm_campaign||'',data.utm_content||'',data.utm_term||'',
+        data.fbclid||'',data.gclid||'',data.pagina||'']);
+    }
+    return ContentService.createTextOutput(JSON.stringify({status:'ok'}))
+      .setMimeType(ContentService.MimeType.JSON);
+  } catch(err) {
+    return ContentService.createTextOutput(JSON.stringify({status:'error',message:err.toString()}))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+}
+
+function doGet(e) {
+  try {
+    var tz = 'GMT-3';
+    var now = new Date();
+    var todayStr = Utilities.formatDate(now,tz,'dd/MM/yyyy');
+    var lSheet = getSheet(LEADS_SHEET);
+    var lData = lSheet.getLastRow()>1 ? lSheet.getRange(2,1,lSheet.getLastRow()-1,22).getValues() : [];
+    var leads=[],distQ1={},distImc={},distUtm={},distHorario={},distProtocolo={};
+    lData.forEach(function(row,i){
+      var lead={id:i+1,timestamp:row[0]?row[0].toString():'',session_id:row[1]||'',
+        nome:row[2]||'',phone:row[3]||'',horario:row[4]||'',q1:row[5]||'',q2:row[6]||'',
+        q3:row[7]||'',q4:row[8]||'',q5:row[9]||'',imc:row[10]||'',q7:row[11]||'',
+        q8:row[12]||'',protocolo:row[13]||'',utm_source:row[14]||'',utm_medium:row[15]||'',
+        utm_campaign:row[16]||'',fbclid:row[19]||'',pagina:row[21]||''};
+      leads.push(lead);
+      if(lead.q1) distQ1[lead.q1]=(distQ1[lead.q1]||0)+1;
+      if(lead.protocolo) distProtocolo[lead.protocolo]=(distProtocolo[lead.protocolo]||0)+1;
+      var imcCls=(lead.imc.match(/\\(([^)]+)\\)/)||[])[1]||lead.imc||'N/A';
+      distImc[imcCls]=(distImc[imcCls]||0)+1;
+      var src=lead.utm_source||'Direto'; distUtm[src]=(distUtm[src]||0)+1;
+      if(lead.horario) distHorario[lead.horario]=(distHorario[lead.horario]||0)+1;
+    });
+    var eSheet=getSheet(EVENTS_SHEET);
+    var eData=eSheet.getLastRow()>1?eSheet.getRange(2,1,eSheet.getLastRow()-1,12).getValues():[];
+    var evSess={},allSess={};
+    eData.forEach(function(row){
+      var ev=row[2]?row[2].toString():'',step=row[3]?row[3].toString():'',sid=row[1]?row[1].toString():'';
+      var key=ev+(step?'|'+step:'');
+      if(sid){allSess[sid]=true;if(!evSess[key])evSess[key]={};evSess[key][sid]=true;}
+    });
+    function uniq(k){return evSess[k]?Object.keys(evSess[k]).length:0;}
+    var totalSess=Object.keys(allSess).length||leads.length||1;
+    var totalLeads=leads.length;
+    var todayLeads=leads.filter(function(l){return l.timestamp.indexOf(todayStr)===0;}).length;
+    var midCap=Object.keys(evSess['mid_capture']||{}).length;
+    var funnelBase=Math.max(uniq('quiz_start'),totalSess);
+    var funnel=[
+      {step:'start',label:'Início do quiz',count:uniq('quiz_start')||funnelBase,pct:100},
+      {step:'1',label:'Q1 – Principal queixa',count:uniq('step_answer|1'),pct:0},
+      {step:'2',label:'Q2 – Como acorda',count:uniq('step_answer|2'),pct:0},
+      {step:'3',label:'Q3 – Relação com comida',count:uniq('step_answer|3'),pct:0},
+      {step:'4',label:'Q4 – Tentativas',count:uniq('step_answer|4'),pct:0},
+      {step:'mid',label:'Captura WhatsApp (meio)',count:midCap,pct:0},
+      {step:'5',label:'Q5 – O que impediu',count:uniq('step_answer|5'),pct:0},
+      {step:'imc',label:'IMC calculado',count:uniq('imc_calculado'),pct:0},
+      {step:'7',label:'Q7 – Prazo desejado',count:uniq('step_answer|7'),pct:0},
+      {step:'8',label:'Q8 – Como se sente',count:uniq('step_answer|8'),pct:0},
+      {step:'result',label:'Resultado visualizado',count:uniq('result_view'),pct:0},
+      {step:'submit',label:'Formulário enviado',count:totalLeads,pct:0}
+    ];
+    var maxV=funnel[0].count||1;
+    funnel.forEach(function(f){f.pct=Math.round((f.count/maxV)*100);});
+    return ContentService.createTextOutput(JSON.stringify({
+      meta:{generated_at:Utilities.formatDate(now,tz,"dd/MM/yyyy 'às' HH:mm:ss"),
+        total_sessions:totalSess,total_leads:totalLeads,today_leads:todayLeads,
+        mid_captures:midCap,conclusion_rate:totalLeads>0?Math.round((totalLeads/maxV)*100):0,
+        top_source:Object.keys(distUtm).sort(function(a,b){return distUtm[b]-distUtm[a];})[0]||'N/A'},
+      funnel:funnel,leads:leads.reverse(),
+      distributions:{q1:distQ1,imc:distImc,utm:distUtm,horario:distHorario,protocolo:distProtocolo}
+    })).setMimeType(ContentService.MimeType.JSON);
+  } catch(err){
+    return ContentService.createTextOutput(JSON.stringify({error:err.toString()}))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+}`;
+
+// ── PASSWORD ───────────────────────────────────────────────────────────────
+function checkPass(){
+  var v = document.getElementById('passInput').value;
+  if(v === PASSWORD){
+    sessionStorage.setItem('br_auth','1');
+    document.getElementById('passErr').textContent='';
+    var api = localStorage.getItem(API_KEY);
+    if(api) openDash(false);
+    else openSetup();
+  } else {
+    document.getElementById('passErr').textContent = 'Senha incorreta. Tente novamente.';
+    document.getElementById('passInput').value='';
+  }
+}
+
+// ── SCREENS ────────────────────────────────────────────────────────────────
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(function(s){ s.classList.remove('active'); });
+  document.getElementById(id).classList.add('active');
+}
+
+function openSetup(){
+  document.getElementById('scriptCode').textContent = SCRIPT_CODE;
+  var saved = localStorage.getItem(API_KEY)||'';
+  document.getElementById('apiUrlInput').value = saved;
+  showScreen('screenSetup');
+}
+
+function saveApi(){
+  var url = document.getElementById('apiUrlInput').value.trim();
+  if(!url || url.indexOf('script.google.com')===-1){
+    document.getElementById('setupErr').textContent='Cole uma URL válida do Google Apps Script.';
+    return;
+  }
+  localStorage.setItem(API_KEY, url);
+  document.getElementById('setupErr').textContent='';
+  openDash(false);
+}
+
+function openDash(demo){
+  demoMode = demo;
+  showScreen('screenDash');
+  loadData();
+  if(refreshTimer) clearInterval(refreshTimer);
+  refreshTimer = setInterval(loadData, REFRESH_MS);
+}
+
+// ── LOAD DATA ──────────────────────────────────────────────────────────────
+function loadData(){
+  var btn = document.getElementById('refreshBtn');
+  btn.classList.add('spinning');
+  hideError();
+
+  if(demoMode){
+    setTimeout(function(){ renderDash(DEMO); btn.classList.remove('spinning'); },600);
+    return;
+  }
+
+  var api = localStorage.getItem(API_KEY);
+  if(!api){ openSetup(); return; }
+
+  fetch(api, {method:'GET', redirect:'follow'})
+    .then(function(r){ return r.json(); })
+    .then(function(data){
+      if(data.error) throw new Error(data.error);
+      renderDash(data);
+    })
+    .catch(function(err){
+      showError('Não foi possível carregar: '+err.message+'. Verifique se a implantação está com acesso "Qualquer pessoa".');
+    })
+    .finally(function(){ btn.classList.remove('spinning'); });
+}
+
+function showError(msg){ document.getElementById('errorMsg').textContent=msg; document.getElementById('errorBar').classList.add('show'); }
+function hideError(){ document.getElementById('errorBar').classList.remove('show'); }
+
+// ── RENDER ─────────────────────────────────────────────────────────────────
+function renderDash(data){
+  var m = data.meta||{};
+  // stats
+  set('sTotal', m.total_leads||0);
+  set('sHoje', m.today_leads||0);
+  set('sTaxa', (m.conclusion_rate||0)+'%');
+  set('sMid', m.mid_captures||0);
+  set('sSessions', m.total_sessions||0);
+  set('sSource', m.top_source||'—');
+  document.getElementById('lastUpdate').textContent = 'Atualizado: '+(m.generated_at||'—');
+  document.getElementById('sTotalBadge').textContent = (m.today_leads||0)+' hoje';
+  document.getElementById('sTaxaBadge').textContent = (m.conclusion_rate>=30?'↑ Bom':'↓ Melhorar');
+  document.getElementById('sTaxaBadge').className = 'stat-badge '+(m.conclusion_rate>=30?'badge-up':'badge-down');
+
+  // funnel
+  renderFunnel(data.funnel||[]);
+
+  // distributions
+  var dist = data.distributions||{};
+  renderDist('distQ1',   dist.q1||{},   ['#C9847A','#B8995A','#5B8DEF','#4CAF7D']);
+  renderDist('distImc',  dist.imc||{},  ['#EF5B5B','#E5A94A','#4CAF7D','#5B8DEF']);
+  renderDist('distUtm',  dist.utm||{},  ['#5B8DEF','#C9847A','#4CAF7D','#9B6ED4']);
+  renderDist('distProto',dist.protocolo||{},['#C9847A','#B8995A','#5B8DEF','#4CAF7D']);
+
+  // leads
+  allLeads = data.leads||[];
+  populateFilters();
+  renderLeads(allLeads);
+}
+
+function set(id, val){ var el=document.getElementById(id); if(el) el.textContent=val; }
+
+function renderFunnel(rows){
+  var html='';
+  var prev=100;
+  rows.forEach(function(f,i){
+    var drop = i===0 ? '' : (f.pct-prev);
+    var dropHtml = i===0 ? '' : '<span class="'+(drop<0?'drop-neg':'drop-ok')+'">'+(drop<0?drop+'%':'—')+'</span>';
+    var barClass = f.pct>70?'top':f.pct>35?'mid':'low';
+    html+='<div class="funnel-row">'
+      +'<div class="funnel-label" title="'+f.label+'">'+f.label+'</div>'
+      +'<div class="funnel-bar-wrap"><div class="funnel-bar '+barClass+'" style="width:'+f.pct+'%"></div></div>'
+      +'<div class="funnel-pct">'+f.pct+'%</div>'
+      +'<div class="funnel-count">'+f.count+'</div>'
+      +'<div class="funnel-drop">'+dropHtml+'</div>'
+      +'</div>';
+    prev=f.pct;
+  });
+  document.getElementById('funnelRows').innerHTML = html||'<div style="color:var(--text3);font-size:13px;padding:8px 0;">Sem dados de funil ainda.</div>';
+}
+
+function renderDist(id, obj, colors){
+  var entries = Object.entries(obj).sort(function(a,b){return b[1]-a[1];});
+  var total = entries.reduce(function(s,e){return s+e[1];},0)||1;
+  if(!entries.length){ document.getElementById(id).innerHTML='<div style="color:var(--text3);font-size:13px;">Sem dados</div>'; return; }
+  var html='';
+  entries.forEach(function(e,i){
+    var pct=Math.round((e[1]/total)*100);
+    html+='<div class="dist-row">'
+      +'<div class="dist-label" title="'+e[0]+'">'+e[0]+'</div>'
+      +'<div class="dist-bar-wrap"><div class="dist-bar" style="width:'+pct+'%;background:'+(colors[i%colors.length]||'var(--rose)')+'"></div></div>'
+      +'<div class="dist-count">'+e[1]+'</div>'
+      +'<div class="dist-pct">'+pct+'%</div>'
+      +'</div>';
+  });
+  document.getElementById(id).innerHTML=html;
+}
+
+// ── LEADS TABLE ───────────────────────────────────────────────────────────
+function populateFilters(){
+  var sources={}, protos={};
+  allLeads.forEach(function(l){
+    if(l.utm_source) sources[l.utm_source]=true;
+    if(l.protocolo) protos[l.protocolo]=true;
+  });
+  var srcSel=document.getElementById('filterSource');
+  var firstSrc=srcSel.options[0];
+  srcSel.innerHTML='';
+  srcSel.appendChild(firstSrc);
+  Object.keys(sources).forEach(function(s){ var o=document.createElement('option');o.value=s;o.textContent=s;srcSel.appendChild(o); });
+
+  var prSel=document.getElementById('filterProto');
+  var firstPr=prSel.options[0];
+  prSel.innerHTML='';
+  prSel.appendChild(firstPr);
+  Object.keys(protos).forEach(function(p){ var o=document.createElement('option');o.value=p;o.textContent=p.replace('Body Reset · ','');prSel.appendChild(o); });
+}
+
+function filterLeads(q){
+  var search = (typeof q==='string'?q:(document.querySelector('.leads-search')||{}).value||'').toLowerCase();
+  var src = document.getElementById('filterSource').value;
+  var proto = document.getElementById('filterProto').value;
+  var filtered = allLeads.filter(function(l){
+    var matchSearch = !search||(l.nome||'').toLowerCase().includes(search)||(l.phone||'').includes(search)||(l.protocolo||'').toLowerCase().includes(search);
+    var matchSrc = !src||(l.utm_source||'')=== src;
+    var matchProto = !proto||(l.protocolo||'')=== proto;
+    return matchSearch && matchSrc && matchProto;
+  });
+  renderLeads(filtered);
+}
+
+function renderLeads(leads){
+  document.getElementById('leadsCount').textContent = leads.length+' lead'+(leads.length!==1?'s':'');
+  if(!leads.length){
+    document.getElementById('leadsBody').innerHTML='<tr><td colspan="10"><div class="empty-state"><div class="empty-icon">📭</div><div class="empty-title">Nenhum lead encontrado</div><div class="empty-desc">Ajuste os filtros ou aguarde os primeiros preenchimentos.</div></div></td></tr>';
+    return;
+  }
+
+  var protoColor = function(p){
+    if(!p) return 'badge-rose';
+    if(p.includes('Ultra')) return 'badge-gold';
+    if(p.includes('Pro')) return 'badge-rose';
+    if(p.includes('Lite')) return 'badge-blue';
+    return 'badge-neutral';
+  };
+
+  var html='';
+  leads.forEach(function(l){
+    var protoShort=(l.protocolo||'—').replace('Body Reset · ','');
+    html+='<tr onclick="toggleExpand('+l.id+')" id="row-'+l.id+'">'
+      +'<td class="mono muted">'+l.id+'</td>'
+      +'<td><strong>'+esc(l.nome||'—')+'</strong></td>'
+      +'<td class="mono">'+esc(l.phone||'—')+'</td>'
+      +'<td><span class="badge '+protoColor(l.protocolo)+'">'+esc(protoShort)+'</span></td>'
+      +'<td class="muted">'+esc((l.imc||'—').replace('IMC ','').split(' ')[0])+'</td>'
+      +'<td class="muted">'+esc(l.q1||'—')+'</td>'
+      +'<td class="muted">'+esc((l.horario||'—').split(' ')[0])+'</td>'
+      +'<td><span class="badge badge-blue">'+esc(l.utm_source||'Direto')+'</span></td>'
+      +'<td class="mono muted" style="font-size:11px;">'+esc(l.timestamp||'—')+'</td>'
+      +'<td class="muted" style="font-size:18px;text-align:center;" id="arrow-'+l.id+'">›</td>'
+      +'</tr>'
+      +'<tr class="expand-row" id="expand-'+l.id+'" style="display:none;">'
+      +'<td colspan="10">'+buildExpandContent(l)+'</td>'
+      +'</tr>';
+  });
+  document.getElementById('leadsBody').innerHTML=html;
+}
+
+function buildExpandContent(l){
+  var items=[
+    {k:'Q1 – Principal queixa',v:l.q1},
+    {k:'Q2 – Como acorda',v:l.q2},
+    {k:'Q3 – Relação com comida',v:l.q3},
+    {k:'Q4 – Tentativas anteriores',v:l.q4},
+    {k:'Q5 – O que impediu',v:l.q5},
+    {k:'IMC calculado',v:l.imc},
+    {k:'Q7 – Prazo desejado',v:l.q7},
+    {k:'Q8 – Como se sente',v:l.q8},
+    {k:'Protocolo recomendado',v:l.protocolo},
+    {k:'Horário preferido',v:l.horario},
+    {k:'UTM Source',v:l.utm_source},
+    {k:'UTM Campaign',v:l.utm_campaign},
+    {k:'FBClid',v:l.fbclid?'Sim ('+l.fbclid.slice(0,12)+'...)':'—'},
+    {k:'Session ID',v:l.session_id},
+    {k:'Página de origem',v:l.pagina}
+  ];
+  var grid=items.map(function(i){
+    return '<div class="expand-item"><div class="expand-key">'+i.k+'</div><div class="expand-val '+(i.v?'':'empty')+'">'+esc(i.v||'Não respondido')+'</div></div>';
+  }).join('');
+  return '<div class="expand-content"><div class="expand-grid">'+grid+'</div></div>';
+}
+
+function toggleExpand(id){
+  var row = document.getElementById('expand-'+id);
+  var mainRow = document.getElementById('row-'+id);
+  var arrow = document.getElementById('arrow-'+id);
+  var isOpen = row.style.display!=='none';
+  row.style.display = isOpen?'none':'table-row';
+  mainRow.classList.toggle('expanded', !isOpen);
+  arrow.textContent = isOpen?'›':'⌄';
+}
+
+// ── EXPORT CSV ─────────────────────────────────────────────────────────────
+function exportCSV(){
+  var cols=['id','timestamp','nome','phone','horario','protocolo','imc','q1','q2','q3','q4','q5','q7','q8','utm_source','utm_medium','utm_campaign','fbclid','session_id'];
+  var rows=[cols.join(';')];
+  allLeads.forEach(function(l){
+    rows.push(cols.map(function(c){ return '"'+(l[c]||'').toString().replace(/"/g,'""')+'"'; }).join(';'));
+  });
+  var blob=new Blob(['﻿'+rows.join('\n')],{type:'text/csv;charset=utf-8;'});
+  var a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='bodyReset-leads-'+new Date().toISOString().slice(0,10)+'.csv';
+  a.click();
+}
+
+// ── UTILS ──────────────────────────────────────────────────────────────────
+function esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+function copyScript(){
+  var code=document.getElementById('scriptCode').textContent;
+  navigator.clipboard.writeText(code).then(function(){
+    var btn=document.querySelector('.copy-btn');btn.textContent='✅ Copiado!';
+    setTimeout(function(){btn.textContent='📋 Copiar';},2000);
+  }).catch(function(){
+    var ta=document.createElement('textarea');ta.value=code;document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);
+    var btn=document.querySelector('.copy-btn');btn.textContent='✅ Copiado!';
+    setTimeout(function(){btn.textContent='📋 Copiar';},2000);
+  });
+}
+
+// ── INIT ───────────────────────────────────────────────────────────────────
+(function(){
+  if(sessionStorage.getItem('br_auth')==='1'){
+    var api=localStorage.getItem(API_KEY);
+    if(api) openDash(false);
+    else openSetup();
+  }
+})();
+</script>
+</body>
+</html>

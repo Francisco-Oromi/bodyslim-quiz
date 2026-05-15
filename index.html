@@ -860,6 +860,14 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellips
 var WHATSAPP = '551151967459';
 var WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbzZMOhP9mnCbqBGASNPgNPJzGD2Y3mI28yZRONELTRNSHcQQwo0s9TDZdt_oupUg5hG8g/exec';
 
+// ── SESSION ID ───────────────────────────────────────────────────────────
+var SESSION_ID = (function(){
+  var key='br_sid';
+  var id=sessionStorage.getItem(key);
+  if(!id){id='br-'+Date.now()+'-'+Math.random().toString(36).slice(2,8);sessionStorage.setItem(key,id);}
+  return id;
+})();
+
 // ── STATE ────────────────────────────────────────────────────────────────
 var answers = {};
 var midLeadSaved = false;
@@ -904,6 +912,7 @@ var UTM_PARAMS = (function(){
 function startQuiz(){
   document.getElementById('progressWrap').style.display = 'block';
   document.getElementById('floatWpp').style.display = 'flex';
+  trackEvent('quiz_start', {});
   goTo(1);
 }
 
@@ -911,6 +920,7 @@ function pick(el, step){
   el.parentElement.querySelectorAll('.opt').forEach(function(o){ o.classList.remove('sel'); });
   el.classList.add('sel');
   answers[step] = el.querySelector('.opt-label').textContent.trim();
+  trackEvent('step_answer', {step: step, dado: answers[step]});
   var btn = document.getElementById('next'+step);
   if(btn){ btn.classList.add('show'); setTimeout(function(){ if(window.innerWidth<=520) btn.click(); }, 600); }
 }
@@ -925,7 +935,8 @@ function goTo(target){
     updateProgress(target);
     window.scrollTo({top:0,behavior:'smooth'});
     if(target==='loading') runLoading();
-    if(target==='result'){ buildResult(); startCountdown(); }
+    if(target==='result'){ buildResult(); startCountdown(); trackEvent('result_view', {}); }
+    if(typeof target==='number'||target==='imc') trackEvent('step_view', {step: target});
   }
 }
 
@@ -954,7 +965,7 @@ function saveMid(){
   if(phone) answers['midPhone'] = phone;
   if(nome && phone){
     midLeadSaved = true;
-    sendWebhook({nome:nome, phone:phone, evento:'mid_capture', pagina:window.location.href, utm_source:UTM_PARAMS['utm_source']||''});
+    trackEvent('mid_capture', {nome:nome, phone:phone});
   }
   goTo(5);
 }
@@ -983,6 +994,7 @@ function calcIMC(){
   document.getElementById('imcCta').innerHTML = cta;
   document.getElementById('imcResult').style.display = 'block';
   answers['imc'] = 'IMC '+fmt+' ('+cls+')';
+  trackEvent('imc_calculado', {dado: answers['imc']});
 }
 
 // ── LOADING ───────────────────────────────────────────────────────────────
@@ -1168,6 +1180,8 @@ function submitForm(){
   if(!phone||phone.replace(/\D/g,'').length<10){ alert('Por favor, informe um WhatsApp válido.'); return; }
 
   var payload = {
+    evento:'form_submit',
+    session_id:SESSION_ID,
     nome:nome, phone:phone, horario:horario||'A combinar',
     q1:answers[1]||'', q2:answers[2]||'', q3:answers[3]||'',
     q4:answers[4]||'', q5:answers[5]||'', imc:answers['imc']||'',
@@ -1208,8 +1222,23 @@ function submitForm(){
   goTo('success');
 }
 
+function trackEvent(tipo, extras){
+  var base = {
+    evento: tipo,
+    session_id: SESSION_ID,
+    pagina: window.location.href,
+    utm_source: UTM_PARAMS['utm_source']||'',
+    utm_medium: UTM_PARAMS['utm_medium']||'',
+    utm_campaign: UTM_PARAMS['utm_campaign']||'',
+    fbclid: UTM_PARAMS['fbclid']||''
+  };
+  var payload = Object.assign({}, base, extras||{});
+  sendWebhook(payload);
+}
+
 function sendWebhook(payload){
   if(!WEBHOOK_URL||WEBHOOK_URL.indexOf('script.google.com')===-1) return;
+  if(!payload.session_id) payload.session_id = SESSION_ID;
   fetch(WEBHOOK_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(payload)}).catch(function(){});
 }
 
