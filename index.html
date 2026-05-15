@@ -1,0 +1,1221 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Body Reset – Descubra Por Que Você Não Consegue Emagrecer</title>
+<meta name="description" content="Avaliação médica gratuita e personalizada. Descubra seu protocolo ideal em 2 minutos. +500 pacientes atendidos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --rose:#C9847A;--rose-dark:#A8635A;--rose-pale:#F8EDEA;
+  --gold:#B8995A;--cream:#FAF7F4;--dark:#1E1614;--mid:#8A7068;--white:#fff;
+  --shadow:0 8px 40px rgba(30,22,20,0.12);
+  --green:#25D366;--green-dark:#128C7E;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{font-size:18px;}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--dark);min-height:100vh;overflow-x:hidden;}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse at 80% 10%,rgba(201,132,122,0.10) 0%,transparent 60%);pointer-events:none;z-index:0;}
+
+/* LAYOUT */
+.wrapper{position:relative;z-index:1;max-width:560px;margin:0 auto;padding:0 22px 100px;}
+.header{text-align:center;padding:30px 0 22px;}
+.logo-img{height:72px;object-fit:contain;}
+.logo-text{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:600;color:var(--dark);letter-spacing:-0.5px;}
+.logo-text span{color:var(--rose);}
+
+/* PROGRESS */
+.progress-wrap{margin-bottom:32px;}
+.progress-meta{display:flex;justify-content:space-between;font-size:13px;color:var(--mid);margin-bottom:10px;}
+.progress-bar{height:4px;background:#EDE0DC;border-radius:2px;overflow:hidden;}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--rose),var(--gold));border-radius:2px;transition:width 0.7s cubic-bezier(.4,0,.2,1);}
+
+/* CARD */
+.card{background:var(--white);border-radius:28px;padding:44px 38px;box-shadow:var(--shadow);position:relative;overflow:hidden;}
+.card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--rose),var(--gold));}
+
+/* STEPS */
+.step{display:none;animation:fadeUp 0.45s ease both;}
+.step.active{display:block;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);}}
+
+/* TYPOGRAPHY */
+.eyebrow{font-size:11px;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold);margin-bottom:14px;display:flex;align-items:center;gap:8px;}
+.eyebrow::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,rgba(184,153,90,.3),transparent);}
+.q{font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:400;line-height:1.25;color:var(--dark);margin-bottom:10px;}
+.q em{font-style:italic;color:var(--rose);}
+.qdesc{font-size:15px;color:var(--mid);line-height:1.6;margin-bottom:28px;}
+
+/* OPTIONS */
+.opts{display:flex;flex-direction:column;gap:12px;}
+.opt{display:flex;align-items:center;gap:18px;padding:18px 20px;border:1.5px solid #E8DDD9;border-radius:16px;cursor:pointer;transition:all 0.2s ease;background:var(--cream);user-select:none;}
+.opt:hover,.opt.sel{border-color:var(--rose);background:var(--rose-pale);transform:translateX(4px);}
+.opt-icon{width:42px;height:42px;flex-shrink:0;display:flex;align-items:center;justify-content:center;border-radius:12px;background:#F0E8E4;transition:background 0.2s;font-size:20px;}
+.opt.sel .opt-icon{background:var(--rose);}
+.opt-label{font-size:15px;font-weight:500;color:var(--dark);line-height:1.3;}
+.opt-sub{font-size:13px;color:var(--mid);margin-top:2px;}
+
+/* BUTTONS */
+.btn-next{width:100%;margin-top:24px;padding:20px;background:linear-gradient(135deg,var(--rose),var(--rose-dark));color:#fff;border:none;border-radius:16px;font-family:'DM Sans',sans-serif;font-size:17px;font-weight:600;cursor:pointer;transition:all 0.25s;box-shadow:0 6px 24px rgba(201,132,122,0.35);display:none;}
+.btn-next:hover{transform:translateY(-2px);}
+.btn-next.show{display:block;}
+.btn-cta{width:100%;padding:22px;background:linear-gradient(135deg,var(--rose),var(--rose-dark));color:#fff;border:none;border-radius:18px;font-family:'DM Sans',sans-serif;font-size:17px;font-weight:600;cursor:pointer;box-shadow:0 8px 28px rgba(201,132,122,0.4);transition:all 0.25s;line-height:1.3;}
+.btn-cta:hover{transform:translateY(-2px);}
+.cta-sub{display:block;font-size:13px;opacity:0.82;margin-top:4px;font-weight:400;}
+
+/* SPLASH */
+.splash-badge{display:inline-flex;align-items:center;gap:6px;background:var(--rose-pale);border:1px solid rgba(201,132,122,0.3);border-radius:20px;padding:6px 14px;font-size:12px;font-weight:600;color:var(--rose-dark);letter-spacing:0.5px;margin-bottom:18px;}
+.splash-badge::before{content:'🔴';font-size:10px;animation:blink 1s infinite;}
+.splash-title{font-family:'Cormorant Garamond',serif;font-size:33px;font-weight:400;line-height:1.25;text-align:center;color:var(--dark);margin-bottom:12px;}
+.splash-title em{font-style:italic;color:var(--rose);}
+.splash-desc{font-size:15px;color:var(--mid);line-height:1.7;text-align:center;margin-bottom:24px;}
+.splash-stats{display:flex;border:1.5px solid #E8DDD9;border-radius:20px;overflow:hidden;margin-bottom:24px;}
+.stat{flex:1;padding:18px 8px;text-align:center;border-right:1.5px solid #E8DDD9;}
+.stat:last-child{border-right:none;}
+.stat-num{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:600;color:var(--rose);display:block;margin-bottom:3px;}
+.stat-label{font-size:12px;color:var(--mid);}
+.btn-splash{width:100%;padding:22px;background:linear-gradient(135deg,var(--rose),var(--rose-dark));color:#fff;border:none;border-radius:20px;font-family:'DM Sans',sans-serif;font-size:17px;font-weight:600;cursor:pointer;box-shadow:0 8px 28px rgba(201,132,122,0.4);transition:all 0.25s;line-height:1.3;}
+.btn-splash:hover{transform:translateY(-2px);}
+.splash-fine{font-size:12px;color:var(--mid);text-align:center;margin-top:12px;opacity:0.7;}
+.splash-social{display:flex;align-items:center;justify-content:center;gap:8px;font-size:13px;color:var(--mid);margin-bottom:22px;}
+.watching-dot{width:8px;height:8px;border-radius:50%;background:#4A9B6F;animation:blink 1.5s infinite;display:inline-block;}
+.urgency-strip{background:linear-gradient(135deg,var(--dark),#3D2F2A);border-radius:14px;padding:14px 18px;margin-bottom:20px;display:flex;align-items:center;gap:12px;}
+.urg-icon{font-size:20px;flex-shrink:0;}
+.urg-text{font-size:14px;color:rgba(255,255,255,0.9);line-height:1.5;}
+.urg-text strong{color:#D4B878;}
+
+/* MID CAPTURE */
+.mid-title{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:400;line-height:1.3;color:var(--dark);margin-bottom:10px;text-align:center;}
+.mid-title em{font-style:italic;color:var(--rose);}
+.mid-desc{font-size:15px;color:var(--mid);line-height:1.65;text-align:center;margin-bottom:22px;}
+.mid-progress-visual{background:var(--rose-pale);border-radius:14px;padding:16px;margin-bottom:22px;text-align:center;}
+.mid-pv-label{font-size:12px;color:var(--mid);margin-bottom:8px;}
+.mid-pv-bar{height:6px;background:#EDE0DC;border-radius:3px;overflow:hidden;}
+.mid-pv-fill{height:100%;width:50%;background:linear-gradient(90deg,var(--rose),var(--gold));border-radius:3px;}
+.mid-pv-pct{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;color:var(--rose);margin-top:8px;}
+.field{margin-bottom:16px;}
+.field label{display:block;font-size:13px;font-weight:600;color:var(--mid);margin-bottom:8px;}
+.field input,.field select{width:100%;padding:16px 20px;border:1.5px solid #E8DDD9;border-radius:14px;font-family:'DM Sans',sans-serif;font-size:16px;color:var(--dark);background:var(--cream);outline:none;transition:border-color 0.2s;}
+.field input:focus,.field select:focus{border-color:var(--rose);background:#fff;}
+.field-hint{font-size:12px;color:var(--mid);margin-top:5px;}
+.btn-skip{display:block;text-align:center;margin-top:14px;font-size:13px;color:var(--mid);cursor:pointer;text-decoration:underline;opacity:0.7;}
+.btn-skip:hover{opacity:1;}
+
+/* IMC */
+.imc-fields{display:flex;gap:14px;margin-bottom:20px;}
+.imc-field{flex:1;}
+.imc-field label{display:block;font-size:13px;font-weight:600;color:var(--mid);margin-bottom:8px;}
+.imc-wrap{position:relative;}
+.imc-wrap input{width:100%;padding:16px 44px 16px 18px;border:1.5px solid #E8DDD9;border-radius:14px;font-family:'DM Sans',sans-serif;font-size:22px;font-weight:600;color:var(--dark);background:var(--cream);outline:none;transition:border-color 0.2s;-moz-appearance:textfield;}
+.imc-wrap input::-webkit-outer-spin-button,.imc-wrap input::-webkit-inner-spin-button{-webkit-appearance:none;}
+.imc-wrap input:focus{border-color:var(--rose);background:#fff;}
+.imc-unit{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:13px;font-weight:600;color:var(--mid);}
+.btn-imc{width:100%;padding:18px;background:linear-gradient(135deg,var(--rose),var(--rose-dark));color:#fff;border:none;border-radius:14px;font-family:'DM Sans',sans-serif;font-size:16px;font-weight:600;cursor:pointer;box-shadow:0 5px 20px rgba(201,132,122,0.35);transition:all 0.2s;}
+.btn-imc:hover{transform:translateY(-2px);}
+.imc-result{margin-top:24px;animation:fadeUp 0.4s ease both;}
+.imc-score-block{text-align:center;padding:24px 20px;background:var(--cream);border-radius:20px;border:1.5px solid #E8DDD9;margin-bottom:18px;}
+.imc-score-lbl{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--mid);margin-bottom:8px;}
+.imc-score{font-family:'Cormorant Garamond',serif;font-size:64px;font-weight:600;line-height:1;margin-bottom:8px;}
+.imc-cls{font-size:17px;font-weight:600;}
+.imc-track{display:flex;border-radius:10px;overflow:hidden;height:40px;margin-bottom:6px;}
+.imc-seg{display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:9px;font-weight:700;color:rgba(255,255,255,0.95);line-height:1.2;}
+.imc-seg span{font-size:8px;opacity:0.8;font-weight:400;}
+.imc-ptr-wrap{position:relative;height:20px;margin-bottom:14px;}
+.imc-ptr{position:absolute;transform:translateX(-50%);font-size:16px;transition:left 0.8s cubic-bezier(.4,0,.2,1);}
+.imc-msg{font-size:14px;color:var(--dark);line-height:1.65;padding:16px 18px;background:var(--rose-pale);border-radius:14px;margin-bottom:16px;}
+.imc-dark{background:var(--dark);border-radius:16px;padding:18px 20px;}
+.imc-dark p{font-size:15px;color:rgba(255,255,255,0.82);line-height:1.65;}
+.imc-dark strong{color:#D4B878;}
+
+/* LOADING */
+.load-title{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:400;text-align:center;color:var(--dark);margin-bottom:8px;}
+.load-sub{font-size:14px;color:var(--mid);text-align:center;margin-bottom:24px;}
+.load-bars{background:var(--rose-pale);border-radius:16px;padding:20px;}
+.load-lbl{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--mid);margin-bottom:14px;}
+.load-item{margin-bottom:14px;}
+.load-item:last-child{margin-bottom:0;}
+.load-row{display:flex;justify-content:space-between;font-size:14px;color:var(--dark);margin-bottom:6px;}
+.load-track{height:6px;background:#EDE0DC;border-radius:4px;overflow:hidden;}
+.load-fill{height:100%;background:linear-gradient(90deg,var(--rose),var(--gold));border-radius:4px;width:0%;transition:width 0.8s ease;}
+.load-msg{font-size:13px;font-style:italic;color:var(--rose);min-height:20px;margin-top:12px;transition:opacity 0.3s;text-align:center;}
+@keyframes spin{from{transform:rotate(0deg);}to{transform:rotate(360deg);}}
+
+/* CAROUSEL */
+.carousel-wrap{position:relative;margin-bottom:18px;overflow:hidden;border-radius:18px;box-shadow:0 4px 20px rgba(30,22,20,0.12);}
+.carousel-track{display:flex;transition:transform 0.45s cubic-bezier(.4,0,.2,1);}
+.carousel-card{min-width:100%;flex-shrink:0;}
+.carousel-badge{position:absolute;top:14px;left:14px;background:rgba(30,22,20,0.78);color:#fff;font-family:'DM Sans',sans-serif;font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:5px 13px;border-radius:20px;z-index:2;}
+.carousel-labels{display:flex;}
+.carousel-lbl{flex:1;text-align:center;padding:10px;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;}
+.carousel-lbl.before{background:#EDE0DC;color:var(--mid);}
+.carousel-lbl.after{background:linear-gradient(135deg,var(--rose),var(--rose-dark));color:#fff;}
+.carousel-caption{text-align:center;padding:10px 14px;font-size:12px;color:var(--mid);background:var(--cream);}
+.carousel-btn{position:absolute;top:38%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,0.92);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--dark);box-shadow:0 2px 12px rgba(0,0,0,0.15);transition:all 0.2s;z-index:3;}
+.carousel-btn.prev{left:10px;}
+.carousel-btn.next{right:10px;}
+.carousel-dots{display:flex;justify-content:center;gap:8px;padding:12px 0 4px;background:var(--cream);}
+.dot{width:8px;height:8px;border-radius:50%;background:#EDE0DC;cursor:pointer;transition:all 0.25s;}
+.dot.active{background:var(--rose);transform:scale(1.3);}
+.ad-disclaimer{background:var(--rose-pale);border-radius:14px;padding:12px 16px;font-size:13px;color:var(--dark);line-height:1.65;margin-bottom:18px;border-left:4px solid var(--rose);}
+.ad-disclaimer strong{color:var(--rose-dark);}
+
+/* G1 */
+.g1{background:#fff;border:1px solid #DDD;border-radius:16px;overflow:hidden;margin-bottom:18px;box-shadow:0 2px 16px rgba(0,0,0,0.06);}
+.g1-bar{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:3px solid #E8001C;}
+.g1-logo{width:34px;height:34px;background:#E8001C;border-radius:5px;display:flex;align-items:center;justify-content:center;font-family:Georgia,serif;font-size:16px;font-weight:900;color:#fff;letter-spacing:-2px;flex-shrink:0;}
+.g1-logo span{color:#FFD600;}
+.g1-portal{font-size:12px;font-weight:700;color:#333;letter-spacing:1px;text-transform:uppercase;}
+.g1-sec{margin-left:auto;background:#E8001C;color:#fff;font-size:10px;font-weight:700;letter-spacing:1px;padding:3px 9px;border-radius:3px;text-transform:uppercase;}
+.g1-dateline{font-size:11px;color:#888;padding:6px 16px;background:#F8F6F4;border-bottom:1px solid #EEE;}
+.g1-photo{width:100%;height:190px;object-fit:cover;display:block;}
+.g1-caption{padding:6px 16px;background:#F8F6F4;font-size:11px;color:#888;border-bottom:1px solid #EEE;}
+.g1-hl{font-family:Georgia,serif;font-size:18px;font-weight:700;line-height:1.4;color:#1A1A1A;padding:14px 16px 8px;}
+.g1-hl span{color:#E8001C;}
+.g1-sub{font-size:13px;color:#555;line-height:1.6;padding:0 16px 12px;border-bottom:1px solid #EEE;}
+.g1-body{padding:14px 16px;font-family:Georgia,serif;font-size:13.5px;color:#333;line-height:1.8;}
+.g1-body p{margin-bottom:10px;}
+.g1-dc{font-size:44px;font-weight:700;line-height:0.85;float:left;margin:4px 6px 0 0;color:#E8001C;}
+.g1-body strong{color:#1A1A1A;}
+.g1-quote{background:#FFF5F4;border-left:4px solid #E8001C;padding:12px 16px;margin:10px 0;font-style:italic;color:#333;font-size:13.5px;line-height:1.65;}
+.g1-quote-auth{font-style:normal;font-family:'DM Sans',sans-serif;font-size:11px;color:#888;margin-top:5px;font-weight:600;}
+.g1-bullets{background:#F8F6F4;border:1px solid #E8E0D8;border-radius:8px;padding:12px 16px;margin:10px 0;}
+.g1-bl-title{font-family:'DM Sans',sans-serif;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:#333;margin-bottom:8px;}
+.g1-bl{display:flex;align-items:flex-start;gap:8px;font-family:'DM Sans',sans-serif;font-size:13px;color:#444;margin-bottom:6px;line-height:1.45;}
+.g1-bl:last-child{margin-bottom:0;}
+.g1-dot{width:7px;height:7px;border-radius:50%;background:#E8001C;flex-shrink:0;margin-top:4px;}
+.g1-insight{background:var(--rose-pale);border-radius:14px;padding:16px 18px;font-size:14px;color:var(--dark);line-height:1.65;margin-bottom:20px;border-left:4px solid var(--rose);}
+.g1-insight strong{color:var(--rose-dark);}
+
+/* TESTIMONIALS */
+.testem-intro{font-size:14px;color:var(--mid);line-height:1.6;margin-bottom:22px;text-align:center;}
+.testem-card{background:var(--cream);border:1.5px solid #E8DDD9;border-radius:20px;padding:22px;margin-bottom:16px;}
+.testem-header{display:flex;align-items:center;gap:14px;margin-bottom:14px;}
+.testem-avatar{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,var(--rose),var(--rose-dark));display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;color:#fff;flex-shrink:0;}
+.testem-name{font-size:15px;font-weight:600;color:var(--dark);}
+.testem-meta{font-size:13px;color:var(--mid);}
+.testem-stars{color:#F4B942;font-size:14px;letter-spacing:2px;margin-bottom:10px;}
+.testem-text{font-size:14px;color:var(--dark);line-height:1.7;font-style:italic;}
+.testem-result{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,rgba(201,132,122,0.15),rgba(184,153,90,0.1));border:1px solid rgba(201,132,122,0.3);border-radius:20px;padding:5px 12px;font-size:12px;font-weight:600;color:var(--rose-dark);margin-top:12px;}
+
+/* RESULTADO */
+.proto-box{background:linear-gradient(135deg,var(--dark),#3D2F2A);border-radius:22px;padding:24px;margin-bottom:22px;position:relative;overflow:hidden;}
+.proto-box::before{content:'';position:absolute;top:-30px;right:-30px;width:120px;height:120px;background:radial-gradient(circle,rgba(184,153,90,0.2),transparent 70%);}
+.proto-lbl{font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:#D4B878;margin-bottom:8px;}
+.proto-name{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:600;color:#fff;margin-bottom:8px;}
+.proto-desc{font-size:14px;color:rgba(255,255,255,0.65);line-height:1.6;}
+.proto-badge{display:inline-block;margin-top:12px;background:rgba(184,153,90,0.18);border:1px solid rgba(184,153,90,0.4);border-radius:20px;padding:4px 12px;font-size:11px;letter-spacing:1px;color:#D4B878;text-transform:uppercase;}
+
+/* COUNTDOWN */
+.countdown-box{background:var(--dark);border-radius:18px;padding:20px 22px;margin-bottom:22px;}
+.cd-row{display:flex;align-items:center;justify-content:space-between;gap:14px;}
+.cd-left{flex:1;}
+.cd-label{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,0.5);margin-bottom:4px;}
+.cd-title{font-size:15px;font-weight:600;color:#fff;line-height:1.4;}
+.cd-sub{font-size:13px;color:rgba(255,255,255,0.6);margin-top:3px;}
+.cd-timer{background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);border-radius:12px;padding:10px 16px;text-align:center;flex-shrink:0;}
+.cd-time{font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:600;color:#D4B878;letter-spacing:2px;display:block;}
+.cd-time-lbl{font-size:10px;color:rgba(255,255,255,0.4);text-transform:uppercase;letter-spacing:1px;}
+.slot-strip{display:flex;align-items:center;gap:10px;margin-top:14px;padding-top:14px;border-top:1px solid rgba(255,255,255,0.1);}
+.urg-dot{width:9px;height:9px;border-radius:50%;background:#FF4444;animation:blink 1s infinite;flex-shrink:0;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:0.3;}}
+.slot-text{font-size:14px;color:rgba(255,255,255,0.8);}
+.slot-text strong{color:#D4B878;}
+.vg-bar{flex:1;}
+.vg-track{height:4px;background:rgba(255,255,255,0.12);border-radius:2px;overflow:hidden;}
+.vg-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--rose),var(--gold));border-radius:2px;transition:width 1s ease;}
+
+/* BENEFITS */
+.ben-list{list-style:none;margin:0 0 22px;display:flex;flex-direction:column;gap:12px;}
+.ben-list li{display:flex;align-items:flex-start;gap:12px;font-size:15px;color:var(--dark);line-height:1.5;}
+.ben-ico{width:28px;height:28px;border-radius:8px;background:var(--rose-pale);display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;font-size:14px;}
+
+/* DOCTOR */
+.dr-box{background:var(--cream);border:1.5px solid #E8DDD9;border-radius:20px;padding:20px;margin-bottom:20px;}
+.dr-lbl{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:12px;}
+.dr-row{display:flex;align-items:center;gap:14px;}
+.dr-photo{width:64px;height:64px;border-radius:50%;object-fit:cover;border:2px solid var(--rose-pale);flex-shrink:0;}
+.dr-info strong{display:block;font-size:15px;color:var(--dark);margin-bottom:3px;}
+.dr-info p{font-size:13px;color:var(--mid);line-height:1.5;}
+.anvisa-row{display:flex;align-items:center;gap:10px;margin-top:14px;padding-top:14px;border-top:1px solid #E8DDD9;}
+.anvisa-row p{font-size:12px;color:var(--mid);line-height:1.5;}
+
+/* FORM */
+.form-divider{display:flex;align-items:center;gap:14px;margin:22px 0 18px;}
+.form-divider span{font-size:12px;color:var(--mid);white-space:nowrap;letter-spacing:1px;text-transform:uppercase;}
+.form-divider::before,.form-divider::after{content:'';flex:1;height:1px;background:#E8DDD9;}
+.form-h{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:400;color:var(--dark);margin-bottom:6px;}
+.form-desc{font-size:14px;color:var(--mid);margin-bottom:20px;line-height:1.6;}
+.secure{display:flex;justify-content:center;align-items:center;gap:6px;font-size:12px;color:var(--mid);margin-top:12px;}
+.checks{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin-top:12px;}
+.check{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--mid);}
+
+/* FAQ */
+.faq-section{margin:24px 0;}
+.faq-title{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:400;color:var(--dark);margin-bottom:16px;}
+.faq-item{border:1.5px solid #E8DDD9;border-radius:14px;overflow:hidden;margin-bottom:10px;}
+.faq-q{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;cursor:pointer;font-size:14px;font-weight:600;color:var(--dark);background:var(--cream);user-select:none;transition:background 0.2s;}
+.faq-q:hover{background:var(--rose-pale);}
+.faq-q .faq-arrow{font-size:12px;color:var(--rose);transition:transform 0.25s;flex-shrink:0;}
+.faq-item.open .faq-arrow{transform:rotate(180deg);}
+.faq-a{display:none;padding:0 18px 16px;font-size:14px;color:var(--mid);line-height:1.7;background:var(--white);}
+.faq-item.open .faq-a{display:block;}
+
+/* SUCCESS */
+.ok-circle{width:74px;height:74px;background:linear-gradient(135deg,var(--rose),var(--rose-dark));border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 20px;animation:popIn 0.5s cubic-bezier(.34,1.56,.64,1) both;}
+@keyframes popIn{from{transform:scale(0);opacity:0;}to{transform:scale(1);opacity:1;}}
+.success{text-align:center;padding:14px 0;}
+.success h2{font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:400;color:var(--dark);margin-bottom:10px;}
+.success p{font-size:15px;color:var(--mid);line-height:1.7;margin-bottom:8px;}
+.next-steps{background:var(--rose-pale);border-radius:18px;padding:20px;margin:22px 0;text-align:left;}
+.ns-lbl{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);margin-bottom:12px;}
+.ns-item{display:flex;gap:12px;margin-bottom:12px;align-items:flex-start;}
+.ns-item:last-child{margin-bottom:0;}
+.ns-num{width:26px;height:26px;border-radius:50%;background:var(--rose);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.ns-item p{font-size:15px;color:var(--dark);line-height:1.5;margin:0;}
+.wpp-btn{width:100%;padding:18px;background:linear-gradient(135deg,var(--green),var(--green-dark));color:#fff;border:none;border-radius:16px;font-family:'DM Sans',sans-serif;font-size:16px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;margin-top:16px;text-decoration:none;}
+
+/* FLOATING WA */
+.float-wpp{position:fixed;bottom:24px;right:24px;z-index:100;width:56px;height:56px;background:linear-gradient(135deg,var(--green),var(--green-dark));border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(37,211,102,0.4);cursor:pointer;text-decoration:none;transition:transform 0.2s;}
+.float-wpp:hover{transform:scale(1.1);}
+.float-wpp svg{width:28px;height:28px;fill:#fff;}
+.float-wpp-badge{position:absolute;top:-2px;right:-2px;width:18px;height:18px;background:#FF4444;border-radius:50%;border:2px solid #fff;animation:blink 2s infinite;}
+
+/* TRANS */
+.trans{text-align:center;padding:12px 0;}
+.trans-icon{width:68px;height:68px;border-radius:50%;background:var(--rose-pale);display:flex;align-items:center;justify-content:center;margin:0 auto 20px;font-size:32px;}
+.trans h2{font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:400;line-height:1.25;color:var(--dark);margin-bottom:10px;}
+.trans h2 em{font-style:italic;color:var(--rose);}
+.trans p{font-size:15px;color:var(--mid);line-height:1.65;margin-bottom:24px;}
+
+/* EXIT MODAL */
+.exit-overlay{position:fixed;inset:0;background:rgba(30,22,20,0.7);z-index:200;display:none;align-items:center;justify-content:center;padding:24px;}
+.exit-overlay.show{display:flex;}
+.exit-modal{background:var(--white);border-radius:24px;padding:36px 32px;max-width:420px;width:100%;text-align:center;position:relative;animation:fadeUp 0.35s ease both;}
+.exit-close{position:absolute;top:16px;right:16px;width:32px;height:32px;border-radius:50%;background:var(--cream);border:none;cursor:pointer;font-size:16px;color:var(--mid);display:flex;align-items:center;justify-content:center;}
+.exit-icon{font-size:44px;margin-bottom:16px;}
+.exit-h{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:400;color:var(--dark);margin-bottom:10px;line-height:1.3;}
+.exit-h em{color:var(--rose);font-style:italic;}
+.exit-p{font-size:14px;color:var(--mid);line-height:1.65;margin-bottom:22px;}
+.exit-cta{width:100%;padding:18px;background:linear-gradient(135deg,var(--rose),var(--rose-dark));color:#fff;border:none;border-radius:14px;font-family:'DM Sans',sans-serif;font-size:16px;font-weight:600;cursor:pointer;margin-bottom:10px;}
+.exit-skip{font-size:13px;color:var(--mid);cursor:pointer;text-decoration:underline;}
+
+/* FOOTER */
+.footer{text-align:center;padding:28px 0 0;font-size:12px;color:var(--mid);opacity:0.55;line-height:1.9;}
+
+/* MOBILE */
+@media(max-width:480px){
+  html{font-size:16px;}
+  .card{padding:28px 20px;}
+  .q{font-size:26px;}
+  .splash-stats{flex-direction:column;}
+  .stat{border-right:none;border-bottom:1.5px solid #E8DDD9;}
+  .stat:last-child{border-bottom:none;}
+  .dr-row{flex-direction:column;text-align:center;}
+  .cd-row{flex-direction:column;align-items:flex-start;}
+  .float-wpp{bottom:16px;right:16px;width:50px;height:50px;}
+}
+</style>
+</head>
+<body>
+
+<!-- EXIT INTENT MODAL -->
+<div class="exit-overlay" id="exitModal">
+  <div class="exit-modal">
+    <button class="exit-close" onclick="closeExit()">✕</button>
+    <div class="exit-icon">⏳</div>
+    <div class="exit-h">Espera! Sua vaga <em>ainda está reservada</em></div>
+    <p class="exit-p">Você estava a poucos passos do seu protocolo personalizado. Vagas gratuitas são limitadas — não perca a sua.</p>
+    <button class="exit-cta" onclick="closeExit();scrollToForm()">Quero minha vaga gratuita</button>
+    <div class="exit-skip" onclick="closeExit()">Não, prefiro continuar sem resultado</div>
+  </div>
+</div>
+
+<!-- FLOATING WHATSAPP -->
+<a class="float-wpp" href="https://wa.me/551151967459" target="_blank" id="floatWpp" style="display:none;">
+  <div class="float-wpp-badge"></div>
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.553 4.116 1.522 5.845L0 24l6.335-1.501A11.954 11.954 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818c-1.944 0-3.755-.518-5.311-1.42l-.381-.226-3.762.892.944-3.655-.249-.398A9.807 9.807 0 012.182 12C2.182 6.579 6.579 2.182 12 2.182S21.818 6.579 21.818 12 17.421 21.818 12 21.818z"/></svg>
+</a>
+
+<div class="wrapper">
+  <div class="header">
+    <div class="logo-text">Body<span>Reset</span></div>
+  </div>
+
+  <div class="progress-wrap" id="progressWrap" style="display:none;">
+    <div class="progress-meta"><span id="progressText">Pergunta 1 de 8</span><span id="progressPct">12%</span></div>
+    <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:12%"></div></div>
+  </div>
+
+  <div class="card" id="quizCard">
+
+    <!-- SPLASH -->
+    <div class="step active" id="stepSplash">
+      <div style="text-align:center;margin-bottom:16px;">
+        <div class="splash-badge">🔴 AO VIVO · <span id="watchingCount">12</span> pessoas avaliando agora</div>
+      </div>
+      <div class="urgency-strip">
+        <div class="urg-icon">⚡</div>
+        <div class="urg-text">Apenas <strong><span class="slot-count">5</span> vagas</strong> de consulta gratuita disponíveis hoje</div>
+      </div>
+      <div class="splash-title">Descubra por que você <em>não consegue emagrecer</em></div>
+      <div class="splash-desc">Avaliação médica gratuita e personalizada. 2 minutos. Resultado real baseado no seu perfil.</div>
+      <div class="splash-stats">
+        <div class="stat"><span class="stat-num">+500</span><div class="stat-label">Pacientes atendidos</div></div>
+        <div class="stat"><span class="stat-num">8,4 kg</span><div class="stat-label">Média em 8 sem.</div></div>
+        <div class="stat"><span class="stat-num">4,9★</span><div class="stat-label">Avaliação</div></div>
+      </div>
+      <button class="btn-splash" onclick="startQuiz()">Iniciar avaliação gratuita<span style="display:block;font-size:13px;font-weight:400;opacity:0.85;margin-top:4px;">Sem compromisso · 100% gratuito</span></button>
+      <div class="splash-fine">🔒 Suas respostas são sigilosas e usadas apenas para personalizar sua avaliação médica.</div>
+    </div>
+
+    <!-- Q1: PRINCIPAL QUEIXA -->
+    <div class="step" id="step1">
+      <div class="eyebrow">Passo 1 de 8</div>
+      <div class="q">Qual é sua <em>maior dificuldade</em> hoje?</div>
+      <div class="qdesc">Isso nos ajuda a entender o que você realmente precisa.</div>
+      <div class="opts">
+        <div class="opt" onclick="pick(this,1)">
+          <div class="opt-icon">😴</div>
+          <div><div class="opt-label">Cansaço constante</div><div class="opt-sub">Me sinto sem energia mesmo descansando</div></div>
+        </div>
+        <div class="opt" onclick="pick(this,1)">
+          <div class="opt-icon">⚖️</div>
+          <div><div class="opt-label">Peso que não sai</div><div class="opt-sub">Faço dieta mas o número não cai</div></div>
+        </div>
+        <div class="opt" onclick="pick(this,1)">
+          <div class="opt-icon">💔</div>
+          <div><div class="opt-label">Autoestima abalada</div><div class="opt-sub">O peso está afetando meu bem-estar emocional</div></div>
+        </div>
+        <div class="opt" onclick="pick(this,1)">
+          <div class="opt-icon">🩺</div>
+          <div><div class="opt-label">Preocupação com saúde</div><div class="opt-sub">Pressão, diabetes ou outros riscos metabólicos</div></div>
+        </div>
+      </div>
+      <button class="btn-next" id="next1" onclick="goTo(2)">Próximo →</button>
+    </div>
+
+    <!-- Q2: COMO ACORDA -->
+    <div class="step" id="step2">
+      <div class="eyebrow">Passo 2 de 8</div>
+      <div class="q">Como você se sente <em>ao acordar?</em></div>
+      <div class="qdesc">Isso revela muito sobre seu metabolismo.</div>
+      <div class="opts">
+        <div class="opt" onclick="pick(this,2)">
+          <div class="opt-icon">😩</div>
+          <div><div class="opt-label">Sempre cansada</div><div class="opt-sub">Como se não tivesse dormido suficiente</div></div>
+        </div>
+        <div class="opt" onclick="pick(this,2)">
+          <div class="opt-icon">😐</div>
+          <div><div class="opt-label">Razoável</div><div class="opt-sub">Acordo, mas poderia me sentir melhor</div></div>
+        </div>
+        <div class="opt" onclick="pick(this,2)">
+          <div class="opt-icon">🤔</div>
+          <div><div class="opt-label">Ansiosa logo cedo</div><div class="opt-sub">Já acordo preocupada ou agitada</div></div>
+        </div>
+        <div class="opt" onclick="pick(this,2)">
+          <div class="opt-icon">😊</div>
+          <div><div class="opt-label">Bem, mas peso me incomoda</div><div class="opt-sub">Energia ok, mas o corpo não me agrada</div></div>
+        </div>
+      </div>
+      <button class="btn-next" id="next2" onclick="goTo(3)">Próximo →</button>
+    </div>
+
+    <!-- Q3: RELAÇÃO COM COMIDA -->
+    <div class="step" id="step3">
+      <div class="eyebrow">Passo 3 de 8</div>
+      <div class="q">Como é sua <em>relação com a comida?</em></div>
+      <div class="opts">
+        <div class="opt" onclick="pick(this,3)">
+          <div class="opt-icon">🍫</div>
+          <div><div class="opt-label">Como por ansiedade ou emoção</div><div class="opt-sub">Comida é um refúgio nos momentos difíceis</div></div>
+        </div>
+        <div class="opt" onclick="pick(this,3)">
+          <div class="opt-icon">🌙</div>
+          <div><div class="opt-label">Como bem, mas exagero à noite</div><div class="opt-sub">O dia vai bem, mas à noite saio do trilho</div></div>
+        </div>
+        <div class="opt" onclick="pick(this,3)">
+          <div class="opt-icon">🔄</div>
+          <div><div class="opt-label">Vivo de dieta em dieta</div><div class="opt-sub">Já tentei restrição, low carb, jejum...</div></div>
+        </div>
+        <div class="opt" onclick="pick(this,3)">
+          <div class="opt-icon">😕</div>
+          <div><div class="opt-label">Como pouco e não emagreço</div><div class="opt-sub">Parece que meu corpo resiste a tudo</div></div>
+        </div>
+      </div>
+      <button class="btn-next" id="next3" onclick="goTo(4)">Próximo →</button>
+    </div>
+
+    <!-- Q4: TENTATIVAS -->
+    <div class="step" id="step4">
+      <div class="eyebrow">Passo 4 de 8</div>
+      <div class="q">Você já tentou <em>emagrecer antes?</em></div>
+      <div class="opts">
+        <div class="opt" onclick="pick(this,4)">
+          <div class="opt-icon">🏃</div>
+          <div><div class="opt-label">Sim, várias vezes</div><div class="opt-sub">Tentei muita coisa, mas nada funcionou de vez</div></div>
+        </div>
+        <div class="opt" onclick="pick(this,4)">
+          <div class="opt-icon">🔁</div>
+          <div><div class="opt-label">Sim, com efeito sanfona</div><div class="opt-sub">Perco e recupero — parece um ciclo sem fim</div></div>
+        </div>
+        <div class="opt" onclick="pick(this,4)">
+          <div class="opt-icon">⚡</div>
+          <div><div class="opt-label">Tentei, mas parei cedo</div><div class="opt-sub">A rotina e falta de resultado me desmotivaram</div></div>
+        </div>
+        <div class="opt" onclick="pick(this,4)">
+          <div class="opt-icon">🆕</div>
+          <div><div class="opt-label">É a primeira vez que busco ajuda</div><div class="opt-sub">Nunca tentei com acompanhamento profissional</div></div>
+        </div>
+      </div>
+      <button class="btn-next" id="next4" onclick="goTo('mid')">Próximo →</button>
+    </div>
+
+    <!-- MID CAPTURE -->
+    <div class="step" id="stepmid">
+      <div class="trans">
+        <div class="trans-icon">📋</div>
+        <div style="display:inline-flex;align-items:center;gap:6px;background:var(--rose-pale);border-radius:20px;padding:4px 14px;font-size:12px;font-weight:600;color:var(--rose-dark);margin-bottom:16px;">50% concluído</div>
+        <h2>Você está na <em>metade da avaliação!</em></h2>
+        <p>Informe seu WhatsApp para receber o protocolo personalizado, mesmo que precise sair agora.</p>
+        <div class="mid-progress-visual">
+          <div class="mid-pv-label">Progresso da sua avaliação</div>
+          <div class="mid-pv-bar"><div class="mid-pv-fill"></div></div>
+          <div class="mid-pv-pct">50% ✓</div>
+        </div>
+        <div class="field"><label>Seu nome</label><input type="text" id="midNome" placeholder="Como podemos te chamar?"></div>
+        <div class="field"><label>Seu WhatsApp</label><input type="tel" id="midPhone" placeholder="(00) 00000-0000"><div class="field-hint">🔒 Usado apenas para enviar seu protocolo</div></div>
+        <button class="btn-cta" onclick="saveMid()">Continuar avaliação →<span class="cta-sub">Sem compromisso · Gratuito</span></button>
+        <div class="btn-skip" onclick="goTo(5)">Pular por enquanto</div>
+      </div>
+    </div>
+
+    <!-- Q5: O QUE IMPEDIU -->
+    <div class="step" id="step5">
+      <div class="eyebrow">Passo 5 de 8</div>
+      <div class="q">O que mais te <em>impediu até hoje?</em></div>
+      <div class="qdesc">Seja honesta — isso vai personalizar ainda mais seu protocolo.</div>
+      <div class="opts">
+        <div class="opt" onclick="pick(this,5)">
+          <div class="opt-icon">😣</div>
+          <div><div class="opt-label">Falta de disciplina ou tempo</div><div class="opt-sub">A vida corrida atrapalha os planos</div></div>
+        </div>
+        <div class="opt" onclick="pick(this,5)">
+          <div class="opt-icon">💸</div>
+          <div><div class="opt-label">Custo dos tratamentos</div><div class="opt-sub">Nunca encontrei algo que cabesse no bolso</div></div>
+        </div>
+        <div class="opt" onclick="pick(this,5)">
+          <div class="opt-icon">🔎</div>
+          <div><div class="opt-label">Nunca soube o que realmente funciona</div><div class="opt-sub">Informações conflitantes me confundiram</div></div>
+        </div>
+        <div class="opt" onclick="pick(this,5)">
+          <div class="opt-icon">👩‍⚕️</div>
+          <div><div class="opt-label">Nunca tive acompanhamento médico adequado</div><div class="opt-sub">Fiz sozinha, sem suporte especializado</div></div>
+        </div>
+      </div>
+      <button class="btn-next" id="next5" onclick="goTo('imc')">Próximo →</button>
+    </div>
+
+    <!-- IMC -->
+    <div class="step" id="stepimc">
+      <div class="eyebrow">Passo 6 de 8</div>
+      <div class="q">Vamos calcular <em>seu IMC</em></div>
+      <div class="qdesc">O primeiro dado que nossos médicos analisam. Leva 10 segundos.</div>
+      <div class="imc-fields">
+        <div class="imc-field"><label>Sua altura</label><div class="imc-wrap"><input type="number" id="imcH" placeholder="170" min="100" max="220"/><span class="imc-unit">cm</span></div></div>
+        <div class="imc-field"><label>Seu peso</label><div class="imc-wrap"><input type="number" id="imcP" placeholder="75" min="30" max="300"/><span class="imc-unit">kg</span></div></div>
+      </div>
+      <button class="btn-imc" onclick="calcIMC()">Calcular meu IMC →</button>
+      <div class="imc-result" id="imcResult" style="display:none;">
+        <div class="imc-score-block">
+          <div class="imc-score-lbl">Seu IMC</div>
+          <div class="imc-score" id="imcScore">—</div>
+          <div class="imc-cls" id="imcCls">—</div>
+        </div>
+        <div class="imc-track">
+          <div class="imc-seg" style="background:#4A9B6F;flex:3.5">Saudável<br><span>até 24,9</span></div>
+          <div class="imc-seg" style="background:#E5A94A;flex:3">Sobrepeso<br><span>25–29,9</span></div>
+          <div class="imc-seg" style="background:#D4614A;flex:3.5">Obesidade<br><span>30+</span></div>
+        </div>
+        <div class="imc-ptr-wrap"><div class="imc-ptr" id="imcPtr" style="left:10%">▲</div></div>
+        <div class="imc-msg" id="imcMsg"></div>
+        <div class="imc-dark"><p id="imcCta"></p><button class="btn-next show" style="margin-top:16px;" onclick="goTo(7)">Continuar →</button></div>
+      </div>
+    </div>
+
+    <!-- Q7: PRAZO -->
+    <div class="step" id="step7">
+      <div class="eyebrow">Passo 7 de 8</div>
+      <div class="q">Em quanto tempo você quer <em>ver mudança?</em></div>
+      <div class="opts">
+        <div class="opt" onclick="pick(this,7)">
+          <div class="opt-icon">🚀</div>
+          <div><div class="opt-label">O mais rápido possível</div><div class="opt-sub">Já estou pronta para começar agora</div></div>
+        </div>
+        <div class="opt" onclick="pick(this,7)">
+          <div class="opt-icon">📅</div>
+          <div><div class="opt-label">Em até 1 mês</div><div class="opt-sub">Quero resultados iniciais rápidos</div></div>
+        </div>
+        <div class="opt" onclick="pick(this,7)">
+          <div class="opt-icon">🗓️</div>
+          <div><div class="opt-label">Em 3 meses</div><div class="opt-sub">Estou disposta a um processo consistente</div></div>
+        </div>
+      </div>
+      <button class="btn-next" id="next7" onclick="goTo(8)">Próximo →</button>
+    </div>
+
+    <!-- Q8: COMO SE SENTE HOJE -->
+    <div class="step" id="step8">
+      <div class="eyebrow">Passo 8 de 8 · Última pergunta!</div>
+      <div class="q">Como você está se sentindo <em>hoje?</em></div>
+      <div class="qdesc">Seja sincera — isso personaliza sua recomendação final.</div>
+      <div class="opts">
+        <div class="opt" onclick="pick(this,8)">
+          <div class="opt-icon">💪</div>
+          <div><div class="opt-label">Determinada e pronta</div><div class="opt-sub">Quero mudar de vida de uma vez</div></div>
+        </div>
+        <div class="opt" onclick="pick(this,8)">
+          <div class="opt-icon">😟</div>
+          <div><div class="opt-label">Com medo de fracassar de novo</div><div class="opt-sub">Já tentei tanta coisa sem resultado</div></div>
+        </div>
+        <div class="opt" onclick="pick(this,8)">
+          <div class="opt-icon">🤞</div>
+          <div><div class="opt-label">Esperançosa, mas cautelosa</div><div class="opt-sub">Quero acreditar que dessa vez vai funcionar</div></div>
+        </div>
+        <div class="opt" onclick="pick(this,8)">
+          <div class="opt-icon">😔</div>
+          <div><div class="opt-label">Cansada de sofrer com isso</div><div class="opt-sub">Essa situação já me afeta há tempo demais</div></div>
+        </div>
+      </div>
+      <button class="btn-next" id="next8" onclick="goTo('loading')">Ver meu resultado →</button>
+    </div>
+
+    <!-- LOADING -->
+    <div class="step" id="steploading">
+      <div style="text-align:center;margin-bottom:26px;">
+        <svg style="width:52px;height:52px;stroke:var(--rose);animation:spin 2s linear infinite;" fill="none" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" stroke-opacity=".25"/><path d="M12 2a10 10 0 0 1 10 10"/></svg>
+      </div>
+      <div class="load-title">Analisando seu perfil</div>
+      <div class="load-sub">Preparando seu protocolo personalizado</div>
+      <div class="load-bars">
+        <div class="load-lbl">Processando suas respostas</div>
+        <div class="load-item"><div class="load-row"><span>Perfil metabólico</span><span id="pct1">0%</span></div><div class="load-track"><div class="load-fill" id="bar1"></div></div></div>
+        <div class="load-item"><div class="load-row"><span>Histórico clínico</span><span id="pct2">0%</span></div><div class="load-track"><div class="load-fill" id="bar2"></div></div></div>
+        <div class="load-item"><div class="load-row"><span>Protocolo ideal</span><span id="pct3">0%</span></div><div class="load-track"><div class="load-fill" id="bar3"></div></div></div>
+        <div class="load-item"><div class="load-row"><span>Personalização final</span><span id="pct4">0%</span></div><div class="load-track"><div class="load-fill" id="bar4"></div></div></div>
+        <div class="load-msg" id="loadMsg">Iniciando análise...</div>
+      </div>
+    </div>
+
+    <!-- ANTES & DEPOIS -->
+    <div class="step" id="stepad">
+      <div class="eyebrow">Resultados reais</div>
+      <div class="q">Veja o que é <em>possível alcançar</em></div>
+      <div class="qdesc">Pacientes Body Reset com acompanhamento médico supervisionado.</div>
+      <div class="carousel-wrap">
+        <div class="carousel-track" id="carouselTrack">
+          <div class="carousel-card">
+            <div style="position:relative;">
+              <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=560&q=80&fit=crop&crop=center" style="width:100%;height:220px;object-fit:cover;display:block;" alt="Resultado real" onerror="this.style.background='var(--rose-pale)';this.style.height='220px';">
+              <div class="carousel-badge">Antes &amp; Depois</div>
+            </div>
+            <div class="carousel-labels">
+              <div class="carousel-lbl before">Antes</div>
+              <div class="carousel-lbl after">Depois ✓</div>
+            </div>
+            <div class="carousel-caption">Maria, 38 anos · 15kg em 10 semanas · Protocolo MedTirze Pro</div>
+          </div>
+          <div class="carousel-card">
+            <div style="position:relative;">
+              <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?w=560&q=80&fit=crop&crop=center" style="width:100%;height:220px;object-fit:cover;display:block;" alt="Resultado real" onerror="this.style.background='var(--rose-pale)';this.style.height='220px';">
+              <div class="carousel-badge">Antes &amp; Depois</div>
+            </div>
+            <div class="carousel-labels">
+              <div class="carousel-lbl before">Antes</div>
+              <div class="carousel-lbl after">Depois ✓</div>
+            </div>
+            <div class="carousel-caption">Ana Paula, 44 anos · 22kg em 5 meses · Glicemia normalizada</div>
+          </div>
+          <div class="carousel-card">
+            <div style="position:relative;">
+              <img src="https://images.unsplash.com/photo-1579722821273-0f6c1069e56d?w=560&q=80&fit=crop&crop=center" style="width:100%;height:220px;object-fit:cover;display:block;" alt="Resultado real" onerror="this.style.background='var(--rose-pale)';this.style.height='220px';">
+              <div class="carousel-badge">Antes &amp; Depois</div>
+            </div>
+            <div class="carousel-labels">
+              <div class="carousel-lbl before">Antes</div>
+              <div class="carousel-lbl after">Depois ✓</div>
+            </div>
+            <div class="carousel-caption">Carla, 52 anos · 11kg em 2 meses · Autoestima recuperada</div>
+          </div>
+        </div>
+        <button class="carousel-btn prev" onclick="carouselMove(-1)" aria-label="Anterior">&#8592;</button>
+        <button class="carousel-btn next" onclick="carouselMove(1)" aria-label="Próximo">&#8594;</button>
+        <div class="carousel-dots">
+          <span class="dot active" onclick="carouselGo(0)"></span>
+          <span class="dot" onclick="carouselGo(1)"></span>
+          <span class="dot" onclick="carouselGo(2)"></span>
+        </div>
+      </div>
+      <div class="ad-disclaimer">Resultados individuais podem variar. Todos os tratamentos são realizados com <strong>acompanhamento médico supervisionado</strong>.</div>
+      <button class="btn-next show" onclick="goTo('g1')">Continuar →</button>
+    </div>
+
+    <!-- G1 -->
+    <div class="step" id="stepg1">
+      <div class="eyebrow">O que a ciência confirma</div>
+      <div class="q">Por que o <em>acompanhamento médico</em> faz toda a diferença?</div>
+      <div class="qdesc">Antes de ver seu protocolo, entenda o que a pesquisa comprovou.</div>
+      <div class="g1">
+        <div class="g1-bar"><div class="g1-logo">G<span>1</span></div><div class="g1-portal">Globo</div><div class="g1-sec">Saúde</div></div>
+        <div class="g1-dateline">14 de março de 2024 — 09h47</div>
+        <img class="g1-photo" src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=680&q=80&fit=crop&crop=center" alt="Médica analisa resultados" onerror="this.style.display='none'">
+        <div class="g1-caption">Tratamentos supervisionados superam dietas em eficácia | Foto: Getty Images</div>
+        <div class="g1-hl">Medicamentos de nova geração mostram eficácia <span>22% superior</span> às dietas, aponta estudo</div>
+        <div class="g1-sub">Pesquisa no <em>New England Journal of Medicine</em> acompanhou 5 mil pacientes em 16 países por 72 semanas</div>
+        <div class="g1-body">
+          <p><span class="g1-dc">T</span>ratamentos com tirzepatida, quando associados ao <strong>acompanhamento médico contínuo</strong>, mostram resultados até 22% superiores às dietas convencionais, revelou estudo publicado no NEJM com mais de 5.000 pacientes.</p>
+          <div class="g1-quote">"O corpo resiste ativamente ao emagrecimento. Sem intervenção médica, o metabolismo interpreta a perda de peso como uma ameaça e luta para recuperar cada quilo perdido. É biologia, não falta de força de vontade."<div class="g1-quote-auth">— Dra. Fernanda Lima, endocrinologista, USP</div></div>
+          <div class="g1-bullets">
+            <div class="g1-bl-title">O que o estudo revelou</div>
+            <div class="g1-bl"><div class="g1-dot"></div>Perda média de 15% a 22% do peso com supervisão médica</div>
+            <div class="g1-bl"><div class="g1-dot"></div>95% das dietas sem suporte falham em menos de 6 meses</div>
+            <div class="g1-bl"><div class="g1-dot"></div>Tirzepatida aprovada pela ANVISA no Brasil em 2023</div>
+          </div>
+        </div>
+      </div>
+      <div class="g1-insight"><strong>É exatamente por isso que a Body Reset existe.</strong> Nossos protocolos seguem essas mesmas diretrizes — com médicos reais e acompanhamento de verdade.</div>
+      <button class="btn-next show" onclick="goTo('testem')">Ver depoimentos →</button>
+    </div>
+
+    <!-- TESTIMONIALS -->
+    <div class="step" id="steptestem">
+      <div class="eyebrow">Histórias reais</div>
+      <div class="q">O que nossas <em>pacientes dizem</em></div>
+      <p class="testem-intro">Mais de 500 mulheres transformaram seus corpos e autoestima com o protocolo Body Reset.</p>
+
+      <div class="testem-card">
+        <div class="testem-header">
+          <div class="testem-avatar">M</div>
+          <div><div class="testem-name">Maria Fernanda, 38 anos</div><div class="testem-meta">São Paulo, SP · Professora</div></div>
+        </div>
+        <div class="testem-stars">★★★★★</div>
+        <div class="testem-text">"Tentei tudo por anos. Seca, low carb, jejum intermitente... nada funcionava. Com o Dr. Danilo, em 10 semanas perdi 15kg e minha energia voltou completamente. Finalmente entendi que era um problema hormonal, não falta de força de vontade."</div>
+        <div class="testem-result">✓ 15kg em 10 semanas</div>
+      </div>
+
+      <div class="testem-card">
+        <div class="testem-header">
+          <div class="testem-avatar" style="background:linear-gradient(135deg,var(--gold),#8B6914);">A</div>
+          <div><div class="testem-name">Ana Paula, 44 anos</div><div class="testem-meta">Campinas, SP · Advogada</div></div>
+        </div>
+        <div class="testem-stars">★★★★★</div>
+        <div class="testem-text">"Além de perder 22kg em 5 meses, minha glicemia voltou ao normal. O médico ajustou o protocolo conforme meu progresso e eu nunca me senti abandonada. É diferente de tudo que já fiz — parece que alguém finalmente me ouviu."</div>
+        <div class="testem-result">✓ 22kg em 5 meses · Glicemia normalizada</div>
+      </div>
+
+      <div class="testem-card">
+        <div class="testem-header">
+          <div class="testem-avatar" style="background:linear-gradient(135deg,#7A6BC9,#5A4AA8);">C</div>
+          <div><div class="testem-name">Carla Regina, 52 anos</div><div class="testem-meta">Rio de Janeiro, RJ · Empresária</div></div>
+        </div>
+        <div class="testem-stars">★★★★★</div>
+        <div class="testem-text">"Achei que depois dos 50 não seria mais possível. Mas em 2 meses perdi 11kg, minha pressão normalizou e voltei a usar roupas que estavam guardadas há anos. A consulta gratuita foi o que me deu coragem para começar."</div>
+        <div class="testem-result">✓ 11kg em 2 meses · Pressão normalizada</div>
+      </div>
+
+      <button class="btn-next show" onclick="goTo('result')">Ver meu protocolo →</button>
+    </div>
+
+    <!-- RESULTADO -->
+    <div class="step" id="stepresult">
+      <div class="eyebrow">Seu resultado personalizado</div>
+      <div class="q" id="resultTitle">Seu protocolo <em>foi encontrado</em></div>
+      <p id="resultDesc" style="font-size:14px;color:var(--mid);line-height:1.65;margin-bottom:22px;"></p>
+
+      <div class="proto-box">
+        <div class="proto-lbl">Protocolo recomendado</div>
+        <div class="proto-name" id="protoName">Body Reset · MedTirze Pro</div>
+        <div class="proto-desc" id="protoDesc">Tratamento com acompanhamento médico completo e prescrição personalizada para o seu caso.</div>
+        <div class="proto-badge" id="protoBadge">Protocolo de Transformação</div>
+      </div>
+
+      <!-- COUNTDOWN -->
+      <div class="countdown-box" id="countdownBox">
+        <div class="cd-row">
+          <div class="cd-left">
+            <div class="cd-label">Sua vaga expira em</div>
+            <div class="cd-title">Consulta gratuita reservada</div>
+            <div class="cd-sub">Vagas não utilizadas são liberadas para lista de espera</div>
+          </div>
+          <div class="cd-timer">
+            <span class="cd-time" id="countdown">15:00</span>
+            <div class="cd-time-lbl">minutos</div>
+          </div>
+        </div>
+        <div class="slot-strip">
+          <div class="urg-dot"></div>
+          <div class="slot-text">Apenas <strong><span class="slot-count">5</span> vagas</strong> restantes hoje</div>
+        </div>
+      </div>
+
+      <ul class="ben-list" id="benList">
+        <li><div class="ben-ico">🩺</div>Consulta médica completa e personalizada</li>
+        <li><div class="ben-ico">💊</div>Prescrição médica com tirzepatida aprovada pela ANVISA</li>
+        <li><div class="ben-ico">📱</div>Acompanhamento semanal pelo WhatsApp</li>
+        <li><div class="ben-ico">📊</div>Ajuste contínuo do protocolo conforme sua evolução</li>
+        <li><div class="ben-ico">🎯</div>Meta de peso definida pelo médico com base no seu IMC</li>
+      </ul>
+
+      <div class="dr-box">
+        <div class="dr-lbl">Quem vai cuidar de você</div>
+        <div class="dr-row">
+          <img class="dr-photo" src="https://emagrecer.soumedslim.com.br/images/dr1.png" alt="Dr. Danilo" onerror="this.style.display='none'">
+          <div class="dr-info"><strong>Dr. Danilo</strong><p>Especialista em emagrecimento há 20 anos · CRM ativo · +500 pacientes com sucesso comprovado</p></div>
+        </div>
+        <div class="anvisa-row">
+          <p>✓ Medicamentos prescritos por médicos habilitados e produzidos por farmácias autorizadas pela <strong>ANVISA</strong>.</p>
+        </div>
+      </div>
+
+      <div class="form-divider"><span>Garanta sua vaga agora</span></div>
+      <div class="form-h" id="formTitle">Agende sua consulta gratuita</div>
+      <div class="form-desc">Nossa equipe entra em contato pelo WhatsApp em até <strong>2 horas</strong>.</div>
+
+      <div class="field"><label>Seu nome</label><input type="text" id="nome" placeholder="Como podemos te chamar?"/></div>
+      <div class="field"><label>Seu WhatsApp</label><input type="tel" id="phone" placeholder="(00) 00000-0000"/><div class="field-hint">🔒 Usado apenas para confirmar sua consulta</div></div>
+      <div class="field"><label>Melhor horário</label>
+        <select id="horario">
+          <option value="">Selecione o melhor horário</option>
+          <option>Manhã (8h–12h)</option>
+          <option>Tarde (12h–18h)</option>
+          <option>Noite (18h–21h)</option>
+          <option>Qualquer horário</option>
+        </select>
+      </div>
+
+      <button class="btn-cta" id="ctaBtn" onclick="submitForm()">Quero minha consulta gratuita agora<span class="cta-sub">Sem compromisso · Gratuito · Resposta em até 2h</span></button>
+      <div class="secure" style="margin-top:12px;">🔒 Suas informações são 100% seguras e sigilosas</div>
+      <div class="checks">
+        <div class="check">✓ 100% gratuito</div>
+        <div class="check">✓ Sem fidelidade</div>
+        <div class="check">✓ Cancele quando quiser</div>
+      </div>
+
+      <!-- FAQ -->
+      <div class="faq-section">
+        <div class="faq-title">Perguntas frequentes</div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">A consulta é realmente gratuita? <span class="faq-arrow">▼</span></div>
+          <div class="faq-a">Sim, 100% gratuita e sem compromisso. Nossa equipe entra em contato para confirmar o horário e tirar suas dúvidas antes mesmo da consulta. Você decide se quer continuar depois de conversar com o médico.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">Como funciona o tratamento? <span class="faq-arrow">▼</span></div>
+          <div class="faq-a">O médico avalia seu caso, define a dose ideal e acompanha sua evolução semanalmente. O medicamento é enviado para sua casa em embalagem discreta. Você tem suporte contínuo pelo WhatsApp.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">Quanto custa o tratamento? <span class="faq-arrow">▼</span></div>
+          <div class="faq-a">O valor é definido após a consulta, com base no seu caso específico. Temos opções de parcelamento e o médico escolhe a menor dose eficaz para reduzir custos. Muitas pacientes conseguem resultados expressivos com protocolos de custo acessível.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">Tem efeitos colaterais? <span class="faq-arrow">▼</span></div>
+          <div class="faq-a">Os medicamentos podem causar náusea leve e redução do apetite inicialmente — o que também acelera o emagrecimento. O médico ajusta a dose progressivamente para minimizar qualquer desconforto. O acompanhamento contínuo garante sua segurança.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">É indicado para mim? <span class="faq-arrow">▼</span></div>
+          <div class="faq-a">A consulta gratuita existe exatamente para responder isso. O médico avalia seu IMC, histórico de saúde e objetivos antes de qualquer recomendação. Se não for indicado para você, ele vai te dizer com clareza — sem pressão.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SUCESSO -->
+    <div class="step" id="stepsuccess">
+      <div class="success">
+        <div class="ok-circle">
+          <svg fill="none" stroke-width="2.5" viewBox="0 0 24 24" width="34" height="34" stroke="#fff"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <h2>Solicitação enviada!</h2>
+        <p>Nossa equipe vai entrar em contato pelo WhatsApp em até <strong>2 horas úteis</strong>.</p>
+        <div class="next-steps">
+          <div class="ns-lbl">O que acontece agora</div>
+          <div class="ns-item"><div class="ns-num">1</div><p>Nossa equipe confirma seu horário pelo WhatsApp</p></div>
+          <div class="ns-item"><div class="ns-num">2</div><p>Você faz a consulta gratuita com o Dr. Danilo</p></div>
+          <div class="ns-item"><div class="ns-num">3</div><p>Recebe seu protocolo personalizado e começa a transformação</p></div>
+        </div>
+        <p style="font-size:13px;color:var(--mid);">Fique de olho no WhatsApp — o contato vem de um número oficial da Body Reset.</p>
+        <a class="wpp-btn" href="https://wa.me/551151967459" target="_blank">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="#fff"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.553 4.116 1.522 5.845L0 24l6.335-1.501A11.954 11.954 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818c-1.944 0-3.755-.518-5.311-1.42l-.381-.226-3.762.892.944-3.655-.249-.398A9.807 9.807 0 012.182 12C2.182 6.579 6.579 2.182 12 2.182S21.818 6.579 21.818 12 17.421 21.818 12 21.818z"/></svg>
+          Falar agora pelo WhatsApp
+        </a>
+      </div>
+    </div>
+
+  </div><!-- /card -->
+
+  <div class="footer">Body Reset by MedSlim · CNPJ: 62.242.152/0001-58<br>Medicamentos prescritos por médicos habilitados · Farmácias autorizadas pela ANVISA<br>Resultados podem variar · Consulta gratuita sem compromisso</div>
+</div><!-- /wrapper -->
+
+<script>
+// ── CONFIG ──────────────────────────────────────────────────────────────
+var WHATSAPP = '551151967459';
+var WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbzZMOhP9mnCbqBGASNPgNPJzGD2Y3mI28yZRONELTRNSHcQQwo0s9TDZdt_oupUg5hG8g/exec';
+
+// ── STATE ────────────────────────────────────────────────────────────────
+var answers = {};
+var midLeadSaved = false;
+var carouselIndex = 0;
+var carouselTotal = 3;
+var currentStep = 'Splash';
+var countdownInterval = null;
+
+const totalQ = 8;
+const labels = {
+  1:'Principal queixa', 2:'Como acorda', 3:'Relação com comida',
+  4:'Tentativas anteriores', 5:'O que impediu', 'imc':'IMC calculado',
+  7:'Prazo desejado', 8:'Como se sente'
+};
+const qMap = {
+  1:1, 2:2, 3:3, 4:4, 'mid':4,
+  5:5, 'imc':6, 7:7, 8:8,
+  'loading':8,'ad':8,'g1':8,'testem':8,'result':8,'success':8
+};
+
+// ── UTM CAPTURE ──────────────────────────────────────────────────────────
+var UTM_PARAMS = (function(){
+  var p = {};
+  var s = window.location.search;
+  if(s){
+    s.slice(1).split('&').forEach(function(pair){
+      var kv = pair.split('=');
+      var k = decodeURIComponent(kv[0]);
+      var v = decodeURIComponent(kv[1]||'');
+      if(k.indexOf('utm_')===0||k==='fbclid'||k==='gclid'||k==='src'||k==='ref') p[k]=v;
+    });
+  }
+  try{
+    var saved = JSON.parse(sessionStorage.getItem('br_utms')||'{}');
+    if(Object.keys(p).length>0) sessionStorage.setItem('br_utms',JSON.stringify(p));
+    else p = saved;
+  }catch(e){}
+  return p;
+})();
+
+// ── QUIZ FLOW ─────────────────────────────────────────────────────────────
+function startQuiz(){
+  document.getElementById('progressWrap').style.display = 'block';
+  document.getElementById('floatWpp').style.display = 'flex';
+  goTo(1);
+}
+
+function pick(el, step){
+  el.parentElement.querySelectorAll('.opt').forEach(function(o){ o.classList.remove('sel'); });
+  el.classList.add('sel');
+  answers[step] = el.querySelector('.opt-label').textContent.trim();
+  var btn = document.getElementById('next'+step);
+  if(btn){ btn.classList.add('show'); setTimeout(function(){ if(window.innerWidth<=520) btn.click(); }, 600); }
+}
+
+function goTo(target){
+  var active = document.querySelector('.step.active');
+  if(active) active.classList.remove('active');
+  var next = document.getElementById('step'+target);
+  if(next){
+    next.classList.add('active');
+    currentStep = target;
+    updateProgress(target);
+    window.scrollTo({top:0,behavior:'smooth'});
+    if(target==='loading') runLoading();
+    if(target==='result'){ buildResult(); startCountdown(); }
+  }
+}
+
+function updateProgress(target){
+  var q = qMap[target]||1;
+  var pct = Math.round((q/totalQ)*100);
+  var wrap = document.getElementById('progressWrap');
+  if(target==='success'){ wrap.style.display='none'; return; }
+  wrap.style.display = 'block';
+  document.getElementById('progressFill').style.width = pct+'%';
+  document.getElementById('progressPct').textContent = pct+'%';
+  var lbl = {
+    1:'Pergunta 1 de 8', 2:'Pergunta 2 de 8', 3:'Pergunta 3 de 8',
+    4:'Pergunta 4 de 8', 'mid':'Metade da avaliação',
+    5:'Pergunta 5 de 8', 'imc':'Passo 6 de 8',
+    7:'Pergunta 7 de 8', 8:'Última pergunta!'
+  };
+  document.getElementById('progressText').textContent = lbl[target]||'Processando...';
+}
+
+// ── MID CAPTURE ───────────────────────────────────────────────────────────
+function saveMid(){
+  var nome = document.getElementById('midNome').value.trim();
+  var phone = document.getElementById('midPhone').value.trim();
+  if(nome) answers['midNome'] = nome;
+  if(phone) answers['midPhone'] = phone;
+  if(nome && phone){
+    midLeadSaved = true;
+    sendWebhook({nome:nome, phone:phone, evento:'mid_capture', pagina:window.location.href, utm_source:UTM_PARAMS['utm_source']||''});
+  }
+  goTo(5);
+}
+
+// ── IMC ───────────────────────────────────────────────────────────────────
+function calcIMC(){
+  var h = parseFloat(document.getElementById('imcH').value);
+  var p = parseFloat(document.getElementById('imcP').value);
+  if(!h||!p||h<100||h>220||p<30||p>300){ alert('Por favor, informe sua altura e peso corretamente.'); return; }
+  var imc = p/((h/100)*(h/100));
+  var fmt = imc.toFixed(1).replace('.',',');
+  answers['imcValue'] = imc.toFixed(1);
+  var cls,cor,msg,cta,pct;
+  if(imc<18.5){cls='Abaixo do peso';cor='#4A9B6F';pct=8;msg='Seu IMC está abaixo do ideal. Nossos médicos podem orientar um protocolo de saúde metabólica adequado ao seu caso.';cta='Mesmo com IMC baixo, questões hormonais e metabólicas podem afetar sua qualidade de vida. <strong>A consulta gratuita vai esclarecer o que está acontecendo.</strong>';}
+  else if(imc<25){cls='Peso saudável';cor='#4A9B6F';pct=22;msg='Seu IMC está na faixa saudável. Se quer melhorar sua composição corporal ou energia, temos protocolos específicos para você.';cta='IMC saudável não significa ausência de inflamação ou resistência hormonal. <strong>Muitas pacientes nessa faixa relatam cansaço crônico e gordura localizada.</strong>';}
+  else if(imc<30){cls='Sobrepeso';cor='#E5A94A';pct=52;msg='Seu IMC indica sobrepeso. Completamente reversível com o protocolo certo. Nossos médicos tratam esse perfil com alta taxa de sucesso.';cta='O sobrepeso nessa faixa responde muito bem ao tratamento supervisionado. <strong>Pacientes com seu IMC têm média de 8–12kg de perda nas primeiras 8 semanas.</strong>';}
+  else if(imc<35){cls='Obesidade Grau I';cor='#D4614A';pct=72;msg='Seu IMC indica Obesidade Grau I. Intervenção médica especializada é indicada — e os resultados são expressivos quando bem conduzidos.';cta='Com seu IMC, o tratamento supervisionado com tirzepatida pode alcançar redução de <strong>15–22% do peso corporal</strong> em poucos meses. Isso muda vidas.';}
+  else{cls='Obesidade Grau II+';cor='#B83A2A';pct=88;msg='Seu IMC indica Obesidade Grau II ou mais. É uma condição médica séria que precisa de atenção especializada — e tem tratamento eficaz.';cta='Com seu IMC, cada mês sem tratamento adequado aumenta o risco metabólico. <strong>O protocolo Body Reset foi desenvolvido exatamente para casos como o seu.</strong>';}
+  document.getElementById('imcScore').textContent = fmt;
+  document.getElementById('imcScore').style.color = cor;
+  document.getElementById('imcCls').textContent = cls;
+  document.getElementById('imcCls').style.color = cor;
+  document.getElementById('imcPtr').style.left = pct+'%';
+  document.getElementById('imcPtr').style.color = cor;
+  document.getElementById('imcMsg').textContent = msg;
+  document.getElementById('imcCta').innerHTML = cta;
+  document.getElementById('imcResult').style.display = 'block';
+  answers['imc'] = 'IMC '+fmt+' ('+cls+')';
+}
+
+// ── LOADING ───────────────────────────────────────────────────────────────
+function runLoading(){
+  var msgs = [
+    'Analisando perfil metabólico...',
+    'Cruzando histórico clínico...',
+    'Identificando protocolo ideal...',
+    'Personalizando sua recomendação...',
+    'Finalizando avaliação...'
+  ];
+  var bars = [
+    {b:'bar1',p:'pct1',t:94,d:0},
+    {b:'bar2',p:'pct2',t:89,d:300},
+    {b:'bar3',p:'pct3',t:96,d:700},
+    {b:'bar4',p:'pct4',t:82,d:1100}
+  ];
+  bars.forEach(function(x){
+    setTimeout(function(){
+      var v=0;
+      var iv=setInterval(function(){
+        v+=Math.random()*3+1;
+        if(v>=x.t){v=x.t;clearInterval(iv);}
+        document.getElementById(x.b).style.width=v+'%';
+        document.getElementById(x.p).textContent=Math.round(v)+'%';
+      },60);
+    },x.d);
+  });
+  var mi=0;
+  var el=document.getElementById('loadMsg');
+  var show=function(){
+    el.style.opacity='0';
+    setTimeout(function(){
+      el.textContent=msgs[mi];
+      el.style.opacity='1';
+      mi++;
+      if(mi<msgs.length) setTimeout(show,1100);
+    },200);
+  };
+  show();
+  setTimeout(function(){ goTo('ad'); },5200);
+}
+
+// ── RESULT PERSONALIZATION ────────────────────────────────────────────────
+function buildResult(){
+  var imc = parseFloat(answers['imcValue']||0);
+  var q1 = answers[1]||'';
+
+  // Protocol
+  var proto;
+  if(imc<25) proto={name:'Body Reset · Definição Hormonal',desc:'Protocolo focado em composição corporal e equilíbrio hormonal, ideal para seu perfil.',badge:'Protocolo de Equilíbrio'};
+  else if(imc<30) proto={name:'Body Reset · MedTirze Lite',desc:'Protocolo de reestruturação metabólica com dose progressiva de tirzepatida e acompanhamento semanal.',badge:'Protocolo de Reestruturação'};
+  else if(imc<35) proto={name:'Body Reset · MedTirze Pro',desc:'Protocolo completo de transformação corporal com tirzepatida em dose terapêutica e suporte intensivo.',badge:'Protocolo de Transformação'};
+  else proto={name:'Body Reset · MedTirze Ultra',desc:'Protocolo de alta performance para casos de obesidade, com monitoramento clínico rigoroso e resultados expressivos.',badge:'Protocolo de Alta Performance'};
+
+  document.getElementById('protoName').textContent = proto.name;
+  document.getElementById('protoDesc').textContent = proto.desc;
+  document.getElementById('protoBadge').textContent = proto.badge;
+
+  // Personalized intro
+  var desc = '';
+  if(q1.includes('Cansaço')||q1.includes('cansaço')) desc='Seu perfil indica <strong>fadiga metabólica crônica</strong> combinada com acúmulo de gordura. Isso explica por que você se sente sem energia mesmo após descansar — é biologia, não preguiça.';
+  else if(q1.includes('Autoestima')||q1.includes('autoestima')) desc='Seu perfil indica que o <strong>peso está afetando sua qualidade de vida emocional</strong>. Isso é muito mais comum do que você imagina, e a boa notícia é que mudança real é possível.';
+  else if(q1.includes('saúde')||q1.includes('Saúde')) desc='Seu perfil indica <strong>risco metabólico que precisa de atenção médica especializada</strong>. Agir agora pode prevenir condições mais sérias — e o protocolo certo faz toda a diferença.';
+  else desc='Seu perfil indica <strong>resistência hormonal ao emagrecimento</strong> — seu corpo está lutando contra você. Isso não é falta de força de vontade. É uma condição tratável com o protocolo correto.';
+
+  document.getElementById('resultDesc').innerHTML = desc;
+
+  // Pre-fill form from mid-capture
+  if(answers['midNome'] && !document.getElementById('nome').value) document.getElementById('nome').value = answers['midNome'];
+  if(answers['midPhone'] && !document.getElementById('phone').value) document.getElementById('phone').value = answers['midPhone'];
+
+  // Animate slot fill bar
+  setTimeout(function(){
+    var fills = document.querySelectorAll('.vg-fill');
+    fills.forEach(function(f){ f.style.width='73%'; });
+  },300);
+}
+
+// ── COUNTDOWN ────────────────────────────────────────────────────────────
+function startCountdown(){
+  var key = 'br_cd_end';
+  var end = parseInt(sessionStorage.getItem(key)||'0');
+  if(!end||end<Date.now()){
+    end = Date.now()+15*60*1000;
+    sessionStorage.setItem(key,end);
+  }
+  var el = document.getElementById('countdown');
+  if(countdownInterval) clearInterval(countdownInterval);
+  countdownInterval = setInterval(function(){
+    var rem = end-Date.now();
+    if(rem<=0){
+      clearInterval(countdownInterval);
+      el.textContent='00:00';
+      var btn = document.getElementById('ctaBtn');
+      if(btn) btn.innerHTML='Última chance! Agendar consulta agora<span class="cta-sub">Vagas quase esgotadas</span>';
+      return;
+    }
+    var m = Math.floor(rem/60000);
+    var s = Math.floor((rem%60000)/1000);
+    el.textContent = String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+  },1000);
+}
+
+// ── SLOT COUNTER ──────────────────────────────────────────────────────────
+function initSlotCounter(){
+  var key = 'br_slots';
+  var slots = parseInt(sessionStorage.getItem(key)||'0');
+  if(!slots){ slots=Math.floor(Math.random()*4)+3; sessionStorage.setItem(key,slots); }
+  document.querySelectorAll('.slot-count').forEach(function(el){ el.textContent=slots; });
+  var decrease=function(){
+    if(slots>1){ slots--; sessionStorage.setItem(key,slots); document.querySelectorAll('.slot-count').forEach(function(el){ el.textContent=slots; }); }
+    setTimeout(decrease,(Math.random()*5+3)*60*1000);
+  };
+  setTimeout(decrease,(Math.random()*5+3)*60*1000);
+}
+
+// ── WATCHING COUNTER ──────────────────────────────────────────────────────
+function initWatching(){
+  var count = Math.floor(Math.random()*17)+7;
+  var el = document.getElementById('watchingCount');
+  if(!el) return;
+  el.textContent = count;
+  setInterval(function(){
+    var delta = Math.random()>0.5?1:-1;
+    count = Math.max(5,Math.min(30,count+delta));
+    el.textContent = count;
+  }, Math.floor(Math.random()*20000)+15000);
+}
+
+// ── CAROUSEL ─────────────────────────────────────────────────────────────
+function carouselMove(dir){ carouselIndex=(carouselIndex+dir+carouselTotal)%carouselTotal; carouselRender(); }
+function carouselGo(i){ carouselIndex=i; carouselRender(); }
+function carouselRender(){
+  var t=document.getElementById('carouselTrack');
+  if(t) t.style.transform='translateX(-'+(carouselIndex*100)+'%)';
+  document.querySelectorAll('.dot').forEach(function(d,i){ d.classList.toggle('active',i===carouselIndex); });
+}
+
+// ── FAQ ───────────────────────────────────────────────────────────────────
+function toggleFaq(el){
+  var item = el.parentElement;
+  var wasOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(function(i){ i.classList.remove('open'); });
+  if(!wasOpen) item.classList.add('open');
+}
+
+// ── EXIT INTENT ───────────────────────────────────────────────────────────
+function closeExit(){ document.getElementById('exitModal').classList.remove('show'); }
+function scrollToForm(){
+  goTo('result');
+  setTimeout(function(){
+    var el=document.getElementById('nome');
+    if(el) el.scrollIntoView({behavior:'smooth',block:'center'});
+  },500);
+}
+document.addEventListener('mouseleave',function(e){
+  if(e.clientY<50&&!sessionStorage.getItem('exit_shown')&&currentStep!=='success'&&currentStep!=='Splash'){
+    sessionStorage.setItem('exit_shown','1');
+    document.getElementById('exitModal').classList.add('show');
+  }
+});
+
+// ── PHONE MASK ────────────────────────────────────────────────────────────
+function maskPhone(input){
+  input.addEventListener('input',function(e){
+    var v=e.target.value.replace(/\D/g,'').slice(0,11);
+    if(v.length>=7) v='('+v.slice(0,2)+') '+v.slice(2,7)+'-'+v.slice(7);
+    else if(v.length>=3) v='('+v.slice(0,2)+') '+v.slice(2);
+    else if(v.length>=1) v='('+v;
+    e.target.value=v;
+  });
+}
+maskPhone(document.getElementById('phone'));
+maskPhone(document.getElementById('midPhone'));
+
+// ── SUBMIT FORM ───────────────────────────────────────────────────────────
+function submitForm(){
+  var nome=document.getElementById('nome').value.trim();
+  var phone=document.getElementById('phone').value.trim();
+  var horario=document.getElementById('horario').value;
+  if(!nome){ alert('Por favor, informe seu nome.'); return; }
+  if(!phone||phone.replace(/\D/g,'').length<10){ alert('Por favor, informe um WhatsApp válido.'); return; }
+
+  var payload = {
+    nome:nome, phone:phone, horario:horario||'A combinar',
+    q1:answers[1]||'', q2:answers[2]||'', q3:answers[3]||'',
+    q4:answers[4]||'', q5:answers[5]||'', imc:answers['imc']||'',
+    q7:answers[7]||'', q8:answers[8]||'',
+    protocolo:document.getElementById('protoName').textContent,
+    utm_source:UTM_PARAMS['utm_source']||'',
+    utm_medium:UTM_PARAMS['utm_medium']||'',
+    utm_campaign:UTM_PARAMS['utm_campaign']||'',
+    utm_content:UTM_PARAMS['utm_content']||'',
+    utm_term:UTM_PARAMS['utm_term']||'',
+    fbclid:UTM_PARAMS['fbclid']||'',
+    gclid:UTM_PARAMS['gclid']||'',
+    pagina:window.location.href
+  };
+  sendWebhook(payload);
+
+  var quiz='';
+  var keys=[1,2,3,4,5,'imc',7,8];
+  for(var i=0;i<keys.length;i++){ var k=keys[i]; if(answers[k]) quiz+=(labels[k]||k)+': '+answers[k]+'\n'; }
+  var proto=document.getElementById('protoName').textContent;
+  var msg=[
+    'Olá! Acabei de fazer a avaliação Body Reset. Seguem meus dados:',
+    '',
+    '👤 *Nome:* '+nome,
+    '📱 *WhatsApp:* '+phone,
+    '🕐 *Melhor horário:* '+(horario||'A combinar'),
+    '💊 *Protocolo recomendado:* '+proto,
+    '',
+    '━━━━━━━━━━━━━━━━━',
+    '📋 *Minhas respostas:*',
+    '━━━━━━━━━━━━━━━━━',
+    quiz,
+    '━━━━━━━━━━━━━━━━━',
+    '',
+    'Aguardo o contato da equipe! 😊'
+  ].join('\n');
+  window.open('https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(msg),'_blank');
+  goTo('success');
+}
+
+function sendWebhook(payload){
+  if(!WEBHOOK_URL||WEBHOOK_URL.indexOf('script.google.com')===-1) return;
+  fetch(WEBHOOK_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(payload)}).catch(function(){});
+}
+
+// ── INIT ──────────────────────────────────────────────────────────────────
+initSlotCounter();
+initWatching();
+</script>
+</body>
+</html>
