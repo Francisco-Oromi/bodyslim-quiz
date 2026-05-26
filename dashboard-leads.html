@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard de Leads — Dra. Ana Cannabis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:#080f0a;color:#fff;min-height:100vh}
+
+:root{
+  --g1:#080f0a;
+  --g2:#0f2218;
+  --g3:#1a3d25;
+  --g4:#4caf50;
+  --gold:#c8a84b;
+  --gold2:#e8ca70;
+  --red:#ef5350;
+  --amber:#f59e0b;
+  --blue:#3b82f6;
+  --glass:rgba(255,255,255,.04);
+  --glass-border:rgba(255,255,255,.07);
+  --green-border:rgba(76,175,80,.18);
+}
+
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:var(--g1)}
+::-webkit-scrollbar-thumb{background:#1a3d25;border-radius:4px}
+
+/* ── LAYOUT ── */
+.sidebar{
+  position:fixed;left:0;top:0;bottom:0;width:240px;
+  background:#040c06;border-right:1px solid rgba(76,175,80,.1);
+  display:flex;flex-direction:column;z-index:100;
+}
+.main{margin-left:240px;min-height:100vh;padding:0 36px 60px}
+
+/* ── SIDEBAR ── */
+.sidebar-brand{
+  padding:28px 24px 20px;
+  border-bottom:1px solid rgba(76,175,80,.09);
+}
+.brand-name{font-family:'Playfair Display',serif;font-size:16px;color:#fff;margin-bottom:4px}
+.brand-sub{font-size:11px;color:rgba(255,255,255,.3);letter-spacing:.5px}
+.brand-dot{
+  display:inline-block;width:6px;height:6px;border-radius:50%;
+  background:var(--g4);margin-right:6px;
+  box-shadow:0 0 6px rgba(76,175,80,.8);
+  animation:blink 2s infinite;
+}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+
+.sidebar-nav{padding:20px 16px;flex:1}
+.nav-section-label{
+  font-size:10px;font-weight:700;color:rgba(255,255,255,.2);
+  letter-spacing:1.5px;text-transform:uppercase;
+  padding:0 8px;margin:0 0 10px;
+}
+.nav-item{
+  display:flex;align-items:center;gap:10px;
+  padding:10px 12px;border-radius:10px;margin-bottom:2px;
+  color:rgba(255,255,255,.45);font-size:13px;font-weight:500;
+  cursor:pointer;transition:all .2s;text-decoration:none;
+  border:1px solid transparent;
+}
+.nav-item svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.nav-item:hover,.nav-item.active{
+  background:rgba(76,175,80,.08);border-color:rgba(76,175,80,.15);
+  color:rgba(255,255,255,.85);
+}
+.nav-item.active svg{stroke:#6fcf79}
+
+.sidebar-footer{
+  padding:16px 24px;border-top:1px solid rgba(76,175,80,.09);
+}
+.sidebar-footer p{font-size:11px;color:rgba(255,255,255,.2);line-height:1.6}
+
+/* ── TOPBAR ── */
+.topbar{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:28px 0 20px;
+  border-bottom:1px solid rgba(76,175,80,.09);
+  margin-bottom:32px;gap:16px;flex-wrap:wrap;
+}
+.topbar-left h1{
+  font-family:'Playfair Display',serif;
+  font-size:24px;color:#fff;margin-bottom:4px;
+}
+.topbar-left p{font-size:13px;color:rgba(255,255,255,.35)}
+.topbar-right{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+
+/* ── BUTTONS ── */
+.btn{
+  display:inline-flex;align-items:center;gap:7px;
+  padding:9px 16px;border-radius:9px;border:1px solid;
+  font-size:13px;font-weight:600;cursor:pointer;
+  transition:all .2s;font-family:'Inter',sans-serif;
+}
+.btn svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;flex-shrink:0}
+.btn-green{
+  background:linear-gradient(135deg,rgba(76,175,80,.15),rgba(45,110,66,.2));
+  border-color:rgba(76,175,80,.3);color:#6fcf79;
+}
+.btn-green:hover{background:rgba(76,175,80,.25);border-color:rgba(76,175,80,.5)}
+.btn-ghost{background:var(--glass);border-color:var(--glass-border);color:rgba(255,255,255,.55)}
+.btn-ghost:hover{border-color:rgba(255,255,255,.2);color:rgba(255,255,255,.85)}
+.btn-danger{background:rgba(239,83,80,.08);border-color:rgba(239,83,80,.2);color:#ef9090}
+.btn-danger:hover{background:rgba(239,83,80,.15);border-color:rgba(239,83,80,.4)}
+.btn-gold{background:rgba(200,168,75,.1);border-color:rgba(200,168,75,.25);color:var(--gold2)}
+.btn-gold:hover{background:rgba(200,168,75,.18)}
+
+/* ── STATS ── */
+.stats-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:28px;
+}
+.stat-card{
+  background:var(--g2);border:1px solid var(--glass-border);
+  border-radius:16px;padding:22px 24px;
+  transition:border-color .2s;
+}
+.stat-card:hover{border-color:var(--green-border)}
+.stat-label{
+  font-size:11px;font-weight:600;color:rgba(255,255,255,.35);
+  letter-spacing:1px;text-transform:uppercase;margin-bottom:12px;
+  display:flex;align-items:center;gap:7px;
+}
+.stat-label svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.stat-value{
+  font-family:'Playfair Display',serif;
+  font-size:36px;font-weight:700;color:#fff;line-height:1;margin-bottom:6px;
+}
+.stat-sub{font-size:12px;color:rgba(255,255,255,.3)}
+.stat-card.green .stat-label{color:#6fcf79}
+.stat-card.gold  .stat-label{color:var(--gold2)}
+.stat-card.blue  .stat-label{color:#93c5fd}
+.stat-card.amber .stat-label{color:#fcd34d}
+
+/* ── FILTERS BAR ── */
+.filters{
+  display:flex;gap:10px;align-items:center;flex-wrap:wrap;
+  margin-bottom:20px;
+}
+.filter-input{
+  background:var(--g2);border:1px solid var(--glass-border);
+  border-radius:10px;padding:9px 14px;
+  color:#fff;font-size:13px;font-family:'Inter',sans-serif;
+  outline:none;transition:all .2s;
+  display:flex;align-items:center;gap:8px;
+}
+.filter-input input,.filter-input select{
+  background:transparent;border:none;outline:none;
+  color:#fff;font-size:13px;font-family:'Inter',sans-serif;
+  min-width:0;
+}
+.filter-input input::placeholder{color:rgba(255,255,255,.25)}
+.filter-input select option{background:#0f2218;color:#fff}
+.filter-input svg{width:14px;height:14px;stroke:rgba(255,255,255,.3);fill:none;stroke-width:1.8;stroke-linecap:round;flex-shrink:0}
+.filter-input:focus-within{border-color:rgba(76,175,80,.35);background:rgba(76,175,80,.05)}
+.search-wrap{min-width:240px}
+
+/* ── TABLE ── */
+.table-wrap{
+  background:var(--g2);border:1px solid var(--glass-border);
+  border-radius:16px;overflow:hidden;
+}
+.table-header{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:18px 22px;border-bottom:1px solid rgba(76,175,80,.09);
+  flex-wrap:wrap;gap:10px;
+}
+.table-title{font-size:14px;font-weight:600;color:rgba(255,255,255,.7)}
+.table-count{
+  font-size:12px;color:rgba(255,255,255,.3);
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.06);
+  padding:3px 10px;border-radius:20px;
+}
+
+.data-table{width:100%;border-collapse:collapse;min-width:900px}
+.table-scroll{overflow-x:auto}
+.data-table thead tr{
+  background:rgba(0,0,0,.15);
+  border-bottom:1px solid rgba(76,175,80,.08);
+}
+.data-table th{
+  padding:12px 16px;text-align:left;
+  font-size:10px;font-weight:700;color:rgba(255,255,255,.3);
+  letter-spacing:1.2px;text-transform:uppercase;white-space:nowrap;
+}
+.data-table td{
+  padding:14px 16px;font-size:13px;
+  border-bottom:1px solid rgba(255,255,255,.04);
+  vertical-align:middle;
+  color:rgba(255,255,255,.75);
+}
+.data-table tbody tr:last-child td{border-bottom:none}
+.data-table tbody tr:hover td{background:rgba(76,175,80,.04)}
+
+.td-name{font-weight:600;color:#fff}
+.td-phone{
+  font-family:monospace;font-size:13px;
+  color:rgba(255,255,255,.65);
+}
+.td-phone a{color:inherit;text-decoration:none;transition:color .2s}
+.td-phone a:hover{color:#6fcf79}
+.td-date{color:rgba(255,255,255,.45);font-size:12px;white-space:nowrap}
+.td-time{color:rgba(255,255,255,.3);font-size:11px}
+
+.badge{
+  display:inline-block;padding:3px 9px;border-radius:20px;
+  font-size:11px;font-weight:600;letter-spacing:.3px;
+}
+.badge-source{background:rgba(76,175,80,.12);border:1px solid rgba(76,175,80,.2);color:#6fcf79}
+.badge-medium{background:rgba(59,130,246,.12);border:1px solid rgba(59,130,246,.2);color:#93c5fd}
+.badge-cta{background:rgba(200,168,75,.1);border:1px solid rgba(200,168,75,.2);color:var(--gold2)}
+.badge-empty{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);color:rgba(255,255,255,.3)}
+
+.td-tracking{display:flex;flex-wrap:wrap;gap:5px;max-width:240px}
+
+.td-actions{white-space:nowrap}
+.action-btn{
+  background:transparent;border:1px solid rgba(255,255,255,.08);
+  color:rgba(255,255,255,.4);padding:5px 10px;border-radius:7px;
+  font-size:11px;cursor:pointer;transition:all .2s;
+  display:inline-flex;align-items:center;gap:5px;
+}
+.action-btn svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round}
+.action-btn:hover{border-color:rgba(239,83,80,.3);color:#ef9090}
+.action-btn.wa{border-color:rgba(37,211,102,.15);color:rgba(37,211,102,.6)}
+.action-btn.wa:hover{border-color:rgba(37,211,102,.4);color:#25D366}
+
+/* ── EMPTY STATE ── */
+.empty-state{
+  text-align:center;padding:80px 40px;
+}
+.empty-icon{
+  width:70px;height:70px;border-radius:20px;margin:0 auto 24px;
+  background:rgba(76,175,80,.07);border:1px solid rgba(76,175,80,.12);
+  display:flex;align-items:center;justify-content:center;
+}
+.empty-icon svg{width:32px;height:32px;stroke:rgba(76,175,80,.4);fill:none;stroke-width:1.5;stroke-linecap:round}
+.empty-title{font-family:'Playfair Display',serif;font-size:20px;color:rgba(255,255,255,.5);margin-bottom:10px}
+.empty-sub{font-size:14px;color:rgba(255,255,255,.25);max-width:360px;margin:0 auto;line-height:1.65}
+
+/* ── SOURCES CHART ── */
+.bottom-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
+.mini-card{
+  background:var(--g2);border:1px solid var(--glass-border);
+  border-radius:16px;padding:22px;
+}
+.mini-card-title{font-size:13px;font-weight:600;color:rgba(255,255,255,.5);margin-bottom:16px}
+.source-bar{margin-bottom:12px}
+.source-bar-label{display:flex;justify-content:space-between;margin-bottom:5px;font-size:12px}
+.source-bar-name{color:rgba(255,255,255,.65)}
+.source-bar-count{color:rgba(255,255,255,.35)}
+.source-bar-track{height:4px;background:rgba(255,255,255,.06);border-radius:2px;overflow:hidden}
+.source-bar-fill{height:100%;border-radius:2px;background:linear-gradient(90deg,var(--g4),var(--gold));transition:width .6s}
+
+/* ── MODAL DETAIL ── */
+.detail-overlay{
+  position:fixed;inset:0;z-index:200;
+  background:rgba(4,12,6,.88);backdrop-filter:blur(10px);
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;visibility:hidden;transition:all .3s;padding:20px;
+}
+.detail-overlay.open{opacity:1;visibility:visible}
+.detail-box{
+  background:linear-gradient(155deg,#0f2a18,#172e1d);
+  border:1px solid rgba(76,175,80,.2);border-radius:22px;
+  padding:36px;max-width:560px;width:100%;
+  transform:translateY(20px);transition:transform .3s;
+  max-height:90vh;overflow-y:auto;
+}
+.detail-overlay.open .detail-box{transform:translateY(0)}
+.detail-close{
+  float:right;width:32px;height:32px;border-radius:50%;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);
+  color:rgba(255,255,255,.5);font-size:17px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;transition:all .2s;
+  margin-left:10px;
+}
+.detail-close:hover{background:rgba(255,255,255,.14);color:#fff}
+.detail-name{font-family:'Playfair Display',serif;font-size:22px;color:#fff;margin-bottom:4px}
+.detail-phone{font-size:15px;color:rgba(255,255,255,.5);margin-bottom:24px}
+.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.detail-field{background:rgba(0,0,0,.2);border:1px solid rgba(255,255,255,.06);border-radius:10px;padding:14px}
+.detail-field-label{font-size:10px;font-weight:700;color:rgba(255,255,255,.25);letter-spacing:1px;text-transform:uppercase;margin-bottom:5px}
+.detail-field-value{font-size:13px;color:rgba(255,255,255,.7);word-break:break-all}
+.detail-field-value.empty{color:rgba(255,255,255,.2);font-style:italic}
+
+/* ── PAGINATION ── */
+.pagination{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 22px;border-top:1px solid rgba(76,175,80,.08);
+  flex-wrap:wrap;gap:10px;
+}
+.page-info{font-size:12px;color:rgba(255,255,255,.3)}
+.page-btns{display:flex;gap:6px}
+.page-btn{
+  width:30px;height:30px;border-radius:7px;display:flex;align-items:center;justify-content:center;
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);
+  color:rgba(255,255,255,.45);font-size:12px;cursor:pointer;transition:all .2s;
+}
+.page-btn:hover{border-color:rgba(76,175,80,.3);color:rgba(255,255,255,.85)}
+.page-btn.active{background:rgba(76,175,80,.15);border-color:rgba(76,175,80,.3);color:#6fcf79}
+.page-btn:disabled{opacity:.3;cursor:not-allowed}
+.page-btn svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round}
+
+/* ── TOAST ── */
+.toast{
+  position:fixed;bottom:24px;right:24px;z-index:500;
+  background:#1a3d25;border:1px solid rgba(76,175,80,.3);
+  border-radius:12px;padding:14px 20px;
+  display:flex;align-items:center;gap:10px;
+  font-size:13px;color:rgba(255,255,255,.8);
+  transform:translateY(80px);opacity:0;
+  transition:all .3s;pointer-events:none;
+  box-shadow:0 10px 30px rgba(0,0,0,.4);
+}
+.toast.show{transform:translateY(0);opacity:1}
+.toast svg{width:16px;height:16px;stroke:#6fcf79;fill:none;stroke-width:2;stroke-linecap:round;flex-shrink:0}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  .sidebar{width:200px}
+  .main{margin-left:200px;padding:0 20px 40px}
+  .stats-grid{grid-template-columns:1fr 1fr}
+  .bottom-grid{grid-template-columns:1fr}
+}
+@media(max-width:640px){
+  .sidebar{display:none}
+  .main{margin-left:0;padding:16px 16px 40px}
+}
+</style>
+</head>
+<body>
+
+<!-- ── SIDEBAR ── -->
+<aside class="sidebar">
+  <div class="sidebar-brand">
+    <div class="brand-name">Dra. Ana Cannabis</div>
+    <div class="brand-sub"><span class="brand-dot"></span>Dashboard de Leads</div>
+  </div>
+  <nav class="sidebar-nav">
+    <p class="nav-section-label">Visao Geral</p>
+    <a class="nav-item active" href="#">
+      <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+      Leads
+    </a>
+    <a class="nav-item" href="dra-ana-cannabis-lp.html" target="_blank">
+      <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+      Ver Landing Page
+    </a>
+  </nav>
+  <div class="sidebar-footer">
+    <p>Dados salvos localmente no navegador. Exporte o CSV para backup.</p>
+  </div>
+</aside>
+
+<!-- ── MAIN ── -->
+<main class="main">
+  <div class="topbar">
+    <div class="topbar-left">
+      <h1>Leads Captados</h1>
+      <p id="lastUpdate">Carregando...</p>
+    </div>
+    <div class="topbar-right">
+      <button class="btn btn-ghost" onclick="refreshData()">
+        <svg viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 11-2.12-9.36L23 10"/></svg>
+        Atualizar
+      </button>
+      <button class="btn btn-gold" onclick="exportCSV()">
+        <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Exportar CSV
+      </button>
+      <button class="btn btn-danger" onclick="confirmClear()">
+        <svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6"/><path d="M10 11v6m4-6v6"/></svg>
+        Limpar
+      </button>
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats-grid">
+    <div class="stat-card green">
+      <div class="stat-label">
+        <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+        Total de Leads
+      </div>
+      <div class="stat-value" id="statTotal">0</div>
+      <div class="stat-sub">desde o inicio</div>
+    </div>
+    <div class="stat-card gold">
+      <div class="stat-label">
+        <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        Hoje
+      </div>
+      <div class="stat-value" id="statToday">0</div>
+      <div class="stat-sub" id="statTodayDate">—</div>
+    </div>
+    <div class="stat-card blue">
+      <div class="stat-label">
+        <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        Esta Semana
+      </div>
+      <div class="stat-value" id="statWeek">0</div>
+      <div class="stat-sub">ultimos 7 dias</div>
+    </div>
+    <div class="stat-card amber">
+      <div class="stat-label">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
+        Principais Fontes
+      </div>
+      <div class="stat-value" id="statTopSource" style="font-size:18px;padding-top:4px">—</div>
+      <div class="stat-sub" id="statTopSourceSub">aguardando dados</div>
+    </div>
+  </div>
+
+  <!-- FILTERS -->
+  <div class="filters">
+    <div class="filter-input search-wrap">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="text" id="filterSearch" placeholder="Buscar por nome ou telefone..." oninput="applyFilters()">
+    </div>
+    <div class="filter-input">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
+      <select id="filterSource" onchange="applyFilters()">
+        <option value="">Todas as fontes</option>
+      </select>
+    </div>
+    <div class="filter-input">
+      <svg viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
+      <select id="filterCTA" onchange="applyFilters()">
+        <option value="">Todos os CTAs</option>
+      </select>
+    </div>
+    <div class="filter-input">
+      <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      <select id="filterPeriod" onchange="applyFilters()">
+        <option value="">Qualquer periodo</option>
+        <option value="today">Hoje</option>
+        <option value="week">Esta semana</option>
+        <option value="month">Este mes</option>
+      </select>
+    </div>
+    <button class="btn btn-ghost" onclick="clearFilters()">
+      <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      Limpar filtros
+    </button>
+  </div>
+
+  <!-- TABLE -->
+  <div class="table-wrap">
+    <div class="table-header">
+      <div class="table-title">Todos os leads</div>
+      <span class="table-count" id="tableCount">0 registros</span>
+    </div>
+    <div class="table-scroll">
+      <table class="data-table" id="leadsTable">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Nome</th>
+            <th>Telefone</th>
+            <th>Data / Hora</th>
+            <th>CTA</th>
+            <th>UTM Source</th>
+            <th>UTM Medium</th>
+            <th>UTM Campaign</th>
+            <th>GCLID</th>
+            <th>FBCLID</th>
+            <th>Outros</th>
+            <th>Acoes</th>
+          </tr>
+        </thead>
+        <tbody id="leadsBody">
+        </tbody>
+      </table>
+    </div>
+    <div id="emptyState" class="empty-state" style="display:none">
+      <div class="empty-icon">
+        <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+      </div>
+      <div class="empty-title">Nenhum lead encontrado</div>
+      <p class="empty-sub" id="emptyMsg">Os leads apareceo aqui assim que alguem preencher o formulario na landing page.</p>
+    </div>
+    <div class="pagination" id="paginationArea">
+      <div class="page-info" id="pageInfo"></div>
+      <div class="page-btns" id="pageBtns"></div>
+    </div>
+  </div>
+
+  <!-- BOTTOM GRID -->
+  <div class="bottom-grid" id="bottomGrid">
+    <div class="mini-card">
+      <div class="mini-card-title">Leads por Fonte (utm_source)</div>
+      <div id="sourceBars"></div>
+    </div>
+    <div class="mini-card">
+      <div class="mini-card-title">Leads por CTA</div>
+      <div id="ctaBars"></div>
+    </div>
+  </div>
+</main>
+
+<!-- ── DETAIL MODAL ── -->
+<div id="detailOverlay" class="detail-overlay">
+  <div class="detail-box" id="detailBox">
+    <button class="detail-close" onclick="closeDetail()">&times;</button>
+    <div id="detailContent"></div>
+  </div>
+</div>
+
+<!-- ── TOAST ── -->
+<div id="toast" class="toast">
+  <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+  <span id="toastMsg"></span>
+</div>
+
+<script>
+var LEADS_KEY = 'dra_ana_cannabis_leads';
+var allLeads = [];
+var filteredLeads = [];
+var currentPage = 1;
+var perPage = 20;
+
+// ── DATA ──
+function loadLeads(){
+  try{
+    allLeads = JSON.parse(localStorage.getItem(LEADS_KEY)||'[]');
+    if(!Array.isArray(allLeads)) allLeads = [];
+  } catch(e){ allLeads = []; }
+}
+
+function refreshData(){
+  loadLeads();
+  applyFilters();
+  updateStats();
+  updateCharts();
+  showToast('Dados atualizados');
+}
+
+// ── STATS ──
+function updateStats(){
+  var now = new Date();
+  var todayStr = now.toISOString().slice(0,10);
+  var weekAgo  = new Date(now - 7*24*3600*1000);
+
+  var today = allLeads.filter(function(l){ return (l.timestamp||'').slice(0,10) === todayStr; }).length;
+  var week  = allLeads.filter(function(l){ return l.timestamp && new Date(l.timestamp) >= weekAgo; }).length;
+
+  document.getElementById('statTotal').textContent = allLeads.length;
+  document.getElementById('statToday').textContent = today;
+  document.getElementById('statTodayDate').textContent = now.toLocaleDateString('pt-BR',{weekday:'long'});
+  document.getElementById('statWeek').textContent  = week;
+
+  var sources = {};
+  allLeads.forEach(function(l){
+    var s = l.utm_source || '(direto)';
+    sources[s] = (sources[s]||0)+1;
+  });
+  var top = Object.entries(sources).sort(function(a,b){return b[1]-a[1];})[0];
+  if(top){
+    document.getElementById('statTopSource').textContent = top[0];
+    document.getElementById('statTopSourceSub').textContent = top[1]+' leads';
+  } else {
+    document.getElementById('statTopSource').textContent = '—';
+    document.getElementById('statTopSourceSub').textContent = 'aguardando dados';
+  }
+
+  var d = allLeads.length ? new Date(allLeads[0].timestamp) : null;
+  document.getElementById('lastUpdate').textContent = d
+    ? 'Ultimo lead: '+d.toLocaleString('pt-BR')
+    : 'Nenhum lead ainda';
+}
+
+// ── CHARTS ──
+function renderBars(containerId, data, max){
+  var c = document.getElementById(containerId);
+  if(!c) return;
+  if(!data.length){ c.innerHTML='<div style="font-size:12px;color:rgba(255,255,255,.2);text-align:center;padding:20px 0">Sem dados</div>'; return; }
+  c.innerHTML = data.map(function(item){
+    var pct = max ? Math.round(item[1]/max*100) : 0;
+    return '<div class="source-bar">'
+      +'<div class="source-bar-label"><span class="source-bar-name">'+escHtml(item[0])+'</span><span class="source-bar-count">'+item[1]+'</span></div>'
+      +'<div class="source-bar-track"><div class="source-bar-fill" style="width:'+pct+'%"></div></div>'
+      +'</div>';
+  }).join('');
+}
+
+function updateCharts(){
+  var sources = {}, ctas = {};
+  allLeads.forEach(function(l){
+    var s = l.utm_source || '(direto)';
+    var c = l.cta_source  || '(desconhecido)';
+    sources[s]=(sources[s]||0)+1;
+    ctas[c]=(ctas[c]||0)+1;
+  });
+  var srcArr  = Object.entries(sources).sort(function(a,b){return b[1]-a[1];}).slice(0,8);
+  var ctaArr  = Object.entries(ctas).sort(function(a,b){return b[1]-a[1];}).slice(0,8);
+  var srcMax  = srcArr.length ? srcArr[0][1] : 1;
+  var ctaMax  = ctaArr.length ? ctaArr[0][1] : 1;
+  renderBars('sourceBars', srcArr, srcMax);
+  renderBars('ctaBars',    ctaArr, ctaMax);
+
+  // Update source filter
+  var srcSel = document.getElementById('filterSource');
+  var curSrc = srcSel.value;
+  srcSel.innerHTML = '<option value="">Todas as fontes</option>';
+  srcArr.forEach(function(s){
+    srcSel.innerHTML += '<option value="'+escHtml(s[0])+'"'+(curSrc===s[0]?' selected':'')+'>'+escHtml(s[0])+'</option>';
+  });
+  srcSel.value = curSrc;
+
+  // Update CTA filter
+  var ctaSel = document.getElementById('filterCTA');
+  var curCta = ctaSel.value;
+  ctaSel.innerHTML = '<option value="">Todos os CTAs</option>';
+  ctaArr.forEach(function(c){
+    ctaSel.innerHTML += '<option value="'+escHtml(c[0])+'"'+(curCta===c[0]?' selected':'')+'>'+escHtml(c[0])+'</option>';
+  });
+  ctaSel.value = curCta;
+}
+
+// ── FILTERS ──
+function applyFilters(){
+  var q  = (document.getElementById('filterSearch').value||'').toLowerCase();
+  var sc = document.getElementById('filterSource').value;
+  var ct = document.getElementById('filterCTA').value;
+  var pd = document.getElementById('filterPeriod').value;
+  var now = new Date();
+
+  filteredLeads = allLeads.filter(function(l){
+    if(q && !( (l.name||'').toLowerCase().includes(q) || (l.phone||'').includes(q) )) return false;
+    if(sc && (l.utm_source||'(direto)') !== sc) return false;
+    if(ct && (l.cta_source||'(desconhecido)') !== ct) return false;
+    if(pd){
+      if(!l.timestamp) return false;
+      var d = new Date(l.timestamp);
+      if(pd==='today'  && d.toISOString().slice(0,10) !== now.toISOString().slice(0,10)) return false;
+      if(pd==='week'   && (now-d)>7*24*3600*1000) return false;
+      if(pd==='month'  && (d.getMonth()!==now.getMonth()||d.getFullYear()!==now.getFullYear())) return false;
+    }
+    return true;
+  });
+
+  currentPage = 1;
+  renderTable();
+  document.getElementById('tableCount').textContent = filteredLeads.length+' registro'+(filteredLeads.length!==1?'s':'');
+}
+
+function clearFilters(){
+  document.getElementById('filterSearch').value='';
+  document.getElementById('filterSource').value='';
+  document.getElementById('filterCTA').value='';
+  document.getElementById('filterPeriod').value='';
+  applyFilters();
+}
+
+// ── TABLE ──
+function renderTable(){
+  var tbody = document.getElementById('leadsBody');
+  var empty = document.getElementById('emptyState');
+  var pArea = document.getElementById('paginationArea');
+
+  if(!filteredLeads.length){
+    tbody.innerHTML='';
+    empty.style.display='';
+    document.getElementById('emptyMsg').textContent = allLeads.length
+      ? 'Nenhum lead corresponde aos filtros aplicados.'
+      : 'Os leads apareceo aqui assim que alguem preencher o formulario na landing page.';
+    pArea.style.display='none';
+    return;
+  }
+
+  empty.style.display='none';
+  pArea.style.display='flex';
+
+  var total  = filteredLeads.length;
+  var pages  = Math.ceil(total/perPage);
+  if(currentPage>pages) currentPage=pages;
+  var start  = (currentPage-1)*perPage;
+  var slice  = filteredLeads.slice(start, start+perPage);
+
+  tbody.innerHTML = slice.map(function(l, i){
+    var idx    = start+i+1;
+    var dt     = l.timestamp ? new Date(l.timestamp) : null;
+    var date   = dt ? dt.toLocaleDateString('pt-BR') : '—';
+    var time   = dt ? dt.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}) : '';
+    var src    = l.utm_source   || '';
+    var med    = l.utm_medium   || '';
+    var camp   = l.utm_campaign || '';
+    var gclid  = l.gclid        || '';
+    var fbclid = l.fbclid       || '';
+    var others = [];
+    if(l.ttclid)    others.push('ttclid');
+    if(l.msclkid)   others.push('msclkid');
+    if(l.utm_content) others.push('content:'+l.utm_content);
+    if(l.utm_term)    others.push('term:'+l.utm_term);
+
+    var waPhone = (l.phone||'').replace(/\D/g,'');
+    var waLink  = waPhone ? 'https://wa.me/55'+waPhone : '';
+
+    return '<tr>'
+      +'<td style="color:rgba(255,255,255,.2);font-size:11px">'+idx+'</td>'
+      +'<td class="td-name">'+escHtml(l.name||'—')+'</td>'
+      +'<td class="td-phone">'+(waLink?'<a href="'+waLink+'" target="_blank">'+escHtml(l.phone||'—')+'</a>':escHtml(l.phone||'—'))+'</td>'
+      +'<td class="td-date">'+date+'<br><span class="td-time">'+time+'</span></td>'
+      +'<td>'+(l.cta_source?'<span class="badge badge-cta">'+escHtml(l.cta_source)+'</span>':'<span class="badge badge-empty">—</span>')+'</td>'
+      +'<td>'+(src?'<span class="badge badge-source">'+escHtml(src)+'</span>':'<span class="badge badge-empty">direto</span>')+'</td>'
+      +'<td>'+(med?'<span class="badge badge-medium">'+escHtml(med)+'</span>':'<span class="badge badge-empty">—</span>')+'</td>'
+      +'<td style="max-width:180px;font-size:12px;color:rgba(255,255,255,.5)">'+escHtml(camp||'—')+'</td>'
+      +'<td style="font-size:11px;font-family:monospace;color:rgba(255,255,255,.35)">'+truncate(gclid,14)+'</td>'
+      +'<td style="font-size:11px;font-family:monospace;color:rgba(255,255,255,.35)">'+truncate(fbclid,14)+'</td>'
+      +'<td>'+(others.length?others.map(function(o){return '<span class="badge badge-empty" style="margin:2px">'+escHtml(o)+'</span>';}).join(''):'<span class="badge badge-empty">—</span>')+'</td>'
+      +'<td class="td-actions">'
+        +(waLink?'<button class="action-btn wa" onclick="window.open(\''+waLink+'\',\'_blank\')" title="Abrir no WhatsApp"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" fill="currentColor"/></svg>WA</button> ':'')
+        +'<button class="action-btn" onclick="showDetail('+l.id+')" title="Ver detalhes"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>Ver</button>'
+      +'</td>'
+      +'</tr>';
+  }).join('');
+
+  // Pagination
+  renderPagination(pages, total, start, Math.min(start+perPage, total));
+}
+
+function renderPagination(pages, total, start, end){
+  document.getElementById('pageInfo').textContent = 'Mostrando '+(start+1)+' a '+end+' de '+total;
+  var btns = document.getElementById('pageBtns');
+  var html = '';
+  html += '<button class="page-btn" onclick="goPage('+(currentPage-1)+')"'+(currentPage<=1?' disabled':'')+'>'+
+    '<svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg></button>';
+  var from = Math.max(1, currentPage-2), to = Math.min(pages, currentPage+2);
+  if(from>1) html += '<button class="page-btn" onclick="goPage(1)">1</button>'+(from>2?'<span style="color:rgba(255,255,255,.2);padding:0 4px">...</span>':'');
+  for(var p=from;p<=to;p++){
+    html += '<button class="page-btn'+(p===currentPage?' active':'')+'" onclick="goPage('+p+')">'+p+'</button>';
+  }
+  if(to<pages) html += (to<pages-1?'<span style="color:rgba(255,255,255,.2);padding:0 4px">...</span>':'')+'<button class="page-btn" onclick="goPage('+pages+')">'+pages+'</button>';
+  html += '<button class="page-btn" onclick="goPage('+(currentPage+1)+')"'+(currentPage>=pages?' disabled':'')+'>'+
+    '<svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></button>';
+  btns.innerHTML = html;
+}
+
+function goPage(p){
+  if(p<1||p>Math.ceil(filteredLeads.length/perPage)) return;
+  currentPage=p;
+  renderTable();
+}
+
+// ── DETAIL MODAL ──
+function showDetail(id){
+  var l = allLeads.find(function(x){ return x.id===id; });
+  if(!l) return;
+  var dt  = l.timestamp ? new Date(l.timestamp) : null;
+  var fields = [
+    {label:'Nome',        value:l.name},
+    {label:'Telefone',    value:l.phone},
+    {label:'Data/Hora',   value:dt?dt.toLocaleString('pt-BR'):'—'},
+    {label:'CTA de Origem', value:l.cta_source},
+    {label:'UTM Source',  value:l.utm_source},
+    {label:'UTM Medium',  value:l.utm_medium},
+    {label:'UTM Campaign',value:l.utm_campaign},
+    {label:'UTM Content', value:l.utm_content},
+    {label:'UTM Term',    value:l.utm_term},
+    {label:'GCLID',       value:l.gclid},
+    {label:'FBCLID',      value:l.fbclid},
+    {label:'TTCLID',      value:l.ttclid},
+    {label:'MSCLKID',     value:l.msclkid},
+    {label:'Referrer',    value:l.referrer},
+    {label:'URL de Landing', value:l.landing_url},
+    {label:'Hora de Chegada',value:l.landed_at?new Date(l.landed_at).toLocaleString('pt-BR'):'—'}
+  ];
+  var html = '<div class="detail-name">'+escHtml(l.name||'—')+'</div>'
+    +'<div class="detail-phone">'+escHtml(l.phone||'—')+'</div>'
+    +'<div class="detail-grid">'
+    +fields.map(function(f){
+      var v = (f.value||'').toString().trim();
+      return '<div class="detail-field">'
+        +'<div class="detail-field-label">'+escHtml(f.label)+'</div>'
+        +'<div class="detail-field-value'+(v?'':' empty')+'">'+escHtml(v||'nao informado')+'</div>'
+        +'</div>';
+    }).join('')
+    +'</div>';
+  document.getElementById('detailContent').innerHTML=html;
+  document.getElementById('detailOverlay').classList.add('open');
+}
+function closeDetail(){
+  document.getElementById('detailOverlay').classList.remove('open');
+}
+document.getElementById('detailOverlay').addEventListener('click',function(e){
+  if(e.target===this) closeDetail();
+});
+
+// ── EXPORT CSV ──
+function exportCSV(){
+  if(!allLeads.length){ showToast('Nenhum dado para exportar'); return; }
+  var cols=['id','name','phone','timestamp','cta_source','utm_source','utm_medium','utm_campaign','utm_content','utm_term','gclid','fbclid','ttclid','msclkid','referrer','landing_url','landed_at'];
+  var header=cols.map(function(c){return '"'+c+'"';}).join(',');
+  var rows=allLeads.map(function(l){
+    return cols.map(function(c){
+      var v=(l[c]||'').toString().replace(/"/g,'""');
+      return '"'+v+'"';
+    }).join(',');
+  });
+  var csv=header+'\r\n'+rows.join('\r\n');
+  var blob=new Blob(['﻿'+csv],{type:'text/csv;charset=utf-8;'});
+  var url=URL.createObjectURL(blob);
+  var a=document.createElement('a');
+  a.href=url;a.download='leads-dra-ana-cannabis-'+new Date().toISOString().slice(0,10)+'.csv';
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast('CSV exportado com sucesso!');
+}
+
+// ── CLEAR ──
+function confirmClear(){
+  if(!allLeads.length){ showToast('Nao ha leads para apagar'); return; }
+  if(!confirm('Tem certeza que deseja apagar TODOS os '+allLeads.length+' leads?\n\nEssa acao nao pode ser desfeita. Exporte o CSV antes se quiser um backup.')){ return; }
+  localStorage.removeItem(LEADS_KEY);
+  allLeads=[];
+  applyFilters();
+  updateStats();
+  updateCharts();
+  showToast('Todos os leads foram apagados');
+}
+
+// ── TOAST ──
+function showToast(msg){
+  var t=document.getElementById('toast');
+  document.getElementById('toastMsg').textContent=msg;
+  t.classList.add('show');
+  setTimeout(function(){t.classList.remove('show');},3000);
+}
+
+// ── HELPERS ──
+function escHtml(s){
+  return (s||'').toString().replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+function truncate(s,n){
+  if(!s) return '—';
+  return s.length>n ? s.slice(0,n)+'…' : s;
+}
+
+// ── INIT ──
+loadLeads();
+applyFilters();
+updateStats();
+updateCharts();
+
+// Auto-refresh a cada 30s
+setInterval(function(){
+  var prev=allLeads.length;
+  loadLeads();
+  if(allLeads.length!==prev){
+    applyFilters();
+    updateStats();
+    updateCharts();
+    if(allLeads.length>prev) showToast('Novo lead captado!');
+  }
+}, 30000);
+</script>
+</body>
+</html>

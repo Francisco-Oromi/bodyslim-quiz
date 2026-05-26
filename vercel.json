@@ -1,8 +1,12 @@
 {
   "version": 2,
   "routes": [
-    { "src": "/dashboard", "dest": "/dashboard.html" },
-    { "src": "/dashboard.html", "dest": "/dashboard.html" },
-    { "src": "/(.*)", "dest": "/index.html" }
+    { "src": "/dashboard",       "dest": "/dashboard.html" },
+    { "src": "/dashboard.html",  "dest": "/dashboard.html" },
+    { "src": "/lp",              "dest": "/dra-ana-cannabis-lp.html" },
+    { "src": "/dra-ana",         "dest": "/dra-ana-cannabis-lp.html" },
+    { "src": "/leads",           "dest": "/dashboard-leads.html" },
+    { "src": "/dashboard-leads", "dest": "/dashboard-leads.html" },
+    { "src": "/(.*)",            "dest": "/index.html" }
   ]
 }
